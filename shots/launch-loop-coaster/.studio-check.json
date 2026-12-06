@@ -1,0 +1,86 @@
+{
+  "page": "launch-loop-coaster.html",
+  "sha256": "62fbf6f1e886c13dce94667ce0bebb5bbca66de0d11b16691ff57316efa288a0",
+  "fingerprint": "d065aaa87f71451abbe00cfee539ff7d72233c62dace9611ce4ec7988b0deeb1",
+  "checkedAt": "2026-12-06T16:05:14.352Z",
+  "steps": 7,
+  "viewports": [
+    "desktop 1280×720",
+    "compact 1024×700"
+  ],
+  "warnings": [],
+  "shots": [
+    {
+      "name": "step0-light.png",
+      "step": 0,
+      "theme": "light",
+      "sha256": "82e54ccd6b44d1ff2e503ea02ceb3fbe02b294031e22cd3572b674dba8783fa7"
+    },
+    {
+      "name": "step0-dark.png",
+      "step": 0,
+      "theme": "dark",
+      "sha256": "fd4fbe8a17e34a29f9bfbb2073dc87f7ffa783fdf0769ca9bc50c12cde3e1d65"
+    },
+    {
+      "name": "mid-focus.png",
+      "step": 3,
+      "theme": "light",
+      "sha256": "96cf6c9a9dcb8446c0b4e5a48042dbbee7b8de34a0f82d4fd680433fb95189f8"
+    },
+    {
+      "name": "final-step.png",
+      "step": 6,
+      "theme": "light",
+      "sha256": "770b0d1891f499ed91599d4f140a0c22685b6ab2c28a37a0b1d9f78ce74d303c"
+    }
+  ],
+  "rendered": [
+    {
+      "caption": "This coaster has no lift hill. Magnets along a straight track fling the train from a rolling start to 90 kilometres an hour in 2.3 seconds, straight into a vertical loop.",
+      "labels": [
+        "Magnetic launch track",
+        "Vertical loop, 22 m tall"
+      ]
+    },
+    {
+      "caption": "Under the train, electromagnets switch on one after another, so a magnetic wave runs down the track. Magnets bolted to the train are dragged along with it, pressing riders back in their seats with 1.0 times their own weight.",
+      "labels": [
+        "Linear motor stators",
+        "1.0 g push from the motors"
+      ]
+    },
+    {
+      "caption": "The loop trades that speed for height, less a little lost to friction and air. Near the bottom, the curve presses riders down with about 4.6 g. By the top, twenty-two metres higher, the train has slowed to 43 kilometres an hour.",
+      "labels": [
+        "22 m loop",
+        "Force from the seat"
+      ]
+    },
+    {
+      "caption": "Upside down, nobody falls out. While the train is fast enough, the track has to push it round the curve, and that push presses riders into their seats: 0.9 g here. Launch too slowly and it falls below zero, and the harnesses hold the riders instead.",
+      "labels": [
+        "Seat force at the top: 0.9 g"
+      ]
+    },
+    {
+      "caption": "The shape is the trick. A teardrop is wide at the bottom, where the train is fast, and tight at the top, where it is slow. The wide bottom keeps the force down: a circle of the same height would press riders with 6.7 g there, against 4.6 in the teardrop. That is why real loops are not circles. Switch presets to see it.",
+      "labels": [
+        "Comb height = felt g"
+      ]
+    },
+    {
+      "caption": "Braking uses magnets as well. Metal fins and permanent magnets slide past each other without touching, and the faster they pass, the harder they drag. The train arrives at 70 kilometres an hour and leaves at about twenty. Drive tyres then roll it into the station.",
+      "labels": [
+        "Eddy-current brake fins",
+        "Drag shrinks as the train slows"
+      ]
+    },
+    {
+      "caption": "How slow can the launch be? Lower the launch speed and watch the force at the top of the loop shrink. Find a speed where the seats are barely pressing on the riders.",
+      "labels": [
+        "Top of loop: 0.9 g"
+      ]
+    }
+  ]
+}

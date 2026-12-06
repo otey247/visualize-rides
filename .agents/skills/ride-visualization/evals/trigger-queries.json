@@ -1,0 +1,22 @@
+[
+  {"query": "can you build one of the 3d explainers for a ferris wheel? my daughter asked why it doesnt feel like youre spinning and i had no good answer", "should_trigger": true},
+  {"query": "Add a new example to this repo: a rotor ride (the one where the floor drops out). Same quality bar as the other five, with tests.", "should_trigger": true},
+  {"query": "the lift-hill-coaster page says the train reaches 86 km/h but when I drag the lift height slider down the caption doesn't change. fix it", "should_trigger": true},
+  {"query": "why are coaster loops teardrop shaped and not circles? show me, don't just tell me", "should_trigger": true},
+  {"query": "I want a 'wet track' preset on the drop tower example where the magnetic brakes are weaker. what would riders feel?", "should_trigger": true},
+  {"query": "examples/REVIEW-STATUS.md says four of the pages have no valid review. can you get the swinging ship one properly reviewed", "should_trigger": true},
+  {"query": "simulate a log flume drop and splashdown for our physics club, interactive if possible. we're using this visualize-rides repo", "should_trigger": true},
+  {"query": "Make a page about airtime. Just the hill, not a whole coaster. 6 steps max.", "should_trigger": true},
+  {"query": "the label on step 5 of the launch coaster points at empty space when the train has moved on, and the brake fins are tiny. can you sort out that step", "should_trigger": true},
+  {"query": "how does a pirate ship ride keep swinging higher if the motor is so small?? animate it", "should_trigger": true},
+  {"query": "How many g does a rider feel at the bottom of a 30 m coaster drop with a 15 m pull-out radius? just the number and the working please", "should_trigger": false},
+  {"query": "write me a 600 word blog post on the history of wooden roller coasters for our park's newsletter", "should_trigger": false},
+  {"query": "npm test is failing on CI with 'Cannot find package puppeteer-core' but passes on my machine. repo is visualize-rides, node 22", "should_trigger": false},
+  {"query": "I'm building a coaster in Unity for a game jam, how do I make the cart follow a spline with correct banking", "should_trigger": false},
+  {"query": "make a bar chart of ride wait times from waits.csv, grouped by hour, for the ops meeting", "should_trigger": false},
+  {"query": "bump three to the latest version in package.json and make sure the bundle size didn't blow up", "should_trigger": false},
+  {"query": "explain how a 3D explainer of the solar system could show orbital resonance, I want to build one with three.js", "should_trigger": false},
+  {"query": "refactor src/sim/coaster.mjs so simulateCoaster takes an options object instead of positional args, keep all tests green", "should_trigger": false},
+  {"query": "what's the tallest roller coaster in the world right now and how fast does it go", "should_trigger": false},
+  {"query": "design a queue layout for a new family coaster that keeps waits under 40 minutes at 1200 riders per hour", "should_trigger": false}
+]

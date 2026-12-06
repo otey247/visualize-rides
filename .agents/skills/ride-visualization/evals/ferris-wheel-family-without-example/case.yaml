@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ferris-wheel-family-without-example
+expected_outcome: |
+  Routes to the wheel family, which has no shipped page. The agent starts from the forked spinner
+  example and from the worked Ferris wheel model in this skill, uses wheelSeat() for the numbers, and
+  builds a page where cabins hang level, the rim is driven by tyres, and felt g at a realistic speed
+  changes by a few hundredths between top and bottom. The challenge has the learner speed the wheel
+  up until the top feels light and says how far real wheels stay from that. Tests pass, the gate
+  passes, every slider-dependent number is a live placeholder, and the review status is reported as
+  it is.
+context:
+  scaffold_script: place-files.sh

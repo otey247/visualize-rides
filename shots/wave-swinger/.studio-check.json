@@ -1,0 +1,88 @@
+{
+  "page": "wave-swinger.html",
+  "sha256": "2fd3f6120375aa1bca00cc1574e1c79b054ea0ceb7cef6c1d44acef848b63d9c",
+  "fingerprint": "7d5eb5ce87de8c4a66cc05dcfacece50f346bc52d54b601c440a04a8267f17ef",
+  "checkedAt": "2026-12-06T14:47:30.501Z",
+  "steps": 7,
+  "viewports": [
+    "desktop 1280×720",
+    "compact 1024×700"
+  ],
+  "warnings": [],
+  "shots": [
+    {
+      "name": "step0-light.png",
+      "step": 0,
+      "theme": "light",
+      "sha256": "cad6157c48e1a74c60f8890682926ec5a802a1e81c5babd471ccf361227c35fb"
+    },
+    {
+      "name": "step0-dark.png",
+      "step": 0,
+      "theme": "dark",
+      "sha256": "1b333de6b32c17e1b4aa2887a3f1b5aecdf08349df82ecd563847c146e685cc5"
+    },
+    {
+      "name": "mid-focus.png",
+      "step": 3,
+      "theme": "light",
+      "sha256": "18992fbc0d5a9be08c705ac48434246921f240397c2d808f797859447b37d621"
+    },
+    {
+      "name": "final-step.png",
+      "step": 6,
+      "theme": "light",
+      "sha256": "771265b1ea242e177f46c48ee42fa16b7467e3cb465bdee7ee24ed8ff6b2026a"
+    }
+  ],
+  "rendered": [
+    {
+      "caption": "A wave swinger hangs every rider on chains from a spinning crown. Real ones also tilt the crown to make the wave; this model keeps it level to show the swing itself. Nothing pushes the chairs outward. Each one is a pendulum that swings out until its chain can pull it around the circle.",
+      "labels": [
+        "Rotating crown",
+        "20 chairs on 5.0 m chains"
+      ]
+    },
+    {
+      "caption": "Before the ride starts, every chain hangs straight down. The chain pulls up on the rider exactly as hard as gravity pulls down: 785 newtons for a rider of 80 kilograms. Nothing pulls sideways, so nothing moves.",
+      "labels": [
+        "Chain pulls straight up",
+        "Gravity pulls straight down"
+      ]
+    },
+    {
+      "caption": "As the crown speeds up, each chair has to be pulled into a circle, and only a tilted chain can pull inward. So the chairs swing out. That widens the circle, which needs still more pull, so the angle climbs faster and faster: 6.7 degrees at 4.0 turns a minute, 32 degrees at 8.0.",
+      "labels": [
+        "Circle grows from 6 m to 8.6 m",
+        "Chains tilt out to 32°"
+      ]
+    },
+    {
+      "caption": "Freeze one chair in full flight. Only two things act on the rider: gravity, straight down, and the chain, pulling up along its length. The upward part of that pull cancels the weight. The sideways part is left over, and it points at the mast. That is the force that bends the path into a circle.",
+      "labels": [
+        "Chain pull, along the chain",
+        "Left over: straight inward"
+      ]
+    },
+    {
+      "caption": "Look around the ride. Adults, children and empty chairs all fly at the same 32 degrees. A heavier rider needs more inward force, but pulls the chain tighter by the same factor, so, air drag aside, mass cancels. Switch the rider: only the chain pull changes, in step with mass. For this rider of 80 kilograms it is 922 newtons.",
+      "labels": [
+        "Adult, child or empty: same angle",
+        "One circle for every rider"
+      ]
+    },
+    {
+      "caption": "The chain's pull reaches the rider through the seat, and the chair tilts with the chain, so that push runs straight up the spine. It never feels like being flung outward. It feels like sitting heavier, and the steeper the chairs fly, the heavier: about 1.2 g at 32 degrees.",
+      "labels": [
+        "Seat force: 1.2 g, up the spine",
+        "Your own weight: 1 g"
+      ]
+    },
+    {
+      "caption": "Now you run the ride. Spin faster and the chairs fly higher and wider. Longer chains reach further out, so they fly steeper at the same speed. Find the speed where the chairs fly at forty-five degrees.",
+      "labels": [
+        "Flight circle"
+      ]
+    }
+  ]
+}

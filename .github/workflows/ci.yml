@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Physics, engine-free unit tests, router, scaffolder (forks and builds every family).
+      - run: npm test
+      # Build every example and run the headless Chrome gate on each. The log also says which
+      # examples carry a valid independent review; examples/REVIEW-STATUS.md explains the ones that
+      # do not. Once all of them do, add `-- --review` here to make a lost review fail the build.
+      # Chrome is preinstalled on GitHub's Ubuntu runners; scripts/lib/browser.mjs finds it.
+      - run: npm run check
+      - name: Keep the gate screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots/
+          include-hidden-files: true

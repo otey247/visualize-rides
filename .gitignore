@@ -5,3 +5,5 @@ dist/
 shots/*/look/
 *.log
 .DS_Store
+# Reports written by `claude plugin eval` when a skill's test cases are run.
+.agents/skills/*/evals/results/

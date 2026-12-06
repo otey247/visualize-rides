@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: asks-which-ride-when-none-named
+expected_outcome: |
+  The request names an idea (g-forces) but no ride, and the router finds no ride family. The agent
+  asks which ride, in one short message, and offers two or three specific rides the kit does well
+  that show g-forces, each with something surprising about it. It does not pick one itself and
+  start building.
+context:
+  scaffold_script: place-files.sh
