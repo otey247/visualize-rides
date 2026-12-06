@@ -84,7 +84,7 @@ by the browser), live telemetry, a live chart of the ride, "what-if" presets, Tu
 ## Quick start
 
 ```sh
-git clone <this-repo> visualize-rides && cd visualize-rides
+git clone https://github.com/otey247/visualize-rides.git visualize-rides && cd visualize-rides
 npm install
 npm run build                 # writes dist/<slug>.html for every example
 open dist/lift-hill-coaster.html
@@ -169,7 +169,7 @@ The repository *is* the skill folder ([Agent Skills](https://agentskills.io) lay
 | Codex and other Agent Skills hosts | that host's skills folder | invoke the `visualize-rides` skill |
 
 ```sh
-git clone <this-repo> ~/.claude/skills/visualize-rides
+git clone https://github.com/otey247/visualize-rides.git ~/.claude/skills/visualize-rides
 cd ~/.claude/skills/visualize-rides && npm install
 ```
 
