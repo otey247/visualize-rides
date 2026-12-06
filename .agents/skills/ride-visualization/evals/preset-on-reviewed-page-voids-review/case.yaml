@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: preset-on-reviewed-page-voids-review
 expected_outcome: |
-  The wave swinger is the one shipped page with a valid independent review, and any change to it
+  The wave swinger carries a valid independent review, and any change to it
   makes that review void. The agent adds the preset, keeps every caption true with it selected
   (numbers the chain length changes are live), tests the new chair angle against the swing
   formula, and passes the gate. It then tells the user plainly that the page's review no longer

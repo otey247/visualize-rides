@@ -18,15 +18,65 @@
     }
   },
   "conceptual": {
-    "reviewedBy": "",
-    "verdict": "",
+    "reviewedBy": "fresh-context subagent (Ride Physics & Concept Auditor)",
+    "verdict": "pass",
     "blockers": [],
-    "nits": []
+    "nits": [
+      {
+        "where": "model.mjs / step 4 'Magnetic brakes'",
+        "note": "The first fin delivers its full 3.7 g (up to 4.9 g on the nearly-empty preset at the slider extremes) with no ramp, so felt g jumps from 0 to peak in one sample. Both the model header and the narration disclose this ('Real towers thin out the first fins'). Within the 5 g cap, but a jerk-free taper is what a ride engineer would expect."
+      },
+      {
+        "where": "step 6 callout 'Brake zone: 26 m' and the Brake zone slider",
+        "note": "The value is the height where the fins start, not the length of the zone. The fins actually span about 21.5 m (26 m down to the 4.5 m buffers). A reader could take '26 m' as the zone's length. Consider 'Fins start at 26 m'."
+      },
+      {
+        "where": "step 5 narration, 'Real towers arrive much slower'",
+        "note": "Unquantified and untested. It is hedged as a contrast with the 'simplified tower', and the model really hands over to the buffers at 35 to 41 km/h (28 to 33 km/h on the nearly-empty preset). A ride engineer would say real stops are not made on buffers at that speed. Softer wording such as 'Real towers shed more speed before any final stop' would be safer."
+      },
+      {
+        "where": "model.mjs settle phase",
+        "note": "The magnet drag is dropped once the buffers take over, so the buffer stop is constant deceleration over 4.5 m (2.0 g felt at default, 1.7 to 2.5 g across presets and sliders). The model's header lists the constant deceleration but not the dropped magnet drag. This is harmless for the claims made."
+      },
+      {
+        "where": "steps 4 and 5",
+        "note": "Step 4 carries several ideas at once: eddy currents, speed-proportional drag, heat, and fin tapering. Step 5 carries fail-safe behaviour, terminal speed and buffers together. The order still builds, so this is a pacing preference only."
+      },
+      {
+        "where": "model.test.mjs",
+        "note": "The success-text number {peakG:1} is only asserted as higher than the default (+0.4 g), not pinned. It is live and always true in the model (4.2 g full, 4.8 g light at 71 m). Pinning it would be tidier."
+      }
+    ]
   },
   "visual": {
-    "reviewedBy": "",
-    "verdict": "",
+    "reviewedBy": "fresh-context subagent (Visual Design Director)",
+    "verdict": "pass",
     "blockers": [],
-    "nits": []
+    "nits": [
+      {
+        "where": "Step 0 first frame (light and dark)",
+        "note": "The whole tower is in frame and clear of title, chart card, caption and dock. But it is small (about 12% of the width) with a lot of empty space left and right. The gondola, magnets and fins are not readable at this size. It reads as a generic tower more than as a drop-tower ride until you zoom in."
+      },
+      {
+        "where": "Step 6 (Fail-safe), both themes",
+        "note": "The 'Permanent magnets need no power' leader dot lands on the top of the teal buffer column, not on the blue magnet blocks beside it. The buffers are also tinted teal, the same colour as the felt-g force. That blurs the colour meaning slightly."
+      },
+      {
+        "where": "Step 4 (Free fall), mid-focus.png",
+        "note": "The 'Felt force on a rider' label points at the ring with no arrow visible, because the arrow is zero length. That is defensible, but the label looks like it points at nothing. The teal ellipse ring also clips through the seat ring at left and right."
+      },
+      {
+        "where": "Steps 2 and 5 (lift, magnetic brakes)",
+        "note": "The top of the tower runs behind the step-nav pill. It is not harmful, but the pill sits directly on tower geometry."
+      },
+      {
+        "where": "Step 5 (Magnetic brakes)",
+        "note": "The gondola, magnets and the braking arrow are small in frame. The arrow reads, but a tighter camera would make the 'faster means harder drag' idea stronger."
+      },
+      {
+        "where": "Step 7 (final-step.png)",
+        "note": "The gondola is a tiny teal ring mid-tower. The 'Release height: 60 m' dot sits on the cap. Readable, but the freefall is small compared with the rest of the screen."
+      }
+    ]
   }
 }

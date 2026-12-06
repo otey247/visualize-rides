@@ -18,15 +18,63 @@
     }
   },
   "conceptual": {
-    "reviewedBy": "",
-    "verdict": "",
-    "blockers": [],
-    "nits": []
+    "reviewedBy": "fresh-context subagent (Ride Physics & Concept Auditor)",
+    "verdict": "blockers",
+    "blockers": [
+      {
+        "where": "Step 1 narration (build.mjs): \"A full boat and an empty one keep almost exactly the same beat\"",
+        "problem": "No test asserts this and the model cannot show it. The ship is a point-mass pendulum with no mass in it, so the claim holds by construction. model.mjs itself says a real loaded hull swings 'a little differently'. Riders sit on the seat line while the hull's centre of mass is lower, so a loaded boat is a compound pendulum whose period shifts by a small but real amount. The claim is stated as fact, with nothing behind it.",
+        "fix": "Soften to something the model supports, e.g. 'the beat is set by the arm length, not by how many people are aboard, to a close approximation'. Or add a two-mass (hull plus riders) compound-pendulum check in model.test.mjs showing the period moves by less than about 1-2% between empty and full, and cite that."
+      }
+    ],
+    "nits": [
+      {
+        "where": "Step 6 success text",
+        "note": "'Past ninety degrees the lap bars hold them in' is not strictly true at the default-arm solution. At 70 deg and 12 m the end row sits at exactly 90.00 deg, and the check accepts anything from about 89.4 deg. Say 'At ninety degrees and beyond' or 'Around ninety degrees and beyond'."
+      },
+      {
+        "where": "Step 6 / slider range",
+        "note": "The challenge invites the learner to push the end row to 90-99 deg round (slider max 75 deg gives 95 deg at 12 m, seat load -0.09 g). That is plausible, but the page never says the real ride limits swing angle for exactly this reason. One line saying a real ride keeps its end rows below this angle would avoid sounding like an encouragement to go as high as possible."
+      },
+      {
+        "where": "Step 5 narration",
+        "note": "'Runs the same tyre backwards' as the brake is hedged ('a ship like this one'), but real rides often use separate friction or brake pads on the keel, or other braking. 'The brakes act on the same keel' would be safer."
+      },
+      {
+        "where": "Step 3 narration and callout",
+        "note": "'2.0 times their normal weight' is the seat load for the tracked row. For the end preset it reads 1.96, shown as 2.0, plus about 0.34 g on the lap bar that the figure leaves out. The total felt is about 1.99 g, so nothing is misleading, but the page could say 'seat load'."
+      },
+      {
+        "where": "Step 4 narration",
+        "note": "'The rest of their weight goes missing because boat and riders are falling back along the arc together' is loose. What really happens is that the along-arc part of gravity is cancelled by the boat's own acceleration. The full explanation (seat load = cos of the angle from straight down) appears only in step 6. Consider introducing 'seat load = how much of gravity points into the seat' here."
+      },
+      {
+        "where": "Step 2",
+        "note": "'About 7 swings' is asserted exactly in tests. The brake text 'About 6 swings' comes from a measured 5.5 that toFixed(0) rounds up; the test only bounds it to between 4.5 and 6. It would be better to assert the displayed figure or use one decimal."
+      },
+      {
+        "where": "Overall numbers (checked, all fine)",
+        "note": "Independent recomputation agrees with the model. Bottom speed is sqrt(2 g 12 (1-cos60)) = 10.85 m/s = 39.05 km/h. Bottom load is 1+2(1-cos60) = 2.0. Top seat load is cos(62.6 deg) = 0.46 for the middle row and cos(80 deg) = 0.17 for the end row. The end row's extra rise is 12(cos20-cos80) minus the middle row's rise = 2.72 m. The period is 7.46 s against the exact elliptic value. All 22 tests pass."
+      }
+    ]
   },
   "visual": {
-    "reviewedBy": "",
-    "verdict": "",
+    "reviewedBy": "fresh-context subagent",
+    "verdict": "pass",
     "blockers": [],
-    "nits": []
+    "nits": [
+      {
+        "where": "step0",
+        "note": "Hull mid-ramp at ~19deg while text says 60; platform edge behind caption; dark tyre near-black on dark bg."
+      },
+      {
+        "where": "mid-focus",
+        "note": "Boat ~10deg off bottom; purple arrow origin on a seat not at keel dot the label points to."
+      },
+      {
+        "where": "final-step",
+        "note": "Teal ghost end-row seat floats detached from hull; arrow cluster dense."
+      }
+    ]
   }
 }

@@ -18,15 +18,77 @@
     }
   },
   "conceptual": {
-    "reviewedBy": "",
-    "verdict": "",
+    "reviewedBy": "fresh-context subagent (Ride Physics & Concept Auditor)",
+    "verdict": "pass",
     "blockers": [],
-    "nits": []
+    "nits": [
+      {
+        "where": "Step 2/3, model.mjs",
+        "note": "The first-drop crest reads 0.29 g at default (dropMinG), against 0.20 g on the airtime hill. Riders would already feel the first crest as light, which blurs the 'next hill does the opposite' contrast. The test only requires > 0.25 g. Consider a wider first crest or a sentence admitting the first crest is gentle."
+      },
+      {
+        "where": "Step 3 label 'Lightest moment: {hillMinG} g'",
+        "note": "The label says 'lightest moment' but means lightest over this hill. At drag 3% and lift 32 m, hillMinG is 0.33 g and the first crest is 0.31 g, so the hill is not the lightest point on the lap. At lift 24 m it is 0.55 g against 0.30 g elsewhere. The test only checks lift >= 32 at 1.2% drag. Reword to 'Lightest over this hill'."
+      },
+      {
+        "where": "Step 6 challenge",
+        "note": "The model can also be solved by lowering Wheel drag: at lift 36 m and 0.8% drag, hillMinG is -0.009 g. The prompt says to raise the lift, and the narration says only a taller lift. Harmless, but the success text 'the extra height became extra speed' would not be strictly true on that route. Consider 'The extra speed' or note it."
+      },
+      {
+        "where": "Step 6 success text",
+        "note": "At the first solved height (37 m) hillMinG is -0.02 g, shown as '-0.02 g'. 'Seats now carry nothing' is fair at that precision, but it is borderline rather than clearly negative. The challenge threshold could be <= -0.05 for a clearer effect."
+      },
+      {
+        "where": "Step 1 narration, 'dogs ... click over a rack beside the chain'",
+        "note": "Anti-rollback dogs and the rack are real, but on most lifts the rack sits between the rails, centred under the train, not 'beside the chain'. This matches the scene's drawing, but the wording is more specific than the general design."
+      },
+      {
+        "where": "Step 5 narration and label",
+        "note": "'No power, almost no wear' and 'faster in, harder drag' (decel = k*v) are true of fixed permanent-magnet eddy-current brakes. No test covers 'almost no wear'. Brake peak is about 1.1-1.2 g longitudinal, plausible. At lift 24 m and 3% drag, brakePeakG is 0, so 'harder drag' is not shown there; the test checks the trend only between 24, 32 and 44 m at 1.2% drag."
+      },
+      {
+        "where": "Physics simplification",
+        "note": "The model is a point mass with rolling resistance (percentage of felt load), a fixed aerodynamic term (0.0004 per m) and no wind. It is harmless for what is claimed. The energy bars use the crest energy as the total, so the visible loss is only friction and drag, which matches the 86 vs 89 km/h ideal. The aerodynamic term is not mentioned to the learner. Negative felt g (to -0.33 at 44 m) assumes the train stays on the track held by restraints, which the text says."
+      },
+      {
+        "where": "Verification (first principles)",
+        "note": "Checked and agree. Drop: sqrt(4^2+2*9.807*30.4) = 24.74 m/s = 89.1 km/h ideal; model 86.3 km/h with losses. Pull-out: 3.13 g implies r = v^2/(2.13 g) ~ 27.5 m, which matches rOut 27. Bank: v = sqrt(g*17*tan58) = 58.8 km/h; at 59.9 km/h the side force is |1.661*cos58 - sin58| = 0.032 g and the seat load is 1.661*sin58 + cos58 = 1.939 g, matching the model. Hill: 58.9 km/h at the crest mark with rCrest 40 gives 0.32 g, which is the model's hillG; the 0.20 g minimum sits slightly before the crest where the train is faster. All 17 tests pass. Forces stay within -0.33 g to +3.98 g across sliders, inside real-ride ranges."
+      }
+    ]
   },
   "visual": {
-    "reviewedBy": "",
-    "verdict": "",
+    "reviewedBy": "fresh-context subagent (Visual Design Director review; not the author)",
+    "verdict": "pass",
     "blockers": [],
-    "nits": []
+    "nits": [
+      {
+        "where": "step0-light/dark (first frame)",
+        "note": "The whole ride is in frame and clear of the title, chart card, caption and dock. But the track and train are thin and small on a very wide, empty platform, and the train at the lift crest is a few pixels. A tighter crop or a larger camera zoom would make the ride read as a coaster faster. The lift hill and platform edge are not emphasised."
+      },
+      {
+        "where": "step 1 Chain lift",
+        "note": "The chain highlight and the train are readable. The 'Anti-rollback dogs on the rack' leader ends at a dot at the train's rear underside, with no rack or dog geometry clearly lit next to it, so it is hard to tell what the label points at. The 'Lift chain' dot sits on the rail at the right place."
+      },
+      {
+        "where": "step 2 First drop / step 4 Banked turn",
+        "note": "The train and riders are heavily saturated orange-red here, while in steps 1 and 5 the train is neutral clay. This is arguably a focus highlight but borders on decoration against the Color Lock. The 'Felt force on riders' arrow in step 2 is small next to the 3.1 g it stands for."
+      },
+      {
+        "where": "step 4 Banked turn",
+        "note": "The 58° bank widget floats in the air beside the track, slightly detached from the banked rail. The purple 1.9 g arrow overlaps the train bodies. The track runs behind the chart card on the right (acceptable)."
+      },
+      {
+        "where": "step 3 Airtime (mid-focus.png)",
+        "note": "The comb is clear and tied to the hill. The 'Lightest moment' pill sits over the structure and the far track, and the comb's right end slides under the chart card. Riders are tiny at this zoom."
+      },
+      {
+        "where": "step 7 Tune (final-step.png)",
+        "note": "The challenge card's bottom edge touches the track loop and platform corner at upper left. The 'Airtime hill: 0.20 g' pill sits partly over the track."
+      },
+      {
+        "where": "dark theme step 0",
+        "note": "Legibility is fine and the edges hold. The light platform slab is quite bright against the near-black background, so there is some glare, and the thin track is low-contrast on it."
+      }
+    ]
   }
 }
