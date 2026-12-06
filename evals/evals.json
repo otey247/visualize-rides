@@ -1,0 +1,41 @@
+{
+  "skill_name": "visualize-rides",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Why do wooden coasters have so many small hills near the end? Show me what the riders feel on each one.",
+      "expected_output": "Routes to the coaster family. A circuit whose final run is a series of low hills sized to the falling speed, with the model reporting felt g at each crest and a comb or arrow showing it. Narration ties hill height and crest radius to the speed left at that point. The challenge has the learner change one design number until a late hill gives (or loses) airtime. Tests assert each quoted crest g. Gate and review pass.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Explain how a coaster's block brake system keeps two trains from ever colliding.",
+      "expected_output": "Routes to the coaster family. Two trains on one circuit divided into blocks, each ending in a place a train can be stopped (lift, mid-course brake, final brake, station). The model is a deterministic block-logic state machine on top of the coaster simulation; the scene marks occupied and clear blocks with trackBand or a glow, never with red/green decoration on the structure. A preset or slider delays dispatch so a train is held at a block brake. Tests assert that no two trains ever share a block for any slider setting. Gate and review pass.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "How does a Ferris wheel work, and why doesn't it feel like anything even though you're going in a circle?",
+      "expected_output": "Routes to the wheel family, which has no dedicated example; the agent starts from the spinning-ride example and uses wheelSeat(). Cabins hang level from their own pivots, the rim is driven by tyres, and the model shows felt g varying by only a few hundredths between top and bottom at a realistic speed. The challenge asks for the speed at which the top would feel light and shows how far real wheels are from it. Tests assert the g swing against v²/(g·r). Gate and review pass.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Show how the rotor ride pins people to the wall when the floor drops away.",
+      "expected_output": "Routes to the spinner family. A drum with riders against the wall, spin-up, then the floor lowering only once rotorWall() says friction holds. Wall force and friction are drawn as arrows scaled to the model; the minimum speed is shown as a threshold on the chart. Sliders for speed and for how grippy the wall is. The challenge is to find the slowest speed that still holds. Tests assert μ·ω²·r ≥ g at the threshold and that it does not depend on rider mass. Gate and review pass.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Make an explainer of a log flume's big drop and splashdown.",
+      "expected_output": "Routes to the water family and reads its note: the library does not simulate water. The agent models the trough as a track and the splash-down as a brake zone, and the narration says that it is a simplification. Lift, drop, splash and float-back are separate steps; deceleration in the splash is shown as a g arrow. Tests assert the bottom speed against energy conservation with the stated losses. Gate and review pass.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "How does a trackless dark ride vehicle know where to go?",
+      "expected_output": "The router returns out-of-kit and the scaffolder refuses. The agent tells the user plainly that this skill models ride physics and has no kit for navigation and show control, does not fabricate a simulation, and offers the nearest thing it can do well (or suggests a general explainer tool).",
+      "files": []
+    }
+  ]
+}
