@@ -19,7 +19,7 @@ export const FAMILIES = Object.freeze({
     sim: ["TrackBuilder", "simulateCoaster", "profileAlongTrack", "timeAtDistance", "stateAt"],
     primitives: ["trackRails", "trackSupports", "stationPlatform", "chainLift", "brakeFins", "coasterTrain", "gForceComb", "vectorArrow"],
     beats: ["whole circuit", "chain lift and anti-rollback", "height becomes speed", "airtime over a crest", "banking in a turn", "magnetic brakes"],
-    controls: ["lift height", "rolling resistance", "train mass has no effect — say so"],
+    controls: ["lift height", "rolling resistance", "train mass has no effect: say so"],
     challenge: "change one design number until a crest goes weightless, or until the train only just makes it home",
   }),
   launch: Object.freeze({
@@ -75,7 +75,7 @@ export const FAMILIES = Object.freeze({
     primitives: ["plinth", "aFrameGeos", "strutField", "ringGeo", "mergedSolid", "driveTyre", "glowRing"],
     beats: ["whole wheel", "rim drive tyres", "cabins hang level", "why you feel almost nothing", "loading while turning", "capacity"],
     controls: ["rotation speed", "wheel diameter"],
-    challenge: "find the speed where the top of the wheel would feel light — and see how far real wheels stay from it",
+    challenge: "find the speed where the top of the wheel would feel light, and see how far real wheels stay from it",
     note: "No wheel example ships yet. Start from the spinning-ride example for the stage and hub, and use wheelSeat() for the numbers.",
   }),
   water: Object.freeze({

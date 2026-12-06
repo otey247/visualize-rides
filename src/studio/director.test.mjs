@@ -115,6 +115,33 @@ describe("studioPage", () => {
     assert.equal(c.draft, "forked");
   });
 
+  it("gives every control a name and keeps the shell's own copy plain", () => {
+    // Everything outside the scripts and the stylesheet is the shell's markup and visible copy.
+    const markup = html.replace(/<script>[\s\S]*<\/script>/, "").replace(/<style>[\s\S]*<\/style>/, "");
+    assert.doesNotMatch(markup, /\u2014|\p{Extended_Pictographic}|[\u2713\u2714]/u);
+    for (const button of markup.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? []) {
+      const text = button.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "").trim();
+      assert.ok(text || /aria-label="[^"]+"/.test(button), `button has no accessible name: ${button.slice(0, 80)}`);
+    }
+    assert.match(markup, /<canvas[^>]*role="img"[^>]*aria-label="3D scale model: How a &quot;Demo&quot; Ride Works/);
+    assert.match(markup, /aria-label="Step 01: [^"]+"/);
+    assert.match(markup, /id="sd-tune-btn" aria-expanded="false"/);
+    assert.match(markup, /id="sd-challenge-status" role="status"/);
+    assert.doesNotMatch(markup, /aria-live/); // readings change every frame: they must not be announced
+    assert.match(markup, /<noscript>/);
+  });
+
+  it("keeps page-wide keys to arrows and Space", () => {
+    // Single-letter shortcuts fire while someone dictates or types (WCAG 2.1.4).
+    assert.doesNotMatch(html, /e\.key === "[a-zA-Z]"/);
+  });
+
+  it("renders no subtitle or hint when a page gives none", () => {
+    const plain = studioPage({ title: "Plain", hint: "", steps: [{ tab: "a", title: "b", narration }], modelSrc: "", engineBundle: "" });
+    assert.doesNotMatch(plain, /class="sd-about"/);
+    assert.doesNotMatch(plain, /class="sd-hint"/);
+  });
+
   it("ships both themes in the stylesheet", () => {
     const css = directorCss();
     assert.match(css, /\[data-theme="dark"\]/);

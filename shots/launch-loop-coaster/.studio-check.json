@@ -1,8 +1,8 @@
 {
   "page": "launch-loop-coaster.html",
-  "sha256": "2f7b9c669471443ea28302cc9277c9934324122e7b997955a36cd1960315be53",
-  "fingerprint": "6232e561ad111904e1e7383a40a678e8722b1fda41e81bac06d82c9246f312af",
-  "checkedAt": "2026-12-06T14:55:52.123Z",
+  "sha256": "61b0b7a2bbabee976f8af29d652aa78e05e218d65fa96ae5e77f7fb53442faf5",
+  "fingerprint": "2b7bab6c13ee1fcbb5bf2de0ad872300cf6a301b2c1acaa9521208aa84a030e5",
+  "checkedAt": "2026-12-06T16:51:53.983Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "c8880421c63ad19f7adc39fd193358161a7441c974420643fea1b0e68cc7a47a"
+      "sha256": "3b4e65535250b67c2691e163415c9e4db04739e99bf73008850958eb545501cb"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "52ae388b55c5f4dbe9c82fb0700a58d7ea15bd4c5f2bf067412ebee3d8b51129"
+      "sha256": "3476ddb2c7fdb206595e56403defd6c2270f63144c115b2635756bd8d553d0a7"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "bc0ab588fd4ca2a7189714e3256b996d65ad465f465035d449c0e2658bd7562a"
+      "sha256": "38d4a18c04914eff0f5fda46796ed5267cc9f3ff77152b630be2415af2bee818"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "342d0d0465321cce36b3f43cf311a76e4081de64cebd6b34139859a43e0eff8b"
+      "sha256": "a3981f0f1fe9605cd62799c0f644b5343065d888b0516466f7a4e68037c8b730"
     }
   ],
   "rendered": [

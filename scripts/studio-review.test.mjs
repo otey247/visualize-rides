@@ -131,7 +131,7 @@ describe("verify", () => {
     assert.match(verifyReview(html).errors.join("\n"), /"reviewedBy" is empty/);
   });
   it("does not mistake a reviewer who says they are not the author for the author", () => {
-    for (const who of ["fresh-context subagent", "fresh-context subagent (Ride Physics & Concept Auditor), not the author", "Visual Design Director review, independent of the author", "reviewer B — never the author"]) {
+    for (const who of ["fresh-context subagent", "fresh-context subagent (Ride Physics & Concept Auditor), not the author", "Visual Design Director review, independent of the author", "reviewer B, never the author"]) {
       assert.equal(looksLikeSelfReview(who), false, who);
     }
     for (const who of ["the author", "author, second pass", "self-review", "same session as the build", "not the author's colleague but the author"]) {
@@ -143,7 +143,7 @@ describe("verify", () => {
   it("rejects open blockers and non-pass verdicts", () => {
     writeReview((r) => void (r.conceptual = { reviewedBy: "A", verdict: "blockers", blockers: [{ where: "step 2", problem: "86 km/h is not asserted", fix: "add a test" }], nits: [] }));
     const errors = verifyReview(html).errors.join("\n");
-    assert.match(errors, /open blocker — step 2: 86 km\/h is not asserted/);
+    assert.match(errors, /open blocker at step 2: 86 km\/h is not asserted/);
     assert.match(errors, /verdict is "blockers"/);
   });
   it("rejects a missing section", () => {
@@ -235,10 +235,10 @@ describe("seal", () => {
       visual: reply("v.json", JSON.stringify(pass("B"))),
     });
     assert.equal(res.ok, false);
-    assert.match(res.errors.join("\n"), /open blocker — step 1: wrong sign/);
+    assert.match(res.errors.join("\n"), /open blocker at step 1: wrong sign/);
   });
 
   it("needs the skeleton that brief writes", () => {
-    assert.throws(() => sealReview(html, { conceptual: reply("c.json", "{}") }), /run `brief` first/);
+    assert.throws(() => sealReview(html, { conceptual: reply("c.json", "{}") }), /Run `brief` first/);
   });
 });

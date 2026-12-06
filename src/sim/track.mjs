@@ -361,7 +361,7 @@ export class TrackBuilder {
     const cosTol = Math.cos(tolDeg * DEG);
     if (dot(dir, this.T) < cosTol || dot(dir, first.t) < cosTol || dot(this.N, first.n) < 0.999) {
       throw new Error(
-        `close(): layout does not line up — gap ${dist.toFixed(2)} m, ` +
+        `close(): layout does not line up: gap ${dist.toFixed(2)} m, ` +
           `end heading [${this.T.map((v) => v.toFixed(3))}] vs start [${first.t.map((v) => v.toFixed(3))}], ` +
           `gap direction [${dir.map((v) => v.toFixed(3))}]`,
       );

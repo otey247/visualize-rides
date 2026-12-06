@@ -113,7 +113,7 @@ export function scaffold({ slug, topic, family, from, dir, force }) {
   if (!cleanSlug) throw new Error("a <slug> such as `wooden-coaster` is required");
   const plan = planScaffold({ topic, family, from });
   const destDir = resolve(dir ?? join(ROOT, "examples", cleanSlug));
-  if (destDir === join(ROOT, "examples", plan.from)) throw new Error(`${cleanSlug} is the example itself — choose another slug`);
+  if (destDir === join(ROOT, "examples", plan.from)) throw new Error(`${cleanSlug} is the example itself. Choose another slug`);
   if (existsSync(destDir) && readdirSync(destDir).length > 0 && !force) {
     throw new Error(`${destDir} is not empty (use --force to overwrite the four starter files)`);
   }
@@ -149,7 +149,7 @@ function report(res) {
     `  1. model.mjs + model.test.mjs   the ride's layout, numbers and the test for every number you will quote`,
     `       node --test ${join(res.destDir, "model.test.mjs")}`,
     `  2. scene.mjs                    register every part the storyboard names`,
-    `  3. build.mjs                    your storyboard — then delete the \`draft\` line`,
+    `  3. build.mjs                    your storyboard, then delete the \`draft\` line`,
     `       node ${join(res.destDir, "build.mjs")}`,
     `  4. look at it                   node ${s("shoot.mjs")} ${res.html} --steps 0,2,4`,
     `  5. the gate                     node ${s("check-studio.mjs")} ${res.html}`,
