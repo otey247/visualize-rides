@@ -1,20 +1,20 @@
 {
   "sceneId": "launch-loop-coaster",
   "reviewer": "independent",
-  "round": 2,
+  "round": 1,
   "locks": {
-    "html": "69554a5f290bd7a33c7c49bc5bc2d3f83772e9342994ee94df86545501426f2e",
+    "html": "d065aaa87f71451abbe00cfee539ff7d72233c62dace9611ce4ec7988b0deeb1",
     "sources": {
-      "model.mjs": "20b7934408a833f02f73e5c90f5d032a504572a6de11a9ebf7f442af2b0e438c",
-      "model.test.mjs": "7322a1ea93fbea7f849a6441c5220a33a2abcb10b2ba82cc3e2c3191aa893066",
-      "scene.mjs": "40f3388ba5d881ce569fbf29bb4e6a4be1bd3afa3fa9a986ea05a394e43b9b86",
-      "build.mjs": "19ab037f9ea20d71a58bf06c5d12a2891861a5f02b90548fc334dafc7da8a406"
+      "model.mjs": "44d35afea57f5f62e8a7a84ef0030b44ac545ada38c0c6d07f2f51df62cd5c1f",
+      "model.test.mjs": "060b02caa1183a66ba3de10eb585177dba66f0c55d2be2c412d18c343ea27c08",
+      "scene.mjs": "ecd7e971b5579e82cfef6f8a9acdfbbb5f1286666259a743c027134a1a6a2d83",
+      "build.mjs": "80658196dc5e69c6f1858c0b31196499dd84889e67e9d0d01af30e707e92920b"
     },
     "shots": {
-      "step0-light.png": "6b7da0bab7040be6f4195aa33549bad4efbb826026ada181a602997d0de69637",
-      "step0-dark.png": "74d8ee88ab80acc89f85785405cd543c3341568230998841e67bb90c7d169a95",
-      "mid-focus.png": "bc0ab588fd4ca2a7189714e3256b996d65ad465f465035d449c0e2658bd7562a",
-      "final-step.png": "da621d72e6b5d7af5fdfdaecf74df06118d0392f1dce4cdee5755df68dd75a7e"
+      "step0-light.png": "82e54ccd6b44d1ff2e503ea02ceb3fbe02b294031e22cd3572b674dba8783fa7",
+      "step0-dark.png": "fd4fbe8a17e34a29f9bfbb2073dc87f7ffa783fdf0769ca9bc50c12cde3e1d65",
+      "mid-focus.png": "96cf6c9a9dcb8446c0b4e5a48042dbbee7b8de34a0f82d4fd680433fb95189f8",
+      "final-step.png": "770b0d1891f499ed91599d4f140a0c22685b6ab2c28a37a0b1d9f78ce74d303c"
     }
   },
   "conceptual": {
@@ -23,78 +23,79 @@
     "blockers": [],
     "nits": [
       {
-        "where": "model.mjs / model.test.mjs: return-leg hill",
-        "note": "The rise into the brake run is an airtime hill: global min felt g is -0.4 g at the default and -0.5 g at 94 km/h (s about 343). The test and the CONTROLS comment ('never below -0.4 g') only cover the loop (loopMinG), so the whole-ride minimum is untested and the comment is not strictly true at the top of the slider. Within the -1 to +5 g envelope and not quoted in the story, but the trace chart shows it. Assert maxG/gVertMin ride-wide or soften the comment."
+        "where": "Step 4 Teardrop and the Circular loop preset",
+        "note": "The circular preset shows 6.7 g at the default launch and up to 7.3 g at 94 km/h. That is well above the sustained +5 g that real rides stay under. The page never says a circle is more than riders could take. The code comment only guarantees the 5 g limit for the teardrop. Consider adding a few words such as 'more than riders could take'."
       },
       {
-        "where": "Step 2 narration 'twenty-two metres up'",
-        "note": "Hardcoded. True above the loop base (top y 26.0 m, base rail 4 m, so 22.0 m), asserted only via LOOP_HEIGHT === 22, not the model's top height. Say 'twenty-two metres above its base' or assert the height."
+        "where": "Step 2 and step 3 narration",
+        "note": "Checked: 4.6 g at the bottom (peak 4.567) and 0.9 g at the top. The top value recomputes from first principles as v²/(r·g) − 1 = 11.96²/(7.67×9.81) − 1 = 0.90. The 43 km/h at the top is 12 percent below the frictionless 50.1 km/h. 'A little lost to friction and air' undersells that, and the loss is not asserted separately by any test. Consider 'some' instead of 'a little'."
       },
       {
-        "where": "Step 2 'a little lost to friction and air'",
-        "note": "Recomputed: ideal top speed from entry 89.8 km/h over +22 m is 49.7 km/h; model gives 43.1 km/h (specific energy 35.6 to 33.3 m, about 6.5% loss, about 0.07 g resistance). Energy is otherwise conserved (my own v^2/2g + y check along the loop is monotone decreasing). 'A little' is acceptable; the 7 km/h gap is visible, so the wording is at its limit."
+        "where": "Step 4 narration, test 'circular loop'",
+        "note": "The circle's bottom-minus-top spread of about 6.4 g matches the frictionless 6 g plus friction. 6.7 g does not follow directly from the 22 m height. It also depends on the model's launch and friction losses. This is fine as a live figure."
       },
       {
-        "where": "Step 3 (Upside down)",
-        "note": "Checked: rTop = 7.67 m, v = 11.97 m/s gives v^2/(r g) - 1 = 0.90, matches. Bottom 4.6 g peaks at s = 87.8 m with more than 4 g for about 1.1 s and more than 3 g for about 2.2 s, plausible. The text never states the condition (needs v^2/r above g) that makes 'nobody falls out' true. It is only implied by 'fast enough', and the 0.9 g figure does the work. A one-clause hint would help."
+        "where": "Step 5 Brakes narration",
+        "note": "'The faster they pass, the harder they drag' is true at low speed. Real eddy-current drag levels off and then falls at high speed. The model uses drag proportional to speed. The page also does not say that eddy-current brakes cannot hold a train. Drive tyres or friction brakes are still needed, though 'drive tyres then roll it into the station' covers part of this."
       },
       {
-        "where": "Telemetry 'Felt' / launch step",
-        "note": "Felt g is the vertical component only (1.0 g during launch) while the narration speaks of 1.0 g push backward. The learner sees 'Felt 1.0 g' next to a 1.0 g push; the real resultant is about 1.4 g tilted. Consider labelling the telemetry 'Felt (seat)'."
+        "where": "Step 1 Launch narration",
+        "note": "'Magnets bolted to the train are dragged along' fits a linear synchronous motor. Other launches use induction motors with a fin on the train. The step does not say which type it describes. It is generic enough not to be wrong."
       },
       {
-        "where": "Teardrop step / circle preset",
-        "note": "6.7 g (7.3 g at 94 km/h) for the circle is hypothetical and beyond sustained-g limits. The narration frames it as 'would press', which is fine, but the Circular loop preset lets the learner ride it and the challenge accepts it. A one-line note that no real ride runs that would be safer. Launch ranges 82-86 km/h give a negative top g for the circle, which the success text covers."
+        "where": "Model simplification",
+        "note": "The train is a point mass that follows the rail. A real 15 to 20 m train is comparable to the 22 m loop. Speed and g would differ along the train, and the apex radius is only 7.7 m. This does not harm any claim the page makes, but a teacher might ask about it."
       },
       {
-        "where": "Hardware wording",
-        "note": "Linear synchronous launch, eddy-current fin brakes and drive-tyre return are generic and not tied to a named ride. The page does not say that real launch rides add anti-rollback and fault detection if a train fails to clear the loop. The success text's 'a real ride would never dispatch that slow' covers the idea."
+        "where": "Tune it (step 6) and the launch-speed slider",
+        "note": "The slider goes down to 82 km/h, where the teardrop top reads −0.35 g. The success text says a real ride would never dispatch that slow. That is true and is consistent with the challenge band of 0 to 0.5 g, which the tests confirm is solvable for both presets from 85 to 87 km/h (teardrop) and 87 to 89 km/h (circle). It is unsolved on arrival, and a launch 4 km/h slower gives a top force below zero, so the success text is true."
       },
       {
-        "where": "Tests",
-        "note": "node --test passes 19/19. Quoted figures (90 km/h in 2.3 s, 4.6 g, 43 km/h, 0.9 g, 70 km/h, 6.7 vs 4.6 g) are asserted by toFixed on the model output. 'about twenty' for brake exit is asserted within 3 km/h; the model exits at the 6 m/s tyre speed, about 21.6 km/h. Launch time recomputed (25-2.5)/g = 2.29 s, matches."
+        "where": "Hard-coded figures 'twenty-two metres', '22 m loop', 'about twenty' km/h",
+        "note": "The tests assert the LOOP_HEIGHT constant and the brake exit speed within ±3 km/h. They do not read the apex height off the track. I measured the apex myself: rail height 26.0 m minus a base of 4.0 m, which is 22 m. Consider asserting it in a test."
+      },
+      {
+        "where": "Whole-lap g",
+        "note": "The lap stays within about −0.6 g (the airtime hill before the brakes) to +5 g across the slider. The teardrop loop peaks at 4.97 g at 94 km/h. The step text never mentions the airtime hill, which is harmless."
       }
     ]
   },
   "visual": {
-    "reviewedBy": "fresh-context subagent (Visual Design Director)",
-    "verdict": "blockers",
-    "blockers": [
-      {
-        "where": "Step 6 Brakes (extra-launch-loop-coaster-visual/step5-light.png)",
-        "problem": "The camera pushes the scene under the HUD. Track rails and the bridge run through the page subtitle 'Magnets fling the train into a vertical loop', so it is hard to read. The station roof and block sit behind the Dark/Sound buttons and the chart card. The brake fins that the narration is about are not clearly visible. The train sits on a blue strip, and the label 'Eddy-current brake fins' points at the train, not at fins or magnets. Nothing shows drag growing with speed.",
-        "fix": "Reframe the brakes camera so the brake section sits mid-frame and clear of the title block, the top-right buttons and the chart card. Light the fin and magnet pair in the accent colour, with the train in neutral. Add a drag-force arrow or glow sized by the braking g. Anchor the label on the fins."
-      },
-      {
-        "where": "Step 1 The ride (step0-light.png / step0-dark.png)",
-        "problem": "The chart card covers the far end of the track. The loop's right-hand end and part of the hill run under the card (about x 1545-1700, y 550-605 at 2x), so the machine is not fully clear of the card. The baseplate's front edge also runs under the caption pill. The train and the launch strip are tiny. The ride reads as a generic loop-and-hills layout, not as a launch coaster.",
-        "fix": "Shift or scale the opening camera so the whole circuit sits left of and below the chart card and above the caption. Zoom a little closer, or lift the launch train and stators with the accent so the launch is the first thing seen."
-      }
-    ],
+    "reviewedBy": "fresh-context subagent (Visual Design Director review)",
+    "verdict": "pass",
+    "blockers": [],
     "nits": [
       {
-        "where": "Step 5 Teardrop (step4-light.png)",
-        "note": "The felt-g comb is a large translucent red-to-blue sheet that hides the loop's inner structure and the supports. The 'Comb height = felt g' dot sits in the middle of the sheet and points at nothing specific. A peak-value tag such as '4.6 g' on the comb would tie height to a number. Showing the circular comparison side by side would also help."
+        "where": "step 0 light/dark",
+        "note": "Whole machine is in frame and clear of title, chart card (about 25 px of air at the right-hand curve), caption and dock. But the ride is small on a very large slab, so the loop and train are tiny and a lot of canvas is empty. Cropping closer would help a screen-share."
       },
       {
-        "where": "Step 3 Upside down (mid-focus.png)",
-        "note": "The blue seat-force arrow is short and thin beside the train. Its length does not obviously relate to 0.9 g, and it is easy to miss. The label's leader line crosses the support strut. Riders are visible, but in orange rather than neutral."
+        "where": "step 0 dark",
+        "note": "Callout leader lines (Magnetic launch track, Vertical loop) nearly vanish against the dark ground. The light-grey slab is bright and glary against the near-black page."
       },
       {
-        "where": "Step 7 Tune it (final-step.png)",
-        "note": "The 'Now you try' card sits tight against the track, and the loop comb is small at this zoom. The 'Top of loop: 0.9 g' label is clear."
+        "where": "step 3 'Into the loop'",
+        "note": "Narration is about about 4.6 g near the bottom, but the focus is at the top of the loop. The seat-force arrow is small and the telemetry reads 1.0 g, so no quantity near 4.6 g is visible. Frame the bottom or scale the arrow so the number reads."
       },
       {
-        "where": "Step 2 Launch (step1-light.png)",
-        "note": "Good overall. The stator strip is saturated blue along its whole length, so the travelling magnetic wave is not distinguishable from a static fill. The orange push arrow is short for 1.0 g."
+        "where": "step 4 'Upside down'",
+        "note": "Camera crops the lower half of the loop behind the caption and dock. The small blue seat-force arrow sits in front of a support strut and is hard to read. Riders show only as salmon car blocks."
       },
       {
-        "where": "Dark theme (step0-dark.png)",
-        "note": "Legible with edges kept. The baseplate is a bright light grey against near-black, so it glares and flattens the track. Darkening the clay in dark mode would help. The speed shown (79-80 km/h) differs from light mode (82), but this is only animation timing."
+        "where": "step 5 'Teardrop'",
+        "note": "The translucent comb overlaps itself where the track crosses, which muddles the teardrop silhouette. The 'Comb height = felt g' dot sits in the middle of the comb over supports. The circle-versus-teardrop comparison in the narration is not visible without switching presets."
       },
       {
-        "where": "Step 6 Brakes",
-        "note": "The HUD shows 26 km/h while the narration says the train leaves at about 20, a small mismatch depending on the frame."
+        "where": "step 6 'Brakes'",
+        "note": "Brake fins use the same blue as the launch stators, and the red drag arrow is very small. Labels are clear of each other and the HUD."
+      },
+      {
+        "where": "step 7 (final-step.png)",
+        "note": "The 'Now you try' card sits almost touching the top-left of the track and slab. The loop is small in this wide view, so the comb and 0.9 g label are hard to read."
+      },
+      {
+        "where": "all steps",
+        "note": "Color Lock holds. Structure is neutral clay, and color appears only on focused parts, the comb, force arrows, stators and brake fins. No decoration found."
       }
     ]
   }

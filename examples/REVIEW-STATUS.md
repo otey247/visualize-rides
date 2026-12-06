@@ -9,18 +9,59 @@ record the reviewers left.
 
 | example | independent review | what that means |
 | --- | --- | --- |
-| `wave-swinger` | **valid** — both reviewers passed it | `studio-review.mjs verify` accepts it. Their nits are in `review.json`. |
-| `launch-loop-coaster` | **not valid** — physics passed, visual had 2 blockers in the last round | Both blockers were fixed afterwards, and one caption was corrected later (below). The page as it is now has not been seen by a reviewer. |
-| `lift-hill-coaster` | **not valid** — visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
-| `drop-tower` | **not valid** — physics had 2 blockers and visual had 1 in the last round | All three were fixed afterwards. The fixed page has not been seen by a reviewer. |
-| `swinging-ship` | **not valid** — visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
+| `wave-swinger` | **valid** — both reviewers passed it (first cycle) | `studio-review.mjs verify` accepts it. Their nits are in `review.json`. |
+| `launch-loop-coaster` | **valid** — both reviewers passed it (second cycle, round 1) | `verify` accepts it. |
+| `lift-hill-coaster` | **valid** — both reviewers passed it (second cycle, round 2) | `verify` accepts it. |
+| `drop-tower` | **valid** — both reviewers passed it (second cycle, round 2) | `verify` accepts it. |
+| `swinging-ship` | **not valid** — visual passed, physics had 1 blocker in round 2 of the second cycle | The blocker was fixed afterwards. The fixed page has not been seen by a reviewer. |
 
-For the four that are not valid, `review.json` is locked to the page the reviewers saw, which is no
-longer the page that ships. `verify` rejects it for both reasons: open blockers, and changed files.
+For `swinging-ship`, `review.json` is locked to the page the reviewers saw, which is no longer the
+page that ships. `verify` rejects it for both reasons: an open blocker, and changed files.
 
-## What the last round found, and what was changed
+## The second review cycle
 
-### launch-loop-coaster
+The person who owns this repository asked for a second cycle on the four pages that had no valid
+review, which restarts the two-round count for them. Each round used two new fresh-context
+reviewers per page, one for physics and one for visuals, and none of them had seen an earlier round.
+
+### Round 1
+
+- `launch-loop-coaster`: both passed.
+- `lift-hill-coaster`: physics had 1 blocker and visual had 3.
+  - *The banked-turn speed was printed with no unit, next to a different speed with one.* It now
+    reads "kilometres an hour".
+  - *The brakes step talked about fins that could not be seen.* A fin under each car is drawn and
+    lit on that step, and the magnets have their own label.
+  - *The 58° bank was in the text but not on screen.* A gauge at the middle of the turn (a level
+    line, the tilted track line and the angle between them) carries a "58° bank" label.
+  - *The top of the lift sat under the chart card, and the anti-rollback label pointed at the
+    wrong thing.* The lift view was reframed. The hook under the front car and the dogs under each
+    car are drawn, and the label points at the dogs.
+- `drop-tower`: visual had 1 blocker. *The fail-safe step was about the buffers, but none could
+  be seen, and its two labels sat 13 px apart.* The step's loop now opens just after the brakes
+  take hold, so the gondola is seen braking down onto the extended buffers. The magnets label is
+  anchored on the other side of the tower. (A first attempt opened the loop earlier, in free fall;
+  a probe of the model caught it before the gate was run.)
+- `swinging-ship`: visual had 1 blocker. *The end-row marker was a bare dot in empty air, joined
+  to the pivot by a long line.* It is now a faded copy of the end row (bench and riders) at its
+  turning point, with an angle arc from straight down.
+
+### Round 2
+
+- `lift-hill-coaster`: both passed.
+- `drop-tower`: both passed.
+- `swinging-ship`: visual passed. Physics had 1 blocker. *"A full boat and an empty one keep
+  almost exactly the same beat" is untested, and the model cannot show it: it has no mass in it.*
+  The round-1 physics reviewer had passed the page and listed the same sentence as a nit. **Fixed
+  after the last round:** the sentence now says "Longer arms make a slower beat", which a test
+  asserts (the period grows with the square root of the arm length). No reviewer has seen this
+  wording.
+
+There is no round 3, so the cycle ends with `swinging-ship` not valid.
+
+## The first review cycle
+
+### launch-loop-coaster (first cycle)
 
 - *Brakes step: the camera pushed the scene under the title and buttons, the fins were hard to
   see, and nothing showed the drag.* The view was reframed, the label now points at the fins, and
@@ -36,7 +77,7 @@ longer the page that ships. `verify` rejects it for both reasons: open blockers,
   condition and says the harnesses hold riders when it is not met, and the label reads "Seat force
   at the top". Both reviewers had read the earlier wording and neither raised it.
 
-### lift-hill-coaster
+### lift-hill-coaster (first cycle)
 
 - *"Riders float free of the seat" with no mention of restraints.* The airtime step and the
   challenge now say riders are held in by their lap bars.
@@ -44,7 +85,7 @@ longer the page that ships. `verify` rejects it for both reasons: open blockers,
   step now names the speed the bank suits and quotes the sideways load this train actually has,
   live from the model.
 
-### drop-tower
+### drop-tower (first cycle)
 
 - *"Latch hooks: the only connection" read as a single point of failure.* The step now describes
   the hooks under the catch car and the shoulder restraints, and makes no "only" claim.
@@ -54,7 +95,7 @@ longer the page that ships. `verify` rejects it for both reasons: open blockers,
 - *The buffers could not be seen on the fail-safe step.* They are drawn larger and the camera
   frames the catch.
 
-### swinging-ship
+### swinging-ship (first cycle)
 
 - *The success text said "seat load zero", which was only true at one end of the accepted range.*
   The check and the text now agree, the numbers are live, and a test covers the whole accepted
@@ -62,13 +103,13 @@ longer the page that ships. `verify` rejects it for both reasons: open blockers,
 - *"A swing half as high takes barely less": the test halves the angle, not the height.* The
   narration now says "half as wide", and the test checks it at the slider extremes.
 
-## How to make them valid
+## How to make `swinging-ship` valid
 
-Each needs a new review cycle on the page as it is now:
+It needs a new review cycle on the page as it is now:
 
 ```sh
-node scripts/studio-review.mjs brief dist/<slug>.html       # two prompts, two fresh reviewers
-node scripts/studio-review.mjs seal dist/<slug>.html --conceptual reply-1.json --visual reply-2.json
+node scripts/studio-review.mjs brief dist/swinging-ship.html       # two prompts, two fresh reviewers
+node scripts/studio-review.mjs seal dist/swinging-ship.html --conceptual reply-1.json --visual reply-2.json
 ```
 
 That is a decision for a person, not for the agent that built the pages: starting the count again

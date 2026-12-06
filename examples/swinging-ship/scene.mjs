@@ -4,8 +4,10 @@
 import {
   ACCENT_TOKENS,
   THREE,
+  angleArc,
   ballGeo,
   boxGeo,
+  createGlowMaterial,
   createRideStage,
   cylGeo,
   cylinder,
@@ -294,15 +296,29 @@ export function mount(canvas, ctx) {
   const push = vectorArrow({ color: "orange", radius: 0.16, headLength: 0.9, headRadius: 0.4 });
   stage.registerPart("push", group("push", push.group), { anchor: () => pushAt });
 
-  // Where the two tracked rows turn round at the top, with a spoke from the pivot and a plumb line.
-  const apex = (name, color) => {
-    const dot = glowDot({ radius: 0.26, color });
-    const spoke = glowRod({ radius: 0.045, color, opacity: 0.55 });
-    const at = [0, 0, 0];
-    return { dot, spoke, at, group: group(name, dot, spoke.group) };
+  // Where the two tracked rows turn round at the top: a faded copy of the row (bench and riders)
+  // standing at its turning point, a spoke from the pivot and a plumb line. The end row also gets
+  // an angle arc from straight down, the "degrees round" its seat load depends on.
+  const ghostGeo = (k) => {
+    const g = rowGeos(lay, k, 1);
+    return mergeGeo([...g.bench, ...g.riders]);
   };
-  const apexMid = apex("apex_mid", "cobalt");
-  const apexEnd = apex("apex_end", "teal");
+  const apex = (name, color, k, withAngle) => {
+    const ghost = new THREE.Mesh(ghostGeo(k), createGlowMaterial(color, { opacity: 0.42 }));
+    ghost.name = `${name}_ghost`;
+    ghost.renderOrder = 3;
+    const ghostPivot = new THREE.Group();
+    ghostPivot.add(ghost);
+    const dot = glowDot({ radius: 0.2, color });
+    const spoke = glowRod({ radius: 0.045, color, opacity: 0.55 });
+    const angle = withAngle ? angleArc({ radius: 3.2, thickness: 0.12, color, opacity: 0.75 }) : null;
+    const at = [0, 0, 0];
+    const parts = [ghostPivot, dot, spoke.group];
+    if (angle) parts.push(angle.group);
+    return { k, ghost, ghostPivot, dot, spoke, angle, at, group: group(name, ...parts) };
+  };
+  const apexMid = apex("apex_mid", "cobalt", MID_ROW, false);
+  const apexEnd = apex("apex_end", "teal", END_ROW, true);
   stage.registerPart("apex_mid", apexMid.group, { anchor: () => apexMid.at });
   stage.registerPart("apex_end", apexEnd.group, { anchor: () => apexEnd.at });
   const plumb = glowRod({ radius: 0.04, color: "gold", opacity: 0.5 });
@@ -324,6 +340,13 @@ export function mount(canvas, ctx) {
       mark.spoke.set(pivot, p);
       mark.dot.material.color.copy(gColor(g));
       mark.spoke.material.color.copy(mark.dot.material.color);
+      // The ghost row hangs from the pivot like the real one, swung out to the turning point.
+      mark.ghostPivot.position.set(0, lay.pivotHeight, 0);
+      mark.ghostPivot.rotation.z = amp;
+      if (mark.angle) {
+        mark.angle.group.position.set(pivot[0], pivot[1], pivot[2]);
+        mark.angle.set(amp + lay.rowAngles[row]);
+      }
     }
     plumb.set(pivot, onSwing(0, lay.arm + 0.2));
   };
@@ -347,6 +370,11 @@ export function mount(canvas, ctx) {
       swapSolid(row.bench, mergeGeo(g.bench), EDGE);
       swapSolid(row.people, mergeGeo(g.riders), EDGE);
     }
+    for (const mark of [apexMid, apexEnd]) {
+      mark.ghost.geometry.dispose();
+      mark.ghost.geometry = ghostGeo(mark.k);
+    }
+    apexKey = "";
     for (const [name, cfg] of Object.entries(presetsFor(lay))) stage.setCameraPreset(name, cfg);
   };
 

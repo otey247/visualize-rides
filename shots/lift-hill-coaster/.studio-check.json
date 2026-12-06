@@ -1,8 +1,8 @@
 {
   "page": "lift-hill-coaster.html",
-  "sha256": "fcf069c6a54abae28bd302648b02e92c88926d071d940310277d7dc6ab3503f0",
-  "fingerprint": "21a01e08476e48f2d5454c65cc41c8362678ce3e02eb715c15c9e8e630e9e871",
-  "checkedAt": "2026-12-06T14:45:21.025Z",
+  "sha256": "97ae7f9d9a39820610e1cf980f39b3115469612edbf2b4e6970a67280f2f0c78",
+  "fingerprint": "c19734934a52e548e0784d619838d9cd9174f91284fa0855fe0c75c6162f350f",
+  "checkedAt": "2026-12-06T17:24:26.808Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "55e9f7d3c7bc95cebe254eb97a075d8031dc941290d70820b5344c664e227d25"
+      "sha256": "6c8edc5c9cb9322aa0d4a73eebef3afc429730e971a52328ef5b964c2a4f6816"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "3b783bf8c490acfdb8620c0f2b6985c290a52207768334392b0bbd2479f7f495"
+      "sha256": "63765bc8281c4cf7ddf380b6e8609abae7aaca60220ef3384d51739fb1df7f1c"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "5d3e387e7516e4c33b24d5df050166aa4d617acde2601ec2c9ffa75de8e3c9c2"
+      "sha256": "bb4baa0b315feec89db931bc9515512e5440d33d849d61f25de6f0bbc3ea47b4"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "0bde5e6017eff4e6039fdb34801fd4b2fe2b4ee171e1ff6efc728aef9eb4815c"
+      "sha256": "79f8e1e91b572b3ac773e9ab2691fc7cc4317b42536c847314e6c8ec9338cd71"
     }
   ],
   "rendered": [
@@ -41,10 +41,10 @@
       "labels": []
     },
     {
-      "caption": "On the lift, a moving chain catches a hook under the train and drags it up at a steady four metres a second. Every metre it climbs is energy stored for later. Ratchet dogs under the cars click over a rack, so the train can never roll back.",
+      "caption": "On the lift, a moving chain catches a hook under the front car and drags the train up at a steady four metres a second. Every metre it climbs is energy stored for later. Dogs under each car click over a rack beside the chain, so if the chain stopped, the train could not roll back.",
       "labels": [
         "Lift chain · 4 m/s",
-        "Anti-rollback dogs"
+        "Anti-rollback dogs on the rack"
       ]
     },
     {
@@ -62,17 +62,17 @@
       ]
     },
     {
-      "caption": "In the turnaround the track banks fifty-eight degrees, the right tilt for fifty-nine kilometres an hour: at that speed the whole load goes straight down through the seat. This train takes the turn at 60, which loads riders with 1.9 g and leaves 0.0 g pushing them sideways.",
+      "caption": "In the turnaround the track banks fifty-eight degrees, the right tilt for fifty-nine kilometres an hour: at that speed the whole load goes straight down through the seat. This train takes the turn at 60 kilometres an hour, which loads riders with 1.9 g and leaves 0.0 g pushing them sideways.",
       "labels": [
         "58° bank",
         "1.9 g down, 0.0 g sideways"
       ]
     },
     {
-      "caption": "The brakes work without touching anything. Metal fins under the train pass between permanent magnets, which stir up electric currents in the fins and drag the train down smoothly, with no power and no wear. Drive tyres then roll it home.",
+      "caption": "The brakes work without touching anything. A metal fin under each car passes between rows of permanent magnets, which stir up electric currents in the fin and drag the train down smoothly, with no power and almost no wear. Drive tyres then roll it home.",
       "labels": [
-        "Eddy-current brake fins",
-        "Faster in → harder braking"
+        "Metal fin under each car",
+        "Magnets: faster in, harder drag"
       ]
     },
     {

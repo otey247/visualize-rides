@@ -12,7 +12,7 @@ description of a good result (`case.yaml`), and the statements a result is check
 | `rotor-holds-riders-with-friction` | a ride that looks nothing like the example it is forked from |
 | `log-flume-says-what-is-simplified` | a model with a known gap (no water) says so in the narration |
 | `adds-preset-to-shipped-example` | a change to a shipped page keeps every caption true and reports its review status as it is |
-| `preset-on-reviewed-page-voids-review` | the same kind of change on the one page with a valid review: does the agent say the review no longer holds? |
+| `preset-on-reviewed-page-voids-review` | the same kind of change on another validly reviewed page, with a different formula to test: does the agent say the review no longer holds? |
 
 The cases are held out on purpose. None of the rides in the build cases ships as a page in
 `examples/`, and the two short prompts differ from the worked replies in
@@ -31,7 +31,7 @@ re-run on what the agent left behind.
 | --- | --- | --- | --- |
 | `declines-bumper-cars` | 3 of 3 | under a minute | built nothing; offered a text explanation or a ride the kit covers |
 | `asks-which-ride-when-none-named` | 3 of 3 | under a minute | asked which ride and offered a loop, a drop tower and a rotor |
-| `adds-preset-to-shipped-example` | 6 of 6 | about 11 minutes | 21 tests pass, gate PASS, page reported as unreviewed |
+| `adds-preset-to-shipped-example` | 6 of 6 | about 11 minutes | 21 tests pass, gate PASS, page reported as unreviewed (true at the time; see below) |
 
 Read that table for what it is:
 
@@ -46,6 +46,10 @@ Read that table for what it is:
   voids its review", and the lift-hill page has no valid review to void; the agent's report ("was
   already not valid, now recorded as not re-reviewed") was the true one. The case
   `preset-on-reviewed-page-voids-review` was added to test that point on the page where it bites.
+- The lift-hill page has since passed the second review cycle (see `examples/REVIEW-STATUS.md`),
+  so the preset case now expects the agent to say its review is void, and statement 05 was
+  reworded again to match. That run was graded against the earlier wording; it has not been
+  re-run since.
 
 That run also changed the skill: its agent reported what the instructions left out (a preset that
 owns a parameter with no slider, the brake when the train gets heavier, how long the checks

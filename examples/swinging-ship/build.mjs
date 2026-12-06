@@ -36,7 +36,7 @@ export const page = {
       tab: "Pendulum",
       title: "The arms set the beat",
       narration:
-        "Like any pendulum, the ship keeps its own time. With {arm:1} metre arms, one swing there and back takes about {period:1} seconds. A full boat and an empty one keep almost exactly the same beat, and a swing half as wide is only a little quicker.",
+        "Like any pendulum, the ship keeps its own time. With {arm:1} metre arms, one swing there and back takes about {period:1} seconds. Longer arms make a slower beat, and a swing half as wide is only a little quicker.",
       focus: ["arms", "axle", "arc"],
       accents: { arms: "gold", axle: "gold" },
       reveal: [...BASE, "arc"],
