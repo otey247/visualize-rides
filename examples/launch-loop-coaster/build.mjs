@@ -78,13 +78,13 @@ export const page = {
       tab: "Upside down",
       title: "Why nobody falls out",
       narration:
-        "Upside down, nobody falls out. The train is still moving fast enough that the track has to push it round the curve, so riders stay pressed into their seats, here at {loopTopG:1} g.",
+        "Upside down, nobody falls out. While the train is fast enough, the track has to push it round the curve, and that push presses riders into their seats: {loopTopG:1} g here. Launch too slowly and it falls below zero, and the harnesses hold the riders instead.",
       focus: ["train", "gforce"],
       accents: { train: "orange" },
       reveal: [...BASE, "gforce"],
       camera: { preset: "looptop" },
       sim: { launchSpeed: 90, thrust: 1, phase: "looptop" },
-      callouts: [{ target: "gforce", label: "{loopTopG:1} g into the seat at the top", place: "left" }],
+      callouts: [{ target: "gforce", label: "Seat force at the top: {loopTopG:1} g", place: "left" }],
     },
     {
       tab: "Teardrop",

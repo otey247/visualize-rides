@@ -17,7 +17,7 @@ text changed in that pass.
 | Example | Independent review | What that means |
 | --- | --- | --- |
 | `wave-swinger` | **Not valid.** Both reviewers passed it before the shell change | The physics and story they passed are unchanged. The page chrome they saw is not the chrome that ships. Their nits are in `review.json`. |
-| `launch-loop-coaster` | **Not valid.** Physics passed, visual had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
+| `launch-loop-coaster` | **Not valid.** Physics passed, visual had 2 blockers in the last round | Both blockers were fixed afterwards, and one caption was corrected later (below). The page as it is now has not been seen by a reviewer. |
 | `lift-hill-coaster` | **Not valid.** Visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
 | `drop-tower` | **Not valid.** Physics had 2 blockers and visual had 1 in the last round | All three were fixed afterwards. The fixed page has not been seen by a reviewer. |
 | `swinging-ship` | **Not valid.** Visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
@@ -36,6 +36,13 @@ files and for the blockers recorded in their last round.
 - *Opening view: the far end of the track ran under the chart card, the base ran under the
   caption, and nothing said "launch coaster".* The view was reframed clear of both, and the launch
   track and the loop are labelled.
+- **Found after the review, by a script and not by a reviewer.** The "Upside down" step said the
+  train is fast enough that riders "stay pressed into their seats". That is true at the default
+  launch speed and false at the slow end of the slider, where the model gives -0.3 g at the top
+  of the loop. `.agents/skills/ride-visualization/scripts/storyboard-report.mjs` prints every
+  caption at both ends of every slider, and that is where it showed. The caption now states the
+  condition and says the harnesses hold riders when it is not met, and the label reads "Seat force
+  at the top". Both reviewers had read the earlier wording and neither raised it.
 
 ### lift-hill-coaster
 

@@ -22,12 +22,15 @@ npm test
 npm run check
 ```
 
-`npm test` covers the physics, the page shell, the router, the scaffolder, the gate helpers and every example's model. `npm run check` builds every example, runs the headless Chrome gate on each (about a minute per page), and reports whether each still carries a valid review.
+`npm test` covers the physics, the page shell, the router, the scaffolder, the gate helpers, every example's model and the skill's scripts. `npm run check` builds every example, runs the headless Chrome gate on each (about a minute per page), and reports whether each still carries a valid review.
 
 ## Repository layout
 
 ```text
 SKILL.md                 what an agent reads first: the pipeline
+.agents/skills/ride-visualization/
+                         the skill for working in this repository: per-family playbooks, storyboard craft,
+                         pre-review checklist, worked examples, storyboard-report and contact-sheet, test prompts
 references/              the four manuals SKILL.md points to
 docs/                    architecture, configuration, troubleshooting, skill guide, UX review record
 src/sim/                 ride physics: pure functions, no DOM, no three.js
@@ -46,7 +49,7 @@ evals/                   held-out prompts for judging the skill
 
 1. Create a focused branch and keep unrelated changes out of the pull request.
 2. Follow the conventions for the area you are changing, listed below.
-3. Run `npm test` and `npm run check`. If you changed the README or a document it links to, also run `npm run check:readme`.
+3. For an example whose captions, sliders, presets or model changed, run `node .agents/skills/ride-visualization/scripts/storyboard-report.mjs <slug>` and read what it prints. Then run `npm test` and `npm run check`. If you changed the README or a document it links to, also run `npm run check:readme`.
 4. Include tests for behavior changes. A new physics function gets a test against a closed-form result, not a snapshot of its own output.
 5. Include screenshots for page changes. If the change is visible in the README images, retake them with `node scripts/readme-shots.mjs` after `npm run build`.
 6. Describe the reason for the change, the test and gate results you observed, and any breaking change.
@@ -56,6 +59,7 @@ Changing an example or the page shell retakes the gate screenshots and voids the
 ### Adding an example
 
 1. Run `node scripts/new-ride.mjs <slug> --topic "<prompt>"` and follow the pipeline in [SKILL.md](SKILL.md).
+   `.agents/skills/ride-visualization/` has the playbook for each ride family and the checklist to go through before a review round.
 2. It ships only when `npm test` passes, `check-studio.mjs` prints PASS, and `studio-review.mjs verify` accepts a `review.json` from two reviewers with fresh context.
 3. Add it to the tables in `SKILL.md`, `README.md` and `examples/REVIEW-STATUS.md`, run `npm run gallery`, and commit `shots/<slug>/` (four PNGs and `.studio-check.json`) together with `review.json`.
 

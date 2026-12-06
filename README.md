@@ -138,12 +138,12 @@ See [Configuration](docs/configuration.md) for the full reference and [Security 
 
 ## Documentation and support
 
-- [Using the skill](docs/using-the-skill.md): install it in an agent, prompts to try, building a ride by hand
+- [Using the skill](docs/using-the-skill.md): install it in an agent, work in this repository with the second skill, prompts to try, building a ride by hand
 - [Architecture](docs/architecture.md)
 - [Configuration reference](docs/configuration.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [UX review record](docs/ux-review.md): the design standard the page follows and what was checked
-- [SKILL.md](SKILL.md): the pipeline an agent follows
+- [SKILL.md](SKILL.md): the pipeline an agent follows. [.agents/skills/ride-visualization](.agents/skills/ride-visualization/SKILL.md) is the skill for working inside a checkout
 - Manuals: [ride physics](references/ride-physics.md), [3D engine](references/ride-engine.md), [page and storyboard](references/studio-director.md), [gate and review](references/studio-qa.md)
 - [Review status of the shipped examples](examples/REVIEW-STATUS.md)
 - [Issue tracker](https://github.com/otey247/visualize-rides/issues)

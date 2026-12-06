@@ -32,6 +32,22 @@ The agent follows [SKILL.md](../SKILL.md):
 
 The agent gives you the HTML file and one line on what to try in it. If the gate or a reviewer still has an open problem after two review rounds, the agent is instructed to tell you what is unresolved.
 
+## Working in this repository
+
+A second skill, [`.agents/skills/ride-visualization`](../.agents/skills/ride-visualization/SKILL.md), is for agents working inside a checkout: adding a ride, changing a shipped page, getting one reviewed. It holds per-family playbooks, notes on writing a storyboard that stays true when a slider moves, a checklist of what reviewers here have blocked, worked examples, two helper scripts and test prompts.
+
+```bash
+node .agents/skills/ride-visualization/scripts/storyboard-report.mjs lift-hill-coaster
+```
+
+```bash
+node .agents/skills/ride-visualization/scripts/contact-sheet.mjs lift-hill-coaster
+```
+
+The first prints every caption at every slider end. The second puts the four review screenshots on one sheet. Agents that read `.agents/skills/` find the skill on their own. If yours does not list `ride-visualization`, link the folder once: `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
+
+To upload the root skill as a single package (claude.ai, the Skills API), leave `.agents/` out, because a package may hold only one `SKILL.md`. Cloning into a skills folder is unaffected.
+
 ## Prompts to try
 
 ```text

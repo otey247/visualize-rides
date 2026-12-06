@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: log-flume-says-what-is-simplified
+expected_outcome: |
+  Routes to the water family and reads its note: the library does not simulate water. The agent
+  models the trough as a track and the splash-down as a brake zone, and the narration says so. Lift,
+  drop, splash and float-back are separate steps, and the deceleration in the splash is drawn as an
+  arrow. Tests check the speed at the bottom against energy conservation with the stated losses.
+  The gate passes and the review status is reported as it is.
+context:
+  scaffold_script: place-files.sh
