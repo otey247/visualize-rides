@@ -176,6 +176,26 @@ cd ~/.claude/skills/visualize-rides && npm install
 The agent follows `SKILL.md`: route → scaffold → model + tests → scene → storyboard → Chrome gate →
 two independent reviewers → optional narration → one HTML file.
 
+### Working in this repository
+
+A second skill, [`.agents/skills/ride-visualization`](.agents/skills/ride-visualization/SKILL.md),
+is for agents working *inside* a checkout: adding a ride, changing a shipped page, getting one
+reviewed. It holds what the manuals do not: a playbook for each ride family, how to write a
+storyboard that stays true when a slider moves, a checklist of what reviewers here have blocked,
+worked examples (including a tested Ferris wheel model), two helper scripts and test prompts.
+
+```sh
+node .agents/skills/ride-visualization/scripts/storyboard-report.mjs lift-hill-coaster   # every caption, at every slider end
+node .agents/skills/ride-visualization/scripts/contact-sheet.mjs lift-hill-coaster       # the four review screenshots on one sheet
+```
+
+Agents that read `.agents/skills/` find it on their own. If yours does not list
+`ride-visualization` among its skills (Claude Code looks in `.claude/skills/`), link the folder
+once: `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
+
+To upload the root skill as a single package (claude.ai, the Skills API), leave `.agents/` out:
+a package may hold only one `SKILL.md`. Cloning into a skills folder, as above, is unaffected.
+
 ## Prompts to try
 
 ```text
@@ -200,6 +220,7 @@ what is airtime, and how do designers make it?
 
 ```
 SKILL.md                     the pipeline an agent follows
+.agents/skills/              ride-visualization: playbooks, craft notes, worked examples, helper scripts, test prompts
 references/                  ride-physics · ride-engine · studio-director · studio-qa
 src/sim/                     physics library + tests
 src/studio/                  engine/ · director.mjs · build.mjs · router.mjs

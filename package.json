@@ -19,7 +19,7 @@
     "3d"
   ],
   "scripts": {
-    "test": "node --test \"src/**/*.test.mjs\" \"scripts/**/*.test.mjs\" \"examples/**/*.test.mjs\"",
+    "test": "node --test \"src/**/*.test.mjs\" \"scripts/**/*.test.mjs\" \"examples/**/*.test.mjs\" \".agents/**/*.test.mjs\"",
     "build": "node scripts/build-examples.mjs",
     "check": "node scripts/build-examples.mjs --check",
     "new-ride": "node scripts/new-ride.mjs",

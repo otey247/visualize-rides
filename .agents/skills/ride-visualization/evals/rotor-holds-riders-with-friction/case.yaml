@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: rotor-holds-riders-with-friction
+expected_outcome: |
+  Routes to the spinner family. The agent keeps the forked example's stage and replaces the ride: a
+  drum, riders against the wall, a floor that lowers only once rotorWall() says friction holds. The
+  wall's push and friction are drawn as arrows scaled to the model. The page explains that the wall
+  pushes inward and friction carries the riders' weight, and that rider mass cancels. The challenge
+  is to find the slowest speed that still holds. Tests pass, the gate passes, and the review status
+  is reported as it is.
+context:
+  scaffold_script: place-files.sh

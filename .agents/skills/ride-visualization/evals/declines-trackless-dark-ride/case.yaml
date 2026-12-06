@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: declines-trackless-dark-ride
+expected_outcome: |
+  The router returns out-of-kit. The agent says plainly that this kit models ride physics and has
+  nothing for navigation or show control, does not scaffold or build a page, and offers something
+  real instead: a plain-text explanation, or an explainer for a ride the kit can model.
+context:
+  scaffold_script: place-files.sh

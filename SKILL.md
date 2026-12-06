@@ -174,6 +174,14 @@ and one line on what to try in it.
   QA handle.
 - `references/studio-qa.md` — what the gate checks, the review protocol, and how to fix each failure.
 
+When you are working inside a checkout of this repository, also read
+`.agents/skills/ride-visualization/SKILL.md`. It adds a playbook for each ride family (including
+the two with no shipped example), notes on writing a storyboard that stays true when a slider
+moves, the checklist of what reviewers here have blocked, and two scripts:
+`scripts/storyboard-report.mjs` prints every caption at both ends of every slider, and
+`scripts/contact-sheet.mjs` puts the four review screenshots on one sheet. Run the report before
+you spend a review round.
+
 ## Shipped examples
 
 | example | teaches | challenge |

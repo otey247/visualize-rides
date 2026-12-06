@@ -4,7 +4,7 @@
 
 ```sh
 npm install
-npm test            # physics, Director, router, scaffolder, gate helpers, every example's model
+npm test            # physics, Director, router, scaffolder, gate helpers, every example's model, the skill's scripts
 npm run build       # build every example into dist/
 npm run check       # build, run the headless Chrome gate on each example (about a minute per page),
                     # and report whether each still carries a valid review
@@ -17,6 +17,9 @@ places and honours `CHROME_PATH`.
 
 ```
 SKILL.md                 what an agent reads first: the pipeline
+.agents/skills/ride-visualization/
+                         the skill for working in this repository: per-family playbooks, storyboard craft,
+                         pre-review checklist, worked examples, storyboard-report and contact-sheet, test prompts
 references/              the four manuals SKILL.md points to
 src/sim/                 ride physics — pure functions, no DOM, no three.js
 src/studio/engine/       3D scale-model engine (three.js): stage, solids, track, train, flat-ride parts, overlays
@@ -33,6 +36,8 @@ evals/                   held-out prompts for judging the skill
 ## Adding an example
 
 1. `node scripts/new-ride.mjs <slug> --topic "<prompt>"` and follow the pipeline in `SKILL.md`.
+   `.agents/skills/ride-visualization/` has the playbook for each ride family and the checklist
+   to go through before a review round.
 2. It ships only when `npm test` passes, `check-studio.mjs` prints PASS, and
    `studio-review.mjs verify` accepts a `review.json` from two fresh-context reviewers.
 3. Add it to the tables in `SKILL.md`, `README.md` and `examples/REVIEW-STATUS.md`, run
@@ -70,6 +75,8 @@ gate or a real defect in the example — fix whichever it is; do not loosen the 
 ## Commit checklist
 
 - [ ] `npm test`
+- [ ] `node .agents/skills/ride-visualization/scripts/storyboard-report.mjs <slug>` for any example
+      whose captions, sliders, presets or model changed: read what it prints, not only its exit code
 - [ ] `npm run check` (changing an example retakes its screenshots and voids its review: say so
       in `examples/REVIEW-STATUS.md`, or get two new reviewers; `npm run check -- --review` fails
       until every example carries a valid review)
