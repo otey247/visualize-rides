@@ -31,13 +31,14 @@ It fails on:
 - the page is still a `draft`
 - a blank or single-color canvas
 
-**Storyboard** (also checked without a browser — see `auditStoryboard`)
+**Storyboard** (also checked without a browser; see `auditStoryboard`)
 - fewer than 4 or more than 9 steps; duplicate or over-long tabs; narration under 60 or over 340 characters
 - more than two labels on a step, labels over 36 characters (a live number counts as four)
 - `focus`, `reveal`, `accents`, label targets or camera presets that the scene never registered
 - a focused or labelled part that the step's own `reveal` list hides
 - a step that sets a parameter a preset owns (variant-key rule)
 - no `tryOut` anywhere
+- an em dash or an emoji in any text a viewer reads (title, labels, narration, challenge text)
 
 **Every step, both window sizes**
 - telemetry that is blank or contains `NaN`, `undefined`, `Infinity`
@@ -64,7 +65,7 @@ step0-light.png   step0-dark.png   mid-focus.png   final-step.png   .studio-chec
 ```
 
 The stamp records the SHA-256 of the page it checked, the hash of each screenshot, and every
-step's caption and labels as the page rendered them (live numbers filled) — the review brief quotes
+step's caption and labels as the page rendered them (live numbers filled): the review brief quotes
 those, so reviewers judge the words a viewer reads. `--no-shots` runs the audit only (no stamp).
 `--keep-shots` re-checks a page without retaking its screenshots; it is refused if the page changed
 in anything but embedded narration audio. `--json` prints the result as JSON.
@@ -77,7 +78,7 @@ in anything but embedded narration audio. `--json` prints the result as JSON.
 | `simModel returned non-finite numbers at sim.x` | divide by zero at `t = 0`, or a phase window with no samples | clamp in the model; add a test that calls `simModel` at `t = 0`, mid-window and `1e6` |
 | `callouts "A" and "B" overlap` / `callout "A" overlaps the chart` | two labels on neighbouring parts, or a label under a HUD card | change `place` (`left`/`right`/`top`/`bottom`), move the camera, or drop a label |
 | `callout on "x" is off screen or hidden` | the part is behind the camera, or not revealed on that step | pick a camera preset that shows it; add it to `reveal` |
-| `callout "A" is clipped` | text too long for the chip | shorten it — the budget is 36 characters |
+| `callout "A" is clipped` | text too long for the chip | shorten it: the budget is 36 characters |
 | `preset "X" gives exactly the same model output as "Y"` | the model ignores the preset's defaults | read the preset's keys from `params` |
 | `slider "X" changes nothing in the model` | the design cache key does not include the slider | add it to the key |
 | `the challenge is already solved on arrival` | the check is true at the defaults | tighten the threshold or move the default |
@@ -98,11 +99,11 @@ node scripts/studio-review.mjs brief dist/<slug>.html            # round 1
 
 `brief` refuses unless the gate stamp matches the page. It prints:
 
-1. **Prompt 1 — Ride Physics & Concept Auditor.** Reads `model.mjs`, `model.test.mjs`,
+1. **Prompt 1: Ride Physics & Concept Auditor.** Reads `model.mjs`, `model.test.mjs`,
    `scene.mjs`, `build.mjs`; may run the tests. Recomputes quoted numbers from first principles,
    checks g signs and magnitudes, checks the hardware is real and generic, checks the teaching order
    and the challenge.
-2. **Prompt 2 — Visual Design Director.** Looks at the four screenshots (and may shoot more).
+2. **Prompt 2: Visual Design Director.** Looks at the four screenshots (and may shoot more).
    Judges first-frame clarity, whether each mechanism is visible, Color Lock, overlays, dark theme,
    craft.
 3. **The `review.json` skeleton**, written beside the model with SHA-256 locks already filled in.
@@ -151,13 +152,13 @@ Tell the user what is unresolved. Never mark a section `pass` yourself.
 
 Recording narration (`scripts/studio-voice.mjs`) and rebuilding changes the page bytes but not what
 was reviewed, so the review survives it: run `check-studio.mjs --keep-shots`, then `verify` again.
-Any other edit — one word of narration, one line of the scene — voids the review.
+Any other edit (one word of narration, one line of the scene) voids the review.
 
 ## Shipped examples: what is committed, and `npm run check`
 
 A review is locked to four PNG files, and Chrome does not render identical bytes on every machine.
-So for each shipped example the repository carries `shots/<slug>/` — the four screenshots that were
-reviewed and the gate stamp — next to `examples/<slug>/review.json`. (`shots/*/look/` is scratch and
+So for each shipped example the repository carries `shots/<slug>/` (the four screenshots that were
+reviewed and the gate stamp) next to `examples/<slug>/review.json`. (`shots/*/look/` is scratch and
 ignored; `dist/` is rebuilt, and builds are byte-for-byte reproducible.)
 
 ```sh

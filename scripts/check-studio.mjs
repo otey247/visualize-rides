@@ -35,6 +35,25 @@ export const LIMITS = {
   calloutChars: 36,
 };
 
+const COPY_BAN_RE = /\u2014|\p{Extended_Pictographic}/u;
+
+/** Every string the page shows a viewer, as [where, text] pairs. */
+export function viewerCopy(config) {
+  const out = [
+    ["title", config?.title],
+    ["about", config?.about],
+  ];
+  for (const v of config?.variants ?? []) out.push([`preset "${v.name}"`, v.label]);
+  for (const c of config?.controls ?? []) out.push([`control "${c.id}"`, c.label]);
+  for (const t of config?.telemetry ?? []) out.push([`telemetry "${t.id}"`, t.label]);
+  (config?.steps ?? []).forEach((s, k) => {
+    out.push([`step ${k} tab`, s.tab], [`step ${k} title`, s.title], [`step ${k} narration`, s.narration]);
+    for (const c of s.callouts ?? []) out.push([`step ${k} callout`, c.label]);
+    if (s.tryOut) out.push([`step ${k} challenge prompt`, s.tryOut.prompt], [`step ${k} challenge success text`, s.tryOut.successText]);
+  });
+  return out;
+}
+
 const BAD_VALUE_RE = /(^\s*$)|\bNaN\b|\bundefined\b|\bnull\b|Infinity|\[object |^\s*\?+\s*$/;
 
 /** True for a telemetry / readout string that is blank or carries a broken number. */
@@ -119,7 +138,13 @@ export function auditStoryboard(config, scene = {}) {
   if (steps.length < LIMITS.minSteps) failures.push(`storyboard has ${steps.length} steps; a ride explainer needs at least ${LIMITS.minSteps}`);
   if (steps.length > LIMITS.maxSteps) failures.push(`storyboard has ${steps.length} steps; keep it to ${LIMITS.maxSteps} or fewer`);
   if (!String(config?.title ?? "").trim()) failures.push("page has no title");
-  if (config?.draft) failures.push(`page is still a draft (${config.draft}) — rewrite the storyboard, then delete the \`draft\` line in build.mjs`);
+  if (config?.draft) failures.push(`page is still a draft (${config.draft}). Rewrite the storyboard, then delete the \`draft\` line in build.mjs`);
+
+  // House writing rules for everything a viewer reads: no em dashes and no emoji.
+  // docs/ux-review.md records why; references/studio-director.md has the full copy rules.
+  for (const [where, text] of viewerCopy(config)) {
+    if (COPY_BAN_RE.test(String(text ?? ""))) failures.push(`${where}: "${String(text).slice(0, 48)}" uses an em dash or an emoji; write it in plain words`);
+  }
 
   const ids = scene.registeredIds ? new Set(scene.registeredIds) : null;
   const presets = scene.cameraPresets ? new Set(scene.cameraPresets) : null;
@@ -160,7 +185,7 @@ export function auditStoryboard(config, scene = {}) {
     const preset = s.camera?.preset;
     if (presets && preset && !presets.has(preset)) failures.push(`${at}: camera preset "${preset}" does not exist`);
     for (const key of Object.keys(s.sim ?? {})) {
-      if (variantKeys.has(key)) failures.push(`${at}: step.sim sets "${key}", which a variant owns — the preset pill would lie`);
+      if (variantKeys.has(key)) failures.push(`${at}: step.sim sets "${key}", which a variant owns, so the preset pill would show the wrong state`);
     }
     if (s.tryOut) {
       tryOuts += 1;
@@ -169,7 +194,7 @@ export function auditStoryboard(config, scene = {}) {
     }
   });
 
-  if (tryOuts === 0) failures.push('no step has a tryOut — every explainer ends with a verified "now you try"');
+  if (tryOuts === 0) failures.push('no step has a tryOut; every explainer ends with a verified "now you try"');
   if (tryOuts > 0 && controlIds.size === 0 && (config?.variants ?? []).length < 2) {
     failures.push("a tryOut exists but there are no sliders or presets to solve it with");
   }
@@ -569,7 +594,7 @@ export async function checkStudio(file, { shotsDir = null, shots = true, keepSho
   if (!existsSync(abs)) throw new Error(`no such file: ${file}`);
   const html = readFileSync(abs);
   const config = parseStudioConfigFromHtml(html.toString("utf8"));
-  if (!config) return { ok: false, failures: ["no STUDIO_CONFIG found — is this a page built by buildStudio()?"], warnings: [], stampPath: null, shots: [] };
+  if (!config) return { ok: false, failures: ["no STUDIO_CONFIG found. Is this a page built by buildStudio()?"], warnings: [], stampPath: null, shots: [] };
   const lib = await import("./lib/browser.mjs");
   const dir = resolve(shotsDir ?? defaultShotsDir(abs));
   const failures = [];
@@ -592,7 +617,7 @@ export async function checkStudio(file, { shotsDir = null, shots = true, keepSho
       const prior = existsSync(join(dir, STAMP_NAME)) ? JSON.parse(readFileSync(join(dir, STAMP_NAME), "utf8")) : null;
       const missing = SHOT_NAMES.filter((n) => !existsSync(join(dir, n)));
       if (!prior || missing.length) failures.push(`--keep-shots needs an earlier full run in ${dir} (no stamp or screenshots there)`);
-      else if (prior.fingerprint !== pageFingerprint(html)) failures.push("--keep-shots: the page changed in more than its narration audio — run the full gate");
+      else if (prior.fingerprint !== pageFingerprint(html)) failures.push("--keep-shots: the page changed in more than its narration audio. Run the full gate");
       else {
         written = (prior.shots ?? []).map(({ sha256: _, name, ...shot }) => ({ file: join(dir, name), ...shot }));
         // Byte-for-byte the page that was stamped before: leave the stamp alone, so a re-check

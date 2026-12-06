@@ -145,6 +145,9 @@ describe("auditStoryboard", () => {
     ["tryOut without prompt", (c) => (c.steps[3].tryOut.prompt = ""), /tryOut has no prompt/],
     ["tryOut with nothing to turn", (c) => ((c.controls = []), (c.variants = [])), /no sliders or presets/],
     ["bad slider range", (c) => (c.controls[0].max = 24), /max must be greater than min/],
+    ["em dash in narration", (c) => (c.steps[0].narration = `${narration} Gravity does the rest \u2014 all of it.`), /step 0 narration: .* em dash or an emoji/],
+    ["emoji in a callout", (c) => (c.steps[1].callouts[0].label = "Lift chain \u{1F3A2}"), /step 1 callout: .* em dash or an emoji/],
+    ["em dash in a preset label", (c) => (c.variants[0].label = "Warm \u2014 dry"), /preset ".*": .* em dash or an emoji/],
   ];
   for (const [name, mutate, expected] of cases) {
     it(`rejects: ${name}`, () => {

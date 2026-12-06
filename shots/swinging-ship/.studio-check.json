@@ -1,8 +1,8 @@
 {
   "page": "swinging-ship.html",
-  "sha256": "5517899c499db58d6c3bca70c0c64a0fa508752d168ad204cdbbdad4d28f9e59",
-  "fingerprint": "b78d09977804ec6a3d3a4c194962edd20667634ee35eb0e53fa2fcdad311fe94",
-  "checkedAt": "2026-12-06T17:30:01.473Z",
+  "sha256": "d89ec853b0e8183738f2982ea81ddc2057e2bc539456219030971c6f58c7ee70",
+  "fingerprint": "9b186d4a396af234dd34cb5d06b561535bd0c53e0764456a5d619925677f9fb8",
+  "checkedAt": "2026-12-06T17:53:28.687Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "329e58e8060ff3ec6ec7cf10921cc699a9b058e0a6b5f4a73e7691f35552f2c4"
+      "sha256": "c94ab317f11e71a9c8d51e0d53b314f075af5a6b3d4143f44df254d9a5dbcbf9"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "50bd977314d613827b1075e218fd9e0bb8b35594061fdf2e9827d428024288cf"
+      "sha256": "93ebd95ed4cd7ac2cfb8b87d57ee31daff877b8a039decb43013b1d7ecd10ad1"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "fbc00ca7fa2891f63248ca28cb778d34d1671ec0a5f091eff55759342a377c6f"
+      "sha256": "e01728a30ae7430c75cd99778ae67d15db3dbd501d87d62a423d129ff2b8c61d"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "bb0cc997b027f770c84b458699a12a90ba87d4ccd7c9c9338918900a9733ac2d"
+      "sha256": "707b79cc7c1ee2cc35da7b344b0a673edf8899abfec6604bdef8f82b58596252"
     }
   ],
   "rendered": [

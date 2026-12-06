@@ -208,6 +208,28 @@ export function createRideStage(canvas, opts = {}) {
     transition = null; // the user's hand always wins over the Director's camera move
   });
 
+  // Keyboard and button orbit: the same moves a drag or a scroll makes, without a pointer.
+  const orbitOffset = new THREE.Vector3();
+  const orbitSph = new THREE.Spherical();
+  const orbitBy = (dAzimuth, dPolar) => {
+    transition = null;
+    orbitOffset.copy(camera.position).sub(controls.target);
+    orbitSph.setFromVector3(orbitOffset);
+    orbitSph.theta += Number(dAzimuth) || 0;
+    orbitSph.phi = Math.max(controls.minPolarAngle, Math.min(controls.maxPolarAngle, orbitSph.phi + (Number(dPolar) || 0)));
+    orbitOffset.setFromSpherical(orbitSph);
+    camera.position.copy(controls.target).add(orbitOffset);
+    controls.update();
+  };
+  const zoomBy = (factor) => {
+    const f = Number(factor);
+    if (!Number.isFinite(f) || f <= 0) return;
+    transition = null;
+    camera.zoom = Math.max(controls.minZoom, Math.min(controls.maxZoom, camera.zoom * f));
+    camera.updateProjectionMatrix();
+    controls.update();
+  };
+
   /** Point the follow cameras at a moving subject (call every frame from the scene's update). */
   const setFollowPoint = (x, y, z) => {
     follow.raw.set(x, y, z);
@@ -545,6 +567,8 @@ export function createRideStage(canvas, opts = {}) {
     setReveal,
     goToCamera,
     resetCamera: () => goToCamera(initialCameraName),
+    orbitBy,
+    zoomBy,
     setCameraPreset: addPreset,
     setFollowPoint,
     getRegisteredIds: () => [...parts.keys()],
@@ -576,12 +600,16 @@ export function rideController(stage, hooks) {
     setReveal: (ids) => stage.setReveal(ids ?? null),
     setCamera: (preset, zoom) => stage.goToCamera(preset || "hero", zoom),
     resetCamera: () => stage.resetCamera(),
+    orbit: (dAzimuth, dPolar) => stage.orbitBy(dAzimuth, dPolar),
+    zoom: (factor) => stage.zoomBy(factor),
     setTheme: (theme) => stage.setTheme(theme),
     resize: () => stage.resize(),
     getCalloutPos: (id) => stage.projectAnchor(id),
-    update(dt, sim = {}, params = {}, step = null) {
+    // `frame.frozen` is set while the viewer has frozen the ride: the scene's own motion gets no
+    // time, the camera and the orbit still do.
+    update(dt, sim = {}, params = {}, step = null, frame = null) {
       const safeDt = Number.isFinite(dt) ? Math.max(0, Math.min(dt, 0.1)) : 0.016;
-      hooks.update?.(safeDt, sim, params, step);
+      hooks.update?.(frame?.frozen ? 0 : safeDt, sim, params, step);
       stage.render(safeDt);
     },
   };

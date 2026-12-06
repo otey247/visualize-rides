@@ -1,22 +1,28 @@
 # Review status of the shipped examples
 
 Every example passes its model tests and the headless Chrome gate. The independent review is a
-separate thing, and it is capped at two rounds per page — after that the rule is to say what is
+separate thing, and it is capped at two rounds per page, after that the rule is to say what is
 open, not to keep asking new reviewers until one agrees. This file is that statement.
 
 `npm run check` prints the same status for each example; `review.json` in each folder is the last
 record the reviewers left.
 
+**No example carries a valid review at present.** The shared page shell was changed to follow the
+project's human-centered design rules ([docs/ux-review.md](../docs/ux-review.md)): the controls,
+their wording, the layout on narrow windows and the keyboard behavior. That changed all five built
+pages and their screenshots after the second review cycle below had finished, so four reviews that
+were valid on `main` are void again. No physics, scene or storyboard text changed in that pass.
+
 | example | independent review | what that means |
 | --- | --- | --- |
-| `wave-swinger` | **valid** — both reviewers passed it (first cycle) | `studio-review.mjs verify` accepts it. Their nits are in `review.json`. |
-| `launch-loop-coaster` | **valid** — both reviewers passed it (second cycle, round 1) | `verify` accepts it. |
-| `lift-hill-coaster` | **valid** — both reviewers passed it (second cycle, round 2) | `verify` accepts it. |
-| `drop-tower` | **valid** — both reviewers passed it (second cycle, round 2) | `verify` accepts it. |
-| `swinging-ship` | **not valid** — visual passed, physics had 1 blocker in round 2 of the second cycle | The blocker was fixed afterwards. The fixed page has not been seen by a reviewer. |
+| `wave-swinger` | **not valid.** Both reviewers passed it (first cycle) | The story they passed is unchanged. The page chrome they saw is not the chrome that ships. |
+| `launch-loop-coaster` | **not valid.** Both reviewers passed it (second cycle, round 1) | Same: only the shared page shell differs from what they saw. |
+| `lift-hill-coaster` | **not valid.** Both reviewers passed it (second cycle, round 2) | Same. |
+| `drop-tower` | **not valid.** Both reviewers passed it (second cycle, round 2) | Same. |
+| `swinging-ship` | **not valid.** Visual passed, physics had 1 blocker in round 2 of the second cycle | The blocker was fixed afterwards, and the page shell has changed since. Neither has been seen by a reviewer. |
 
-For `swinging-ship`, `review.json` is locked to the page the reviewers saw, which is no longer the
-page that ships. `verify` rejects it for both reasons: an open blocker, and changed files.
+For all five, `review.json` is locked to the page the reviewers saw, which is no longer the page
+that ships. `verify` rejects each for changed files, and `swinging-ship` also for its open blocker.
 
 ## The second review cycle
 
@@ -103,13 +109,13 @@ There is no round 3, so the cycle ends with `swinging-ship` not valid.
 - *"A swing half as high takes barely less": the test halves the angle, not the height.* The
   narration now says "half as wide", and the test checks it at the slider extremes.
 
-## How to make `swinging-ship` valid
+## How to make them valid
 
-It needs a new review cycle on the page as it is now:
+Each needs a new review cycle on the page as it is now:
 
 ```sh
-node scripts/studio-review.mjs brief dist/swinging-ship.html       # two prompts, two fresh reviewers
-node scripts/studio-review.mjs seal dist/swinging-ship.html --conceptual reply-1.json --visual reply-2.json
+node scripts/studio-review.mjs brief dist/<slug>.html       # two prompts, two fresh reviewers
+node scripts/studio-review.mjs seal dist/<slug>.html --conceptual reply-1.json --visual reply-2.json
 ```
 
 That is a decision for a person, not for the agent that built the pages: starting the count again

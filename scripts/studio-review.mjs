@@ -65,10 +65,10 @@ export function computeLocks(paths) {
 
   const stampPath = join(paths.shotsDir, STAMP_NAME);
   if (!existsSync(stampPath)) {
-    problems.push(`no gate stamp at ${stampPath} — run: node scripts/check-studio.mjs ${relative(process.cwd(), paths.html)}`);
+    problems.push(`no gate stamp at ${stampPath}. Run: node scripts/check-studio.mjs ${relative(process.cwd(), paths.html)}`);
   } else {
     const stamp = JSON.parse(readFileSync(stampPath, "utf8"));
-    if (stamp.sha256 !== fileSha256(paths.html)) problems.push("the page changed after the Chrome gate stamped it — run check-studio.mjs again");
+    if (stamp.sha256 !== fileSha256(paths.html)) problems.push("the page changed after the Chrome gate stamped it. Run check-studio.mjs again");
   }
   for (const name of SHOT_NAMES) {
     const p = join(paths.shotsDir, name);
@@ -86,7 +86,7 @@ export function computeLocks(paths) {
 }
 
 const VERDICT_SHAPE = `{
-  "reviewedBy": "<who you are: e.g. 'fresh-context subagent' — never the author>",
+  "reviewedBy": "<who you are: e.g. 'fresh-context subagent', never the author>",
   "verdict": "pass" | "blockers",
   "blockers": [{ "where": "<step / file / screenshot>", "problem": "<what is wrong>", "fix": "<what would resolve it>" }],
   "nits": [{ "where": "…", "note": "…" }]
@@ -128,7 +128,7 @@ export function buildReviewBrief(htmlPath, opts = {}) {
   if (!config) return { ok: false, problems: ["no STUDIO_CONFIG in the page"] };
   const round = Number(opts.round ?? 1);
   if (!(round >= 1 && round <= MAX_REVIEW_ROUNDS)) {
-    return { ok: false, problems: [`round ${opts.round} is not allowed — at most ${MAX_REVIEW_ROUNDS} review rounds; after that, rethink the scene`] };
+    return { ok: false, problems: [`round ${opts.round} is not allowed: at most ${MAX_REVIEW_ROUNDS} review rounds. After that, rethink the scene`] };
   }
   const rel = (p) => relative(process.cwd(), p) || ".";
   const sources = paths.exampleDir ? SOURCE_FILES.map((f) => rel(join(paths.exampleDir, f))) : [];
@@ -136,7 +136,7 @@ export function buildReviewBrief(htmlPath, opts = {}) {
   const presets = (config.variants ?? []).map((v) => v.label).join(" / ") || "none";
   const sliders = (config.controls ?? []).map((c) => `${c.label} (${c.min}–${c.max}${c.unit})`).join(", ") || "none";
   const head = `You are an independent reviewer. You did not build this page and you owe its author nothing.
-Page under review: "${config.title}" — an interactive 3D explainer of a theme-park ride.
+Page under review: "${config.title}", an interactive 3D explainer of a theme-park ride.
 Built file: ${rel(paths.html)} (sha256 ${fileSha256(paths.html).slice(0, 12)}…)
 Presets: ${presets}. Sliders: ${sliders}.
 
@@ -146,7 +146,7 @@ ${storyboardDigest(config, stampRendered(paths))}
 
   const conceptual = `${head}
 ROLE: Ride Physics & Concept Auditor.
-Read these files: ${sources.join(", ") || "(no sources given — judge from the storyboard above)"}.
+Read these files: ${sources.join(", ") || "(no sources given: judge from the storyboard above)"}.
 You may run: node --test ${paths.exampleDir ? rel(join(paths.exampleDir, "model.test.mjs")) : "<model test>"}
 You are read-only: do not edit any file. To probe the model, import it in a throwaway \`node -e\` one-liner.
 
@@ -212,9 +212,9 @@ export function parseReply(text) {
  */
 export function sealReview(htmlPath, { conceptual, visual, ...opts } = {}) {
   const paths = reviewPaths(htmlPath, opts);
-  if (!existsSync(paths.reviewPath)) throw new Error(`no skeleton at ${paths.reviewPath} — run \`brief\` first`);
+  if (!existsSync(paths.reviewPath)) throw new Error(`no skeleton at ${paths.reviewPath}. Run \`brief\` first`);
   const review = JSON.parse(readFileSync(paths.reviewPath, "utf8"));
-  if (!review.locks?.html) throw new Error(`${paths.reviewPath} has no locks — run \`brief\` again`);
+  if (!review.locks?.html) throw new Error(`${paths.reviewPath} has no locks. Run \`brief\` again`);
   if (conceptual) review.conceptual = parseReply(readFileSync(resolve(conceptual), "utf8"));
   if (visual) review.visual = parseReply(readFileSync(resolve(visual), "utf8"));
   writeFileSync(paths.reviewPath, JSON.stringify(review, null, 2) + "\n");
@@ -237,10 +237,10 @@ function checkSection(name, section, errors, nits) {
   }
   const who = String(section.reviewedBy ?? "").trim();
   if (!who) errors.push(`${name}: "reviewedBy" is empty`);
-  if (looksLikeSelfReview(who)) errors.push(`${name}: reviewed by "${who}" — the author cannot review their own page`);
+  if (looksLikeSelfReview(who)) errors.push(`${name}: reviewed by "${who}". The author cannot review their own page`);
   if (!Array.isArray(section.blockers)) errors.push(`${name}: "blockers" must be an array`);
   else if (section.blockers.length) {
-    for (const b of section.blockers) errors.push(`${name}: open blocker — ${b?.where ?? "?"}: ${b?.problem ?? JSON.stringify(b)}`);
+    for (const b of section.blockers) errors.push(`${name}: open blocker at ${b?.where ?? "?"}: ${b?.problem ?? JSON.stringify(b)}`);
   }
   if (section.verdict !== "pass") errors.push(`${name}: verdict is "${section.verdict}", not "pass"`);
   for (const n of Array.isArray(section.nits) ? section.nits : []) nits.push(`${name}: ${n?.where ?? ""} ${n?.note ?? JSON.stringify(n)}`.trim());
@@ -318,8 +318,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     } else {
       const bar = "─".repeat(96);
       const here = relative(process.cwd(), res.paths.reviewPath);
-      console.log(`${bar}\nPROMPT 1 of 2 — send to a FRESH-CONTEXT reviewer (not the session that built the page)\n${bar}\n${res.conceptual}\n`);
-      console.log(`${bar}\nPROMPT 2 of 2 — send to a SECOND fresh-context reviewer\n${bar}\n${res.visual}\n`);
+      console.log(`${bar}\nPROMPT 1 of 2: send to a FRESH-CONTEXT reviewer (not the session that built the page)\n${bar}\n${res.conceptual}\n`);
+      console.log(`${bar}\nPROMPT 2 of 2: send to a SECOND fresh-context reviewer\n${bar}\n${res.visual}\n`);
       console.log(bar);
       console.log(write ? `Skeleton with locks written to ${here}` : `Skeleton (not written):\n${JSON.stringify(res.skeleton, null, 2)}`);
       console.log(`Save each reviewer's JSON reply to a file, then:`);
@@ -340,13 +340,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       console.error(`✗ ${err.message}`);
       process.exit(1);
     }
-    for (const n of res.nits) console.log(`  · nit — ${n}`);
+    for (const n of res.nits) console.log(`  · nit: ${n}`);
     for (const e of res.errors) console.log(`  ✗ ${e}`);
     console.log(res.ok ? `REVIEW OK  ${html}` : `REVIEW NOT ACCEPTED  ${html}`);
     process.exit(res.ok ? 0 : 1);
   }
   const res = verifyReview(html, args);
-  for (const n of res.nits) console.log(`  · nit — ${n}`);
+  for (const n of res.nits) console.log(`  · nit: ${n}`);
   for (const e of res.errors) console.log(`  ✗ ${e}`);
   console.log(res.ok ? `REVIEW OK  ${html}` : `REVIEW NOT ACCEPTED  ${html}`);
   process.exit(res.ok ? 0 : 1);

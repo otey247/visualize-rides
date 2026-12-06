@@ -1,8 +1,8 @@
 {
   "page": "wave-swinger.html",
-  "sha256": "2fd3f6120375aa1bca00cc1574e1c79b054ea0ceb7cef6c1d44acef848b63d9c",
-  "fingerprint": "7d5eb5ce87de8c4a66cc05dcfacece50f346bc52d54b601c440a04a8267f17ef",
-  "checkedAt": "2026-12-06T14:47:30.501Z",
+  "sha256": "e6d4076135be5f9653dce97f05a34d7e36473964c59501ead293c2ca1df753bd",
+  "fingerprint": "83ed75ef8bcc836dfa48a97e0d0578b93fa05b6ed8ed8ae28be03a90c9a80fa5",
+  "checkedAt": "2026-12-06T16:56:01.518Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "cad6157c48e1a74c60f8890682926ec5a802a1e81c5babd471ccf361227c35fb"
+      "sha256": "1eb098068031a7ca697796e883133f8b7ac29118eda5930d88a14095de9f30a4"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "1b333de6b32c17e1b4aa2887a3f1b5aecdf08349df82ecd563847c146e685cc5"
+      "sha256": "5819f52020d51dc1a80b9881c6d2c3fd9d71348bbac2fc3dbe0802657552c4dd"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "18992fbc0d5a9be08c705ac48434246921f240397c2d808f797859447b37d621"
+      "sha256": "dc1aa70cdf8e8ef4583f12d9f02de538f5f6d2dafc81eca523ee6a909fecf99a"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "771265b1ea242e177f46c48ee42fa16b7467e3cb465bdee7ee24ed8ff6b2026a"
+      "sha256": "302e018b3ef974f8763adeb01db0c75cfbde1350f77b1009b6db55ee786c22b7"
     }
   ],
   "rendered": [

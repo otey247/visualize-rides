@@ -94,7 +94,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
         reviewed++;
         console.log(`  review: valid${review.nits.length ? `, ${review.nits.length} nit${review.nits.length === 1 ? "" : "s"} on record` : ""}`);
       } else {
-        console.log(`  review: NOT valid — ${review.errors[0]}${review.errors.length > 1 ? ` (+${review.errors.length - 1} more)` : ""}`);
+        console.log(`  review: NOT valid. ${review.errors[0]}${review.errors.length > 1 ? ` (+${review.errors.length - 1} more)` : ""}`);
         if (flags.has("--review")) failed++;
       }
     }

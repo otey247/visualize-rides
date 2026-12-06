@@ -1,8 +1,8 @@
 {
   "page": "lift-hill-coaster.html",
-  "sha256": "97ae7f9d9a39820610e1cf980f39b3115469612edbf2b4e6970a67280f2f0c78",
-  "fingerprint": "c19734934a52e548e0784d619838d9cd9174f91284fa0855fe0c75c6162f350f",
-  "checkedAt": "2026-12-06T17:24:26.808Z",
+  "sha256": "7885a51803948b7c61f1bf133092774844233f5a0c27ef01ad66c324bf783104",
+  "fingerprint": "8927addcfedcf2a56048147622c9623dc68fec407c0ded795b1da60b8218f5a2",
+  "checkedAt": "2026-12-06T17:52:11.760Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "6c8edc5c9cb9322aa0d4a73eebef3afc429730e971a52328ef5b964c2a4f6816"
+      "sha256": "54db5904b8e6da87a4da33c37ca512fcad84c6701d3bcc606f0ca4121dfab836"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "63765bc8281c4cf7ddf380b6e8609abae7aaca60220ef3384d51739fb1df7f1c"
+      "sha256": "87673385a0bbb62386793eb04d2fea1d489167237ad8c4be7ee1b715ac633eb4"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "bb4baa0b315feec89db931bc9515512e5440d33d849d61f25de6f0bbc3ea47b4"
+      "sha256": "3c4998b0c4c26e7cf957d9c5c4f6d4e045943cf2b7ab8c506d2f85c6383ed6ab"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "79f8e1e91b572b3ac773e9ab2691fc7cc4317b42536c847314e6c8ec9338cd71"
+      "sha256": "ef8235c20f26c99fc9fd6cae6019c3f78c2a3500018c83e8317f0a045a8ed177"
     }
   ],
   "rendered": [

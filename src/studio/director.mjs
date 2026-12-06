@@ -65,6 +65,8 @@ const ICONS = {
   tune: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h3.5a1.5 1.5 0 0 0 3 0H14v1.4H8.5a1.5 1.5 0 0 0-3 0H2V4zm0 6.6h6.5a1.5 1.5 0 0 0 3 0H14V12h-2.5a1.5 1.5 0 0 0-3 0H2v-1.4z"/></svg>`,
   reset: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.8a5.2 5.2 0 1 1-5 6.5h1.6A3.6 3.6 0 1 0 8 4.4v2.3L4.4 3.6 8 .5z"/></svg>`,
   sound: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2.6l3.4-2.8v9.2L5.1 9.8H2.5z"/><path class="sd-sound-wave" d="M11 5.3a3.8 3.8 0 0 1 0 5.4M12.9 3.6a6.2 6.2 0 0 1 0 8.8"/></svg>`,
+  check: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>`,
+  captions: `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="2"/><path d="M4.6 9.6h3M9.4 9.6h2M4.6 7h1.6M8 7h3.4"/></svg>`,
   theme: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 1.6v1.4M8 13v1.4M1.6 8H3M13 8h1.4M3.5 3.5l1 1M11.5 11.5l1 1M12.5 3.5l-1 1M4.5 11.5l-1 1"/></svg>`,
 };
 
@@ -163,7 +165,14 @@ function directorRuntime(CONFIG, externalSimModel) {
   const challengePromptEl = $("sd-challenge-prompt");
   const challengeStatusEl = $("sd-challenge-status");
   const continueBtn = $("sd-continue-btn");
-  const subtitleBtn = $("sd-subtitle");
+  const captionsBtn = $("sd-captions-btn");
+  const freezeBtn = $("sd-freeze-btn");
+  const chartBtn = $("sd-chart-btn");
+  const noticeEl = $("sd-notice");
+  const hintEl = $("sd-hint");
+  const topEl = $("sd-top");
+  const bottomEl = $("sd-bottom");
+  const subtitleBox = $("sd-subtitle");
   const subtitleTextEl = $("sd-subtitle-text");
   const subProgressFill = $("sd-sub-progress-fill");
   const tunePanel = $("sd-tune");
@@ -183,6 +192,14 @@ function directorRuntime(CONFIG, externalSimModel) {
   const CONTROLS = CONFIG.controls || [];
   const TELEMETRY = CONFIG.telemetry || [];
   const VOICE = CONFIG.voice || null;
+
+  // What the viewer can change to solve a challenge, named after the controls this page has.
+  const HOW_TO_SOLVE =
+    (CONTROLS.length && VARIANTS.length > 1
+      ? "Change a preset or move a Tune slider."
+      : CONTROLS.length
+        ? "Move a Tune slider."
+        : "Try another preset.") + " The ride model checks the result as you go.";
 
   const compileErrors = [];
   const runtimeIssues = [];
@@ -256,7 +273,11 @@ function directorRuntime(CONFIG, externalSimModel) {
     soundOn: true,
     controlsOpen: false,
     captionsCollapsed: false,
-    challengePinned: false,
+    challengeDismissed: false,
+    // The ride keeps moving unless the viewer freezes it or their system asks for less motion.
+    frozen: Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+    // On a narrow window the chart would cover the model, so it starts closed there.
+    chartOpen: (window.innerWidth || 1280) > 720,
     verifiedSteps: new Set(),
     userTouched: new Set(),
     params: { ...(VARIANTS[0]?.defaults || {}), ...(STEPS[0]?.sim || {}) },
@@ -287,7 +308,12 @@ function directorRuntime(CONFIG, externalSimModel) {
     return Math.max(4.5, words / 2.6 + 1.5);
   }
   let lastFrameTime = performance.now();
-  let stepStartTime = lastFrameTime;
+  // Ride time stops while the ride is frozen; wall time does not.
+  let frozenAt = state.frozen ? lastFrameTime : 0;
+  let frozenTotal = 0;
+  const rideNow = (now = performance.now()) => (state.frozen ? frozenAt : now) - frozenTotal;
+  let stepStartTime = rideNow(lastFrameTime);
+  let hudTop = 108;
   let calloutNodes = [];
   const loggedStepErrors = new Set();
 
@@ -381,24 +407,61 @@ function directorRuntime(CONFIG, externalSimModel) {
     document.body.dataset.theme = state.theme;
     if (themeBtn) {
       const label = themeBtn.querySelector("span");
-      if (label) label.textContent = state.theme === "dark" ? "Light" : "Dark";
-      themeBtn.setAttribute("aria-label", state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      if (label) label.textContent = state.theme === "dark" ? "Theme: dark" : "Theme: light";
     }
   }
 
   function updateSoundUI() {
     if (!soundBtn) return;
-    soundBtn.setAttribute("aria-pressed", String(state.soundOn));
+    soundBtn.dataset.on = String(state.soundOn);
     const label = soundBtn.querySelector("span");
-    if (label) label.textContent = state.soundOn ? "Sound" : "Muted";
+    if (label) label.textContent = state.soundOn ? "Sound: on" : "Sound: off";
     const wave = soundBtn.querySelector(".sd-sound-wave");
-    if (wave) wave.style.opacity = state.soundOn ? "1" : "0.2";
+    if (wave) wave.style.display = state.soundOn ? "" : "none";
+  }
+
+  function updateFreezeUI() {
+    if (freezeBtn) freezeBtn.setAttribute("aria-pressed", String(state.frozen));
+  }
+
+  function setFrozen(on) {
+    const next = Boolean(on);
+    if (next === state.frozen) return;
+    const now = performance.now();
+    if (next) frozenAt = now;
+    else frozenTotal += now - frozenAt;
+    state.frozen = next;
+    updateFreezeUI();
+  }
+
+  function setChartOpen(open) {
+    state.chartOpen = Boolean(open);
+    if (chartBtn) chartBtn.setAttribute("aria-pressed", String(state.chartOpen));
+    updateChart();
+    layoutCallouts();
+  }
+
+  // The cards under the top bar start where the bar ends, however many rows it wraps to.
+  function measureChrome() {
+    if (!topEl) return;
+    const next = Math.max(108, Math.ceil(topEl.getBoundingClientRect().bottom) + 12);
+    if (next !== hudTop) {
+      hudTop = next;
+      document.documentElement.style.setProperty("--hud-top", `${hudTop}px`);
+    }
+  }
+
+  function showNotice(text) {
+    if (!noticeEl) return;
+    noticeEl.textContent = text;
+    noticeEl.hidden = !text;
   }
 
   function updatePlayUI() {
     if (!playBtn) return;
     playBtn.dataset.playing = String(state.playing);
     playBtn.setAttribute("aria-label", state.playing ? "Pause narration" : "Play narration");
+    playBtn.title = state.playing ? "Pause narration (Space)" : "Play narration (Space)";
     const label = playBtn.querySelector(".sd-play-label");
     if (label) label.textContent = state.playing ? "Pause" : "Play";
   }
@@ -409,7 +472,10 @@ function directorRuntime(CONFIG, externalSimModel) {
       const input = tunePanel.querySelector(`input[data-control="${ctrl.id}"]`);
       const out = tunePanel.querySelector(`[data-control-val="${ctrl.id}"]`);
       const val = state.params[ctrl.id];
-      if (input && val != null) input.value = String(val);
+      if (input && val != null) {
+        input.value = String(val);
+        input.setAttribute("aria-valuetext", formatControlValue(ctrl, val));
+      }
       if (out && val != null) out.textContent = formatControlValue(ctrl, val);
     }
   }
@@ -483,10 +549,11 @@ function directorRuntime(CONFIG, externalSimModel) {
     const clip = getVoiceClip(state.step, state.variant);
     const text = (clip && clip.text) || fillLive(shownText(step?.narration), state.simOut) || step?.title || "";
     if (subtitleTextEl && subtitleTextEl.textContent !== text) subtitleTextEl.textContent = text;
-    if (subtitleBtn) {
-      subtitleBtn.dataset.collapsed = String(state.captionsCollapsed);
-      subtitleBtn.setAttribute("aria-pressed", String(!state.captionsCollapsed));
-      subtitleBtn.style.display = text ? "" : "none";
+    if (subtitleBox) subtitleBox.hidden = state.captionsCollapsed || !text;
+    if (captionsBtn) {
+      captionsBtn.dataset.on = String(!state.captionsCollapsed);
+      const label = captionsBtn.querySelector("span");
+      if (label) label.textContent = state.captionsCollapsed ? "Captions: off" : "Captions: on";
     }
   }
 
@@ -495,8 +562,13 @@ function directorRuntime(CONFIG, externalSimModel) {
     const tryOut = step?.tryOut;
     const hasTryOut = Boolean(tryOut);
 
+    const cardOpen = hasTryOut && !state.challengeDismissed;
     if (challengeBtn) {
-      challengeBtn.setAttribute("aria-pressed", String(hasTryOut && !challengeEl?.hidden));
+      // On a challenge step the button shows or hides the card. Anywhere else it goes to the challenge.
+      const label = !hasTryOut ? "Go to the challenge step" : cardOpen ? "Hide the challenge" : "Show the challenge";
+      if (challengeBtn.getAttribute("aria-label") !== label) challengeBtn.setAttribute("aria-label", label);
+      if (hasTryOut) challengeBtn.setAttribute("aria-expanded", String(cardOpen));
+      else challengeBtn.removeAttribute("aria-expanded");
     }
     if (!challengeEl) return;
 
@@ -522,23 +594,23 @@ function directorRuntime(CONFIG, externalSimModel) {
       if (ok) state.verifiedSteps.add(state.step);
     }
 
-    challengeEl.hidden = false;
+    if (challengeEl.hidden === cardOpen) challengeEl.hidden = !cardOpen;
     challengeEl.dataset.verified = String(ok);
     const promptText = fillLive(tryOut.prompt, state.simOut);
     if (challengePromptEl && challengePromptEl.textContent !== promptText) challengePromptEl.textContent = promptText;
     if (challengeStatusEl) {
       const statusText = ok
-        ? fillLive(tryOut.successText, state.simOut) || "Verified with the live simulation."
-        : "Use the presets or Tune sliders below — verified live.";
+        ? fillLive(tryOut.successText, state.simOut) || "Target reached. The ride model confirms it."
+        : HOW_TO_SOLVE;
       if (challengeStatusEl.textContent !== statusText) challengeStatusEl.textContent = statusText;
     }
     if (continueBtn) {
-      continueBtn.textContent = state.step < STEPS.length - 1 ? "Continue →" : "Finish ✓";
+      continueBtn.textContent = state.step < STEPS.length - 1 ? "Next step" : "Close";
     }
   }
 
   function recomputeSim(syncSceneNow) {
-    const elapsedSec = Math.max(0, (performance.now() - stepStartTime) / 1000);
+    const elapsedSec = Math.max(0, (rideNow() - stepStartTime) / 1000);
     state.simOut = runSim(state.params, state.variant, elapsedSec);
     updateSubtitle(); // captions may quote live numbers
     updateTelemetry();
@@ -546,7 +618,7 @@ function directorRuntime(CONFIG, externalSimModel) {
     evaluateChallenge();
     if (syncSceneNow && controller?.update) {
       try {
-        controller.update(0, state.simOut, { ...state.params }, STEPS[state.step]);
+        controller.update(0, state.simOut, { ...state.params }, STEPS[state.step], { frozen: state.frozen });
       } catch (err) {
         logStepError("controller.update", "[studio] controller.update threw:", err);
       }
@@ -630,6 +702,7 @@ function directorRuntime(CONFIG, externalSimModel) {
       val.className = "sd-chart-val";
       meta.append(label, val);
       const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("aria-hidden", "true"); // the label and the live value beside it say what the curve shows
       svg.setAttribute("viewBox", `0 0 ${CHART_W} ${CHART_H}`);
       svg.setAttribute("width", String(CHART_W));
       svg.setAttribute("height", String(CHART_H));
@@ -685,13 +758,14 @@ function directorRuntime(CONFIG, externalSimModel) {
     if (!chartEl) return;
     const tr = state.simOut?.trace;
     const ok = tr && tr.x && tr.x.length >= 2 && Array.isArray(tr.series) && tr.series.length > 0;
+    if (chartBtn && chartBtn.hidden === Boolean(ok)) chartBtn.hidden = !ok;
     if (!ok) {
       if (!chartEl.hidden) chartEl.hidden = true;
       chartSig = null;
       chartRows = [];
       return;
     }
-    if (chartEl.hidden) chartEl.hidden = false;
+    if (chartEl.hidden === state.chartOpen) chartEl.hidden = !state.chartOpen;
     const sig = tr.x;
     if (sig !== chartSig?.x || tr.key !== chartSig?.key || tr.series.length !== chartSig?.count) {
       rebuildChart(tr);
@@ -829,8 +903,10 @@ function directorRuntime(CONFIG, externalSimModel) {
     const W = window.innerWidth || 1280;
     const H = window.innerHeight || 720;
     const marginX = 20;
-    const minY = 88;
-    const bottomReserve = state.controlsOpen ? 196 : 144;
+    const minY = hudTop - 20;
+    // Labels stay above the caption, the Tune panel and the dock, however tall that stack is.
+    const stackTop = bottomEl ? bottomEl.getBoundingClientRect().top : H;
+    const bottomReserve = Math.max(state.controlsOpen ? 196 : 144, H - stackTop + 6);
     const maxYBase = Math.max(minY + 40, H - bottomReserve);
 
     const visible = [];
@@ -1143,7 +1219,8 @@ function directorRuntime(CONFIG, externalSimModel) {
     if (!STEPS.length) return;
     const clamped = Math.max(0, Math.min(STEPS.length - 1, Number(k) || 0));
     state.step = clamped;
-    stepStartTime = performance.now();
+    state.challengeDismissed = false;
+    stepStartTime = rideNow();
     loggedStepErrors.clear();
     state.userTouched.clear();
 
@@ -1237,7 +1314,7 @@ function directorRuntime(CONFIG, externalSimModel) {
   function toggleControls(open) {
     state.controlsOpen = typeof open === "boolean" ? open : !state.controlsOpen;
     if (tunePanel) tunePanel.hidden = !state.controlsOpen;
-    if (tuneBtn) tuneBtn.setAttribute("aria-pressed", String(state.controlsOpen));
+    if (tuneBtn) tuneBtn.setAttribute("aria-expanded", String(state.controlsOpen));
     document.body.dataset.controlsOpen = String(state.controlsOpen);
     layoutCallouts();
   }
@@ -1292,12 +1369,16 @@ function directorRuntime(CONFIG, externalSimModel) {
     });
   }
 
-  if (subtitleBtn) {
-    subtitleBtn.addEventListener("click", () => {
+  if (captionsBtn) {
+    captionsBtn.addEventListener("click", () => {
       state.captionsCollapsed = !state.captionsCollapsed;
       updateSubtitle();
+      layoutCallouts();
     });
   }
+
+  if (freezeBtn) freezeBtn.addEventListener("click", () => setFrozen(!state.frozen));
+  if (chartBtn) chartBtn.addEventListener("click", () => setChartOpen(!state.chartOpen));
 
   if (prevBtn) prevBtn.addEventListener("click", () => seekStep(state.step - 1));
   if (nextBtn) nextBtn.addEventListener("click", () => seekStep(state.step + 1));
@@ -1348,8 +1429,9 @@ function directorRuntime(CONFIG, externalSimModel) {
     challengeBtn.addEventListener("click", () => {
       const currHas = Boolean(STEPS[state.step]?.tryOut);
       if (currHas && challengeEl) {
-        challengeEl.hidden = !challengeEl.hidden;
-        challengeBtn.setAttribute("aria-pressed", String(!challengeEl.hidden));
+        state.challengeDismissed = !state.challengeDismissed;
+        evaluateChallenge();
+        layoutCallouts();
         return;
       }
       const nextIdx = STEPS.findIndex((s, i) => i >= state.step && s.tryOut);
@@ -1360,14 +1442,47 @@ function directorRuntime(CONFIG, externalSimModel) {
 
   if (continueBtn) {
     continueBtn.addEventListener("click", () => {
-      if (state.step < STEPS.length - 1) seekStep(state.step + 1);
-      else if (challengeEl) challengeEl.hidden = true;
+      if (state.step < STEPS.length - 1) {
+        seekStep(state.step + 1);
+      } else {
+        state.challengeDismissed = true;
+        evaluateChallenge();
+        challengeBtn?.focus(); // the card and its button are gone: leave focus on the control that reopens it
+      }
     });
   }
 
+  // The 3D view takes the keyboard only while it has focus: arrows orbit, plus and minus zoom.
+  if (canvas) {
+    const KEY_HINT = "Arrow keys to orbit · Plus and minus to zoom";
+    const pointerHint = hintEl ? hintEl.textContent : "";
+    canvas.addEventListener("focus", () => {
+      if (hintEl && controller?.orbit && canvas.matches(":focus-visible")) hintEl.textContent = KEY_HINT;
+    });
+    canvas.addEventListener("blur", () => {
+      if (hintEl) hintEl.textContent = pointerHint;
+    });
+    canvas.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || !controller?.orbit) return;
+      const turn = Math.PI / 24;
+      if (e.key === "ArrowLeft") controller.orbit(-turn, 0);
+      else if (e.key === "ArrowRight") controller.orbit(turn, 0);
+      else if (e.key === "ArrowUp") controller.orbit(0, -turn);
+      else if (e.key === "ArrowDown") controller.orbit(0, turn);
+      else if (e.key === "+" || e.key === "=") controller.zoom?.(1.15);
+      else if (e.key === "-" || e.key === "_") controller.zoom?.(1 / 1.15);
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  }
+
+  // Page-wide keys are limited to arrows and Space. Single letters would fire while someone
+  // dictates or types, so every other action is a button.
   window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "CANVAS") return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
       seekStep(state.step + 1);
@@ -1378,14 +1493,6 @@ function directorRuntime(CONFIG, externalSimModel) {
       e.preventDefault();
       if (state.playing) pausePlayback();
       else startPlayback();
-    } else if (e.key === "r" || e.key === "R") {
-      resetBtn?.click();
-    } else if (e.key === "t" || e.key === "T") {
-      if (CONTROLS.length) toggleControls();
-    } else if (e.key === "d" || e.key === "D") {
-      setTheme(state.theme === "dark" ? "light" : "dark");
-    } else if (e.key === "m" || e.key === "M") {
-      soundBtn?.click();
     }
   });
 
@@ -1396,8 +1503,10 @@ function directorRuntime(CONFIG, externalSimModel) {
       console.error("[studio] resize threw:", err);
       recordIssue("runtime", "resize", err);
     }
+    measureChrome();
     layoutCallouts();
   });
+  if (topEl && typeof ResizeObserver === "function") new ResizeObserver(measureChrome).observe(topEl);
 
   window.addEventListener("hashchange", applyHash);
 
@@ -1416,7 +1525,10 @@ function directorRuntime(CONFIG, externalSimModel) {
   updateThemeUI();
   updateSoundUI();
   updatePlayUI();
+  updateFreezeUI();
+  if (chartBtn) chartBtn.setAttribute("aria-pressed", String(state.chartOpen));
   syncVariantButtons();
+  measureChrome();
 
   if (globalThis.STUDIO_SCENE && typeof globalThis.STUDIO_SCENE.mount === "function" && canvas) {
     try {
@@ -1436,7 +1548,10 @@ function directorRuntime(CONFIG, externalSimModel) {
       });
     } catch (err) {
       console.error("[studio] scene mount failed:", err);
+      showNotice("The 3D model could not start. This browser may have WebGL turned off. The steps, captions and readings still work.");
     }
+  } else {
+    showNotice("This page has no 3D model. The steps, captions and readings still work.");
   }
 
   // Apply initial step & theme to mounted scene
@@ -1457,7 +1572,7 @@ function directorRuntime(CONFIG, externalSimModel) {
 
     const simFn = getSimFn();
     if (simFn && simFn.length >= 3) {
-      const elapsedSec = Math.max(0, (now - stepStartTime) / 1000);
+      const elapsedSec = Math.max(0, (rideNow(now) - stepStartTime) / 1000);
       state.simOut = runSim(state.params, state.variant, elapsedSec, true);
       updateTelemetry(true);
       updateChart();
@@ -1466,7 +1581,7 @@ function directorRuntime(CONFIG, externalSimModel) {
 
     if (controller?.update) {
       try {
-        controller.update(dt, state.simOut, { ...state.params }, STEPS[state.step]);
+        controller.update(dt, state.simOut, { ...state.params }, STEPS[state.step], { frozen: state.frozen });
       } catch (err) {
         logStepError("controller.update", "[studio] controller.update threw:", err);
       }
@@ -1511,6 +1626,8 @@ function directorRuntime(CONFIG, externalSimModel) {
     setSim: (patch) => setSim(patch),
     setTheme: (t) => setTheme(t),
     toggleControls: (open) => toggleControls(open),
+    setFrozen: (on) => setFrozen(on),
+    setChartOpen: (open) => setChartOpen(open),
     diagnostics: () => ({
       engineKind: controller?.engineKind ?? "unknown",
       registeredIds: typeof controller?.getRegisteredIds === "function" ? controller.getRegisteredIds() : null,
@@ -1541,6 +1658,8 @@ function directorRuntime(CONFIG, externalSimModel) {
       soundOn: state.soundOn,
       controlsOpen: state.controlsOpen,
       captionsOpen: !state.captionsCollapsed,
+      frozen: state.frozen,
+      chartOpen: state.chartOpen,
       caption: subtitleTextEl?.textContent ?? "",
       params: { ...state.params },
       sim: slimValue(state.simOut, 0),
@@ -1577,7 +1696,7 @@ function directorRuntime(CONFIG, externalSimModel) {
 export function studioPage(o = {}) {
   const title = String(o.title ?? "Studio");
   const about = String(o.about ?? "");
-  const hint = o.hint === undefined ? "Drag to orbit · Scroll to zoom" : String(o.hint ?? "");
+  const hint = o.hint === undefined ? "Drag to orbit · Scroll or pinch to zoom" : String(o.hint ?? "");
   const sceneId = String(o.sceneId ?? "studio");
   const themeDefault = o.themeDefault === "dark" ? "dark" : "light";
   const variants = normalizeVariants(o.variants);
@@ -1604,7 +1723,7 @@ export function studioPage(o = {}) {
   const stepPillsHtml = steps
     .map(
       (s, i) =>
-        `<button type="button" class="sd-step" data-step="${i}" title="${esc(s.title)}"${i === 0 ? ' aria-current="step"' : ""}><span class="sd-step-num">${String(i + 1).padStart(2, "0")}</span><span class="sd-step-name">${esc(s.tab)}</span></button>`,
+        `<button type="button" class="sd-step" data-step="${i}" aria-label="Step ${String(i + 1).padStart(2, "0")}: ${esc(s.tab)}" title="${esc(s.title)}"${i === 0 ? ' aria-current="step"' : ""}><span class="sd-step-num">${String(i + 1).padStart(2, "0")}</span><span class="sd-step-name">${esc(s.tab)}</span></button>`,
     )
     .join("");
 
@@ -1625,14 +1744,14 @@ export function studioPage(o = {}) {
     .join("");
 
   const tuneToggleHtml = controls.length
-    ? `<button type="button" class="sd-btn sd-btn-toggle" id="sd-tune-btn" aria-pressed="false" aria-controls="sd-tune">${ICONS.tune}<span>Tune</span></button>`
+    ? `<button type="button" class="sd-btn sd-btn-toggle" id="sd-tune-btn" aria-expanded="false" aria-controls="sd-tune">${ICONS.tune}<span>Tune</span></button>`
     : "";
 
   const challengeToggleHtml = hasAnyChallenge
-    ? `<button type="button" class="sd-btn sd-btn-toggle" id="sd-challenge-btn" aria-pressed="false" aria-controls="sd-challenge"><span>Challenge</span></button>`
+    ? `<button type="button" class="sd-btn sd-btn-toggle" id="sd-challenge-btn" aria-controls="sd-challenge" aria-label="Go to the challenge step"><span>Challenge</span></button>`
     : "";
 
-  const extrasDivider = controls.length || hasAnyChallenge ? `<div class="sd-divider" aria-hidden="true"></div>` : "";
+  const extrasDivider = `<div class="sd-divider" aria-hidden="true"></div>`;
   const cleanedModel = safeScript(stripExports(o.modelSrc));
   const cleanedBundle = safeScript(o.engineBundle);
 
@@ -1647,72 +1766,78 @@ ${directorCss()}
 </style>
 </head>
 <body data-theme="${themeDefault}" data-scene="${esc(sceneId)}" data-controls-open="false">
-  <main class="sd-stage" aria-label="${esc(title)} interactive stage">
-    <canvas id="studio-canvas"></canvas>
+  <main class="sd-stage">
+    <canvas id="studio-canvas" tabindex="0" role="img" aria-label="3D scale model: ${esc(title)}. Arrow keys orbit the view, plus and minus zoom."></canvas>
+    <p class="sd-notice" id="sd-notice" role="alert" hidden></p>
+    <noscript><p class="sd-notice">This explainer needs JavaScript to run the ride model and draw the 3D view.</p></noscript>
   </main>
 
   <div class="sd-callouts" id="sd-callouts" aria-hidden="true">
     <svg class="sd-callout-svg" id="sd-callout-svg"></svg>
   </div>
 
-  <header class="sd-top">
+  <header class="sd-top" id="sd-top">
     <div class="sd-brand">
       <h1 class="sd-title">${esc(title)}</h1>
       ${about ? `<p class="sd-about">${esc(about)}</p>` : ""}
-      ${hint ? `<span class="sd-hint">${esc(hint)}</span>` : ""}
+      ${hint ? `<span class="sd-hint" id="sd-hint">${esc(hint)}</span>` : ""}
     </div>
     <nav class="sd-steps" id="sd-steps" aria-label="Story steps">${stepPillsHtml}</nav>
     <div class="sd-right">
-      <div class="sd-telemetry" id="sd-telemetry" aria-live="polite"></div>
-      <div class="sd-utils">
-        <button type="button" class="sd-util-btn" id="sd-theme-btn" aria-label="Toggle color theme">${ICONS.theme}<span>${themeDefault === "dark" ? "Light" : "Dark"}</span></button>
-        <button type="button" class="sd-util-btn" id="sd-sound-btn" aria-pressed="true" aria-label="Toggle narration sound">${ICONS.sound}<span>Sound</span></button>
+      <div class="sd-telemetry" id="sd-telemetry" role="group" aria-label="Live readings"></div>
+      <div class="sd-utils" role="group" aria-label="Display and sound settings">
+        <button type="button" class="sd-util-btn" id="sd-theme-btn">${ICONS.theme}<span>${themeDefault === "dark" ? "Theme: dark" : "Theme: light"}</span></button>
+        <button type="button" class="sd-util-btn" id="sd-sound-btn" data-on="true">${ICONS.sound}<span>Sound: on</span></button>
+        <button type="button" class="sd-util-btn" id="sd-captions-btn" data-on="true">${ICONS.captions}<span>Captions: on</span></button>
       </div>
     </div>
   </header>
 
-  <aside class="sd-challenge" id="sd-challenge" data-verified="false" aria-live="polite" hidden>
-    <div class="sd-challenge-head">
-      <span class="sd-challenge-kicker">Now you try</span>
-      <span class="sd-challenge-badge">✓ Verified</span>
-    </div>
-    <p class="sd-challenge-prompt" id="sd-challenge-prompt"></p>
-    <p class="sd-challenge-status" id="sd-challenge-status"></p>
-    <div class="sd-challenge-actions">
-      <button type="button" class="sd-continue-btn" id="sd-continue-btn">Continue →</button>
-    </div>
-  </aside>
+  <div class="sd-hud">
+    <aside class="sd-challenge" id="sd-challenge" data-verified="false" aria-label="Challenge" hidden>
+      <div class="sd-challenge-head">
+        <span class="sd-challenge-kicker">Now you try</span>
+        <span class="sd-challenge-badge">${ICONS.check}Solved</span>
+      </div>
+      <p class="sd-challenge-prompt" id="sd-challenge-prompt"></p>
+      <p class="sd-challenge-status" id="sd-challenge-status" role="status"></p>
+      <div class="sd-challenge-actions">
+        <button type="button" class="sd-continue-btn" id="sd-continue-btn">Next step</button>
+      </div>
+    </aside>
 
-  <aside class="sd-chart" id="sd-chart" aria-label="Live ride chart" hidden>
-    <div class="sd-chart-title" id="sd-chart-title"></div>
-    <div class="sd-chart-rows" id="sd-chart-rows"></div>
-    <div class="sd-chart-foot" id="sd-chart-foot"></div>
-  </aside>
-
-  <div class="sd-subtitle-wrap">
-    <button type="button" class="sd-subtitle" id="sd-subtitle" data-collapsed="false" aria-pressed="true" title="Click to toggle captions">
-      <span class="sd-subtitle-text" id="sd-subtitle-text"></span>
-      <span class="sd-subtitle-cc">CC</span>
-      <span class="sd-sub-progress" aria-hidden="true"><i id="sd-sub-progress-fill"></i></span>
-    </button>
+    <aside class="sd-chart" id="sd-chart" aria-label="Live ride chart" hidden>
+      <div class="sd-chart-title" id="sd-chart-title"></div>
+      <div class="sd-chart-rows" id="sd-chart-rows"></div>
+      <div class="sd-chart-foot" id="sd-chart-foot"></div>
+    </aside>
   </div>
 
-  <section class="sd-tune" id="sd-tune" aria-label="Live simulation controls" hidden>${controlsHtml}</section>
+  <div class="sd-bottom" id="sd-bottom">
+    <div class="sd-subtitle" id="sd-subtitle" role="region" aria-label="Captions">
+      <p class="sd-subtitle-text" id="sd-subtitle-text"></p>
+      <span class="sd-sub-progress" aria-hidden="true"><i id="sd-sub-progress-fill"></i></span>
+    </div>
 
-  <footer class="sd-dock" role="toolbar" aria-label="Playback and controls">
-    <div class="sd-dock-group">
-      <button type="button" class="sd-btn sd-btn-icon" id="sd-prev" aria-label="Previous step">${ICONS.prev}</button>
-      <button type="button" class="sd-btn sd-btn-play" id="sd-play" data-playing="false" aria-label="Play narration">${ICONS.play}${ICONS.pause}<span class="sd-play-label">Play</span></button>
-      <button type="button" class="sd-btn sd-btn-icon" id="sd-next" aria-label="Next step">${ICONS.next}</button>
-    </div>
-    ${variantsHtml}
-    ${extrasDivider}
-    <div class="sd-dock-group">
-      ${tuneToggleHtml}
-      ${challengeToggleHtml}
-      <button type="button" class="sd-btn sd-btn-icon" id="sd-reset-btn" aria-label="Reset camera view" title="Reset view">${ICONS.reset}</button>
-    </div>
-  </footer>
+    <section class="sd-tune" id="sd-tune" aria-label="Tune the ride" hidden>${controlsHtml}</section>
+
+    <footer class="sd-dock" role="group" aria-label="Playback and ride controls">
+      <div class="sd-dock-group">
+        <button type="button" class="sd-btn sd-btn-icon" id="sd-prev" aria-label="Previous step" aria-keyshortcuts="ArrowLeft" title="Previous step (Left arrow)">${ICONS.prev}</button>
+        <button type="button" class="sd-btn sd-btn-play" id="sd-play" data-playing="false" aria-label="Play narration" aria-keyshortcuts="Space" title="Play narration (Space)">${ICONS.play}${ICONS.pause}<span class="sd-play-label">Play</span></button>
+        <button type="button" class="sd-btn sd-btn-icon" id="sd-next" aria-label="Next step" aria-keyshortcuts="ArrowRight" title="Next step (Right arrow)">${ICONS.next}</button>
+      </div>
+      ${variantsHtml}
+      ${extrasDivider}
+      <div class="sd-dock-group">
+        ${tuneToggleHtml}
+        ${challengeToggleHtml}
+        <button type="button" class="sd-btn sd-btn-toggle" id="sd-chart-btn" aria-pressed="true" aria-controls="sd-chart" hidden><span>Chart</span></button>
+        <button type="button" class="sd-btn sd-btn-toggle" id="sd-freeze-btn" aria-pressed="false" title="Hold the ride still. Readings stay at this moment."><span>Freeze ride</span></button>
+        <button type="button" class="sd-btn sd-btn-icon" id="sd-reset-btn" aria-label="Reset view" title="Reset view">${ICONS.reset}</button>
+      </div>
+    </footer>
+  </div>
 
 <script>
 ${cleanedModel}

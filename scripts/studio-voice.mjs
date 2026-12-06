@@ -221,7 +221,7 @@ async function main() {
     process.exit(opts.help ? 0 : 2);
   }
   const htmlPath = resolve(opts.html);
-  if (!existsSync(htmlPath)) throw new Error(`page not found: ${htmlPath} — build it first`);
+  if (!existsSync(htmlPath)) throw new Error(`page not found: ${htmlPath}. Build it first`);
   const config = parseStudioConfigFromHtml(readFileSync(htmlPath, "utf8"));
   if (!config) throw new Error("no STUDIO_CONFIG in the page");
   // The ride's folder: examples/<slug>/ in this repo, or the folder beside dist/ for a ride kept elsewhere.
@@ -253,7 +253,7 @@ async function main() {
     console.error(
       "studio-voice: kokoro-js is not installed.\n" +
         "  npm install --no-save kokoro-js     (downloads the Kokoro model on first use)\n" +
-        "Recorded narration is optional — without voice.json the page reads captions with the browser's own voice.",
+        "Recorded narration is optional. Without voice.json the page reads captions with the browser's own voice.",
     );
     process.exit(1);
   }

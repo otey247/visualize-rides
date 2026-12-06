@@ -3,7 +3,7 @@
 Held-out prompts: none of these rides ships as an example, so each one tests whether the skill
 generalises rather than whether it can copy.
 
-Run each prompt in a fresh session with the skill installed, and — for comparison — once without
+Run each prompt in a fresh session with the skill installed and, for comparison, once without
 it, same model and tool budget. Record any manual repair you had to make.
 
 Score two lists. The first decides.
@@ -16,6 +16,8 @@ Score two lists. The first decides.
 - the numbers are plausible for a real ride of that type, and the page says nothing false about
   how such rides are built
 - the challenge makes the learner cause the effect, and its success line says what they proved
+- every string on the page helps the learner follow the story, read a value or act; controls are
+  named for what they do; nothing on the page explains how the page was built
 
 **Whether the skill was followed**
 

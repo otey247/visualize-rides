@@ -1,13 +1,13 @@
 # Ride physics library
 
-`import { … } from "../../src/sim/index.mjs"` — plain ESM, no dependencies, runs in Node (tests) and
+`import { … } from "../../src/sim/index.mjs"`: plain ESM, no dependencies, runs in Node (tests) and
 in the page (bundled into the model). SI units throughout; `G0 = 9.80665`.
 
 **Felt g** is what the seat does to the rider, in units of body weight: 1 g sitting still, 0 g in
 free fall, negative when the restraint has to hold the rider down. It is the number a ride is
 designed around, so every model reports it.
 
-## Coasters — `track.mjs`, `coaster.mjs`
+## Coasters: `track.mjs`, `coaster.mjs`
 
 ### Lay out a track
 
@@ -56,7 +56,7 @@ RK4 along the track with gravity, rolling resistance (`crr` × load) and aerodyn
 | `brake` (`type: "friction"`) | constant `decel` to a stop |
 | `tires` | drive tyres hold `speed` |
 
-A circuit needs a `tires` zone after magnetic brakes — magnets alone cannot bring a train home.
+A circuit needs a `tires` zone after magnetic brakes: magnets alone cannot bring a train home.
 
 Result: sample arrays `t, s, sRaw, v, y, gVert, gLat, gLong, thrust, brake`, plus `duration`,
 `completed`, `stalled`, `energy`, and `summary { vMax, gVertMax, gVertMin, gLatAbsMax, … }`.
@@ -72,7 +72,7 @@ Formulas the integrator implements (and the tests check against closed forms):
 - Crest of a hill: g = 1 − v²/(g·r). Zero-g radius = v²/g.
 - Ideal bank angle: tan φ = v²/(g·R).
 
-## Drop towers — `freefall.mjs`
+## Drop towers: `freefall.mjs`
 
 `simulateDropTower({ topHeight, brakeTop, k, liftSpeed, holdTop })` → samples `t, h, v, g, phase`
 (`load | lift | hold | fall | brake | settle`), `marks`, and
@@ -84,11 +84,11 @@ k·v_entry/g at the first fin and decays exponentially; the brake can never full
 (terminal speed g/k), which is why a short air or friction catch finishes the job. A heavier gondola
 has a smaller k.
 
-## Pendulum rides — `pendulum.mjs`
+## Pendulum rides: `pendulum.mjs`
 
 `simulatePendulum({ length, riderRadius, theta0, omega0, damping, drive, duration })` → `t, theta,
 omega, gSeat, gTan, drive, peak` and `summary { gSeatMax, gSeatMin, amplitudeMax }`.
-`drive(ctx)` returns an angular acceleration (rad/s²) — a tyre pushing the keel near the bottom of
+`drive(ctx)` returns an angular acceleration (rad/s²): a tyre pushing the keel near the bottom of
 each swing is `ctx => Math.abs(ctx.theta) < 0.25 ? Math.sign(ctx.omega) * a : 0`.
 `pendulumAt(result, time)`, `pendulumPeriod(L, amplitude)`, `smallAnglePeriod(L)`,
 `bottomG(amplitude, riderRadius, length)`.
@@ -96,7 +96,7 @@ each swing is `ctx => Math.abs(ctx.theta) < 0.25 ? Math.sign(ctx.omega) * a : 0`
 Seat g at angle θ with angular speed ω: g_seat = cosθ + r·ω²/g. At the end of a 90° swing it is 0;
 past 90° it goes negative (riders hang in the restraint).
 
-## Spinning rides — `rotation.mjs`
+## Spinning rides: `rotation.mjs`
 
 - `chairSwing({ omega, pivotRadius, chainLength })` → `{ theta, radius, speed, gFelt, heightGain }`.
   Solves tan θ = ω²·(R + L·sinθ)/g. Mass cancels: an empty chair and a full one hang at the same angle.

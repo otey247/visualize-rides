@@ -1,6 +1,6 @@
 ---
 name: visualize-rides
-description: Build an interactive, narrated 3D explainer of a roller coaster or theme-park ride from a one-line request. Use whenever someone asks how a ride works, why it feels the way it does, or wants ride physics shown rather than described — lift hills, launches, loops, airtime, banked turns, magnetic brakes, drop towers, swinging ships, chair swings, carousels, Ferris wheels, log flumes. The page is driven by a tested physics model (one simModel function feeds the animation, the readouts, the live chart and a "now you try" challenge), drawn as a matte-clay 3D scale model, checked in headless Chrome, and signed off by two fresh-context reviewers. Output is one standalone HTML file that works offline.
+description: Build an interactive, narrated 3D explainer of a roller coaster or theme-park ride from a one-line request. Use whenever someone asks how a ride works, why it feels the way it does, or wants ride physics shown rather than described: lift hills, launches, loops, airtime, banked turns, magnetic brakes, drop towers, swinging ships, chair swings, carousels, Ferris wheels, log flumes. The page is driven by a tested physics model (one simModel function feeds the animation, the readouts, the live chart and a "now you try" challenge), drawn as a matte-clay 3D scale model, checked in headless Chrome, and signed off by two fresh-context reviewers. Output is one standalone HTML file that works offline.
 license: MIT
 compatibility: Claude Code, Codex and other agents that can run shell commands and spawn sub-agents. Needs Node.js 22+ and Chrome or Chromium for the checks. Run `npm install` once in this folder.
 metadata:
@@ -9,7 +9,7 @@ metadata:
 
 # Visualize Rides
 
-One request in — *"how does a drop tower stop without touching anything?"* — one file out:
+One request in (*"how does a drop tower stop without touching anything?"*), one file out:
 `dist/<slug>.html`, an explainer someone can open, orbit, listen to and play with.
 
 `<skill>` below is this folder. Paths printed by the scripts are absolute; copy them as they are.
@@ -22,7 +22,7 @@ One request in — *"how does a drop tower stop without touching anything?"* —
   handed over with a challenge the learner has to cause themselves.
 - **Numbers that are true.** Everything on screen comes from `simModel(params, variant, t)`, and
   every number the narration quotes is asserted in `model.test.mjs`. Numbers a preset or slider can
-  move are written as live placeholders — `{topSpeedKmh}`, `{peakG:1}` — that the page fills from
+  move are written as live placeholders (`{topSpeedKmh}`, `{peakG:1}`) that the page fills from
   the model, so no caption goes stale.
 - **Generic rides.** Explain the ride *type*. Do not name a real park or ride, and do not quote
   records, unless the user asked for one and you have verified it.
@@ -38,7 +38,7 @@ node <skill>/scripts/new-ride.mjs <slug> --topic "<the user's request>" [--dir <
 ```
 
 The router (`src/studio/router.mjs`) places the topic in a ride family and forks that family's
-example — a page that already passes every check — into the new folder as a `draft`.
+example (a page that already passes every check) into the new folder as a `draft`.
 
 | family | covers | forks |
 | --- | --- | --- |
@@ -50,8 +50,8 @@ example — a page that already passes every check — into the new folder as a 
 | `wheel` | Ferris and observation wheels | nearest: `wave-swinger` |
 | `water` | log flumes, water coasters | nearest: `lift-hill-coaster` |
 
-If the scaffolder refuses — not a ride, a ride the kit cannot model (dark rides, simulators, bumper
-cars), or two families tied — **do not force it silently**. Tell the user what it said; pass
+If the scaffolder refuses (not a ride, a ride the kit cannot model (dark rides, simulators, bumper
+cars), or two families tied), **do not force it silently**. Tell the user what it said; pass
 `--family` only when you are sure.
 
 ### 2 · Get the ride right before you write anything
@@ -71,7 +71,7 @@ hardware works, look it up; an invented mechanism is a review blocker.
 The four files you now own are a complete, working ride. Read them with
 `references/ride-engine.md` and `references/studio-director.md` open, then change them in this order.
 
-### 4 · Build — model, then scene, then story
+### 4 · Build: model, then scene, then story
 
 ```sh
 node --test <folder>/model.test.mjs      # after every model change
@@ -79,17 +79,18 @@ node <folder>/build.mjs                  # writes the page
 node <skill>/scripts/shoot.mjs <page.html> --steps 0,2,4   # look at what you built
 ```
 
-- **`model.mjs`** — the ride's geometry and physics from `src/sim/`. Cache the expensive run per
+- **`model.mjs`**: the ride's geometry and physics from `src/sim/`. Cache the expensive run per
   slider setting, loop each step's `phase` window, return only finite numbers.
-- **`model.test.mjs`** — first. Assert every number you intend to say, the law the page teaches,
+- **`model.test.mjs`**: first. Assert every number you intend to say, the law the page teaches,
   that the challenge is unsolved at the defaults and solvable within one slider, that every slider
   extreme still gives a complete ride with forces a real rider could take, and that every live
   number resolves at every preset.
-- **`scene.mjs`** — draws what the model returns. No physics here. Register every part the
+- **`scene.mjs`**: draws what the model returns. No physics here. Register every part the
   storyboard names. Structure in clay tones only.
-- **`build.mjs`** — the storyboard. Quote model results as live numbers (`{field}` or
-  `{field:decimals}`; see `references/studio-director.md`). When it is yours, **delete the `draft`
-  line**.
+- **`build.mjs`**: the storyboard. Quote model results as live numbers (`{field}` or
+  `{field:decimals}`; see `references/studio-director.md`). Write for the learner: every string
+  helps them follow the story, read a value or act; no em dashes, no emoji, no subtitle that only
+  repeats the title. When it is yours, **delete the `draft` line**.
 
 Look at screenshots as you go (`shoot.mjs` takes `--theme dark`, `--variant`, `--tune`, `--sim`).
 A step whose mechanism you cannot see in the picture is not finished.
@@ -105,7 +106,7 @@ runtime errors, blank canvas, broken numbers, labels that collide with each othe
 presets and sliders that do nothing, live numbers the model does not return, a challenge that is
 already solved or cannot be solved. On success it writes four review screenshots and a stamp. Fix and re-run until it prints `PASS`.
 
-### 6 · Independent review — never review your own page
+### 6 · Independent review: never review your own page
 
 ```sh
 node <skill>/scripts/studio-review.mjs brief <page.html>
@@ -114,9 +115,9 @@ node <skill>/scripts/studio-review.mjs brief <page.html>
 This prints two prompts. Send each to a **separate sub-agent with fresh context**, in parallel
 (Claude Code: two `Agent` calls; Codex: `spawn_agent` with no forked turns). Give them nothing else.
 
-- **Ride Physics & Concept Auditor** — reads the model, the tests and the storyboard; recomputes
+- **Ride Physics & Concept Auditor**: reads the model, the tests and the storyboard; recomputes
   numbers; hunts for false physics, invented hardware, untested claims.
-- **Visual Design Director** — looks only at the screenshots; judges framing, legibility, color
+- **Visual Design Director**: looks only at the screenshots; judges framing, legibility, color
   discipline, both themes.
 
 `brief` also writes `<folder>/review.json`: a skeleton locked to the exact page, sources and
@@ -128,7 +129,7 @@ node <skill>/scripts/studio-review.mjs seal <page.html> --conceptual <reply-1.js
 
 `seal` puts the replies into the skeleton and verifies it. Never write a verdict yourself.
 
-Any blocker: fix → rebuild → gate → `brief --round 2` → new reviewers → `seal`. **There is no round 3** — if
+Any blocker: fix → rebuild → gate → `brief --round 2` → new reviewers → `seal`. **There is no round 3**: if
 round 2 still has blockers, the design is wrong; tell the user what is unresolved instead of
 shipping.
 
@@ -161,18 +162,21 @@ and one line on what to try in it.
 6. **A verified challenge.** Unsolved on arrival, solvable with one slider or one preset, and its
    success line states what the learner just proved.
 7. **Draft guard.** A forked starter cannot pass the gate until its `draft` line is removed.
-8. **Locked review.** `review.json` is tied by SHA-256 to the page, the four source files and the
+8. **Plain viewer copy.** No em dashes or emoji in anything the viewer reads. The shell supplies
+   the settings, playback, Freeze ride, keyboard orbit and challenge wording; a storyboard does
+   not restate them.
+9. **Locked review.** `review.json` is tied by SHA-256 to the page, the four source files and the
    four screenshots. Change any of them and it is void.
 
 ## Manuals
 
-- `references/ride-physics.md` — the physics library (`src/sim/`): tracks, trains, towers,
+- `references/ride-physics.md`: the physics library (`src/sim/`): tracks, trains, towers,
   pendulums, spinning rides; the formulas; how to test a model.
-- `references/ride-engine.md` — the 3D engine (`src/studio/engine/`): stage, Color Lock, track
+- `references/ride-engine.md`: the 3D engine (`src/studio/engine/`): stage, Color Lock, track
   hardware, trains, flat-ride parts, force overlays, performance rules.
-- `references/studio-director.md` — the model contract, the trace chart, the storyboard schema, the
+- `references/studio-director.md`: the model contract, the trace chart, the storyboard schema, the
   QA handle.
-- `references/studio-qa.md` — what the gate checks, the review protocol, and how to fix each failure.
+- `references/studio-qa.md`: what the gate checks, the review protocol, and how to fix each failure.
 
 When you are working inside a checkout of this repository, also read
 `.agents/skills/ride-visualization/SKILL.md`. It adds a playbook for each ride family (including
@@ -193,6 +197,6 @@ you spend a review round.
 | `wave-swinger` | why chairs fly outward; why rider weight does not change the angle | spin until the chairs fly at 45° |
 
 Build them all with `npm run build`; open any of them from `gallery/` without building.
-`npm run check` builds and gates all five and reports whether each carries a valid review —
+`npm run check` builds and gates all five and reports whether each carries a valid review;
 their review screenshots are committed under `shots/` because `review.json` is locked to them.
-`examples/REVIEW-STATUS.md` records which examples do, and what is open on the others.
+`examples/REVIEW-STATUS.md` records where each example's review stands and what is open.
