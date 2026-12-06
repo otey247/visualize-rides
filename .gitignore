@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# Scratch screenshots from scripts/shoot.mjs. The four review screenshots and the gate stamp
+# beside them are committed: review.json is locked to them.
+shots/*/look/
+*.log
+.DS_Store
