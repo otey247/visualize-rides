@@ -3,107 +3,30 @@
   "reviewer": "independent",
   "round": 2,
   "locks": {
-    "html": "1d432bac198c312ff8e85deb8d58a875f23d2a3433571e5f3155b556ba6b008e",
+    "html": "c19734934a52e548e0784d619838d9cd9174f91284fa0855fe0c75c6162f350f",
     "sources": {
-      "model.mjs": "d68078db0e4ed98ec2c2bbf043462568a34e69fbe4a7d0d52583aa1bf3bbefce",
-      "model.test.mjs": "f4da713a65cc2e440c87722e5f6450ce044194f4bb85c750f3f953293d20cd4b",
-      "scene.mjs": "3506741a39479da9747b09b9edcc162d33bd5da5366b6ddc2e21ffffd9b9bfe0",
-      "build.mjs": "785b2c64d3b2db753079e396de8b11a2b61f85e641773518f81d50b17e6be0d4"
+      "model.mjs": "4cc8ea9f8a7ee3a87c80eca0cc45dcc61f4e058e4cc729b724633535690fb84d",
+      "model.test.mjs": "1690e39a7175338a62be7e104775dc863bdf797ef39a407cd6ff31e08b1e473a",
+      "scene.mjs": "8ff6327cad5171724faa6af86c07712eb4dd502003f198a9c9d980972af394cc",
+      "build.mjs": "92a13b9b73fc4d892e34c2c34977307c00a46250b103634a3852cf337554126a"
     },
     "shots": {
-      "step0-light.png": "0034e3a05de077482dada7f14261a1c642b755bbeb30d7a9aeed90e63e255ce4",
-      "step0-dark.png": "fc18794f535db2a7f2051aadc1aa4cc5165c475ac6658fe08ae2f16a894c0e83",
-      "mid-focus.png": "75cedc72c5790913c52faa2efd890e5018e0197ee8eb0fbb0d20e503ef3e41b7",
-      "final-step.png": "f2d8767ffde2ff937334de50c778e0ac05ef15deda87779ebb6b8a493104da65"
+      "step0-light.png": "6c8edc5c9cb9322aa0d4a73eebef3afc429730e971a52328ef5b964c2a4f6816",
+      "step0-dark.png": "63765bc8281c4cf7ddf380b6e8609abae7aaca60220ef3384d51739fb1df7f1c",
+      "mid-focus.png": "bb4baa0b315feec89db931bc9515512e5440d33d849d61f25de6f0bbc3ea47b4",
+      "final-step.png": "79f8e1e91b572b3ac773e9ab2691fc7cc4317b42536c847314e6c8ec9338cd71"
     }
   },
   "conceptual": {
-    "reviewedBy": "fresh-context subagent (Ride Physics & Concept Auditor), not the author",
-    "verdict": "blockers",
-    "blockers": [
-      {
-        "where": "Step 3 Airtime narration and Step 6 successText (build.mjs)",
-        "problem": "Both texts say riders 'float free of the seat' and nothing on the page mentions restraints. At 0 g or less (down to about -0.3 g at 44 m) this sounds like riders leave the train. On a real coaster the lap bar or shoulder harness holds them; airtime means being lifted against the restraint, and the scene draws a lap bar. Success text also says 'float free' at -0.02 g (37 m), which is only just weightless.",
-        "fix": "Reword to something like 'at zero you would be weightless, held down only by the lap bar. Below zero the bar pushes down on you, and that lift is airtime.' Do the same in the success text and name the restraint."
-      },
-      {
-        "where": "Step 4 Banked turn narration and callout '{turnG:1} g down, {turnSideG:1} g sideways' (build.mjs, model.mjs)",
-        "problem": "The page says 'the tilt sends it down through the seat' as a general rule. It holds only at the one speed a 58-degree bank suits (v^2 = g*r*tan58, about 16.3 m/s at r = 17 m). I recomputed: default (32 m, 1.2%) gives v = 16.6 m/s and 0.03 g sideways, so the model is right there. Cold morning gives 14.5 m/s, 1.6 g and 0.18 g sideways. 44 m with 0.8% drag gives 22 m/s, 2.98 g and 0.68 g sideways (0.60 g in the default-drag run). The live number is then true, but the sentence beside it contradicts it, and the page never says speed matters. The only test of 'almost nothing sideways' is at the default setting (model.test.mjs).",
-        "fix": "Say the bank is right for one speed: 'at the speed this turn is built for, the tilt sends it all down through the seat; go faster or slower and some pushes sideways.' Also add a test that sideways g equals |v^2/(r g) - tan58| / sqrt(1 + tan^2 58) at the sliders' extremes, which my recomputation matched."
-      }
-    ],
-    "nits": [
-      {
-        "where": "Step 1 narration and callout 'Lift chain · 4 m/s'",
-        "note": "Real chain lifts usually run about 1.5 to 3 m/s. 4 m/s is fast, and the page states it as fact. It is tested only against the model constant, not against reality. 'A steady few metres a second' would be safer. The 30 m climb in the default ride takes 14.3 s, whereas a real one of that height takes noticeably longer."
-      },
-      {
-        "where": "Step 1 callout 'Anti-rollback dogs' (target: train)",
-        "note": "The scene draws no dogs or rack and no chain hook, so the label points at the whole train. The mechanism is described correctly in the text but cannot be seen."
-      },
-      {
-        "where": "Step 0 narration and tab title 'A train with no engine'",
-        "note": "This is true of lift-hill coasters but not of launched coasters. The page also uses drive tyres (the final step) and a 6 m/s brake exit, so 'gravity alone carries it around the whole ride' is slightly loose. Say 'a classic coaster'."
-      },
-      {
-        "where": "Step 3 Airtime narration",
-        "note": "'Shaped to do the opposite' is unclear (the opposite of what?). The physics reason is missing: airtime happens when the crest curvature needs v^2/r greater than g. Recomputed at the hill mark: 58.9 km/h = 16.35 m/s, v^2/(r g) = 0.68, so felt g = 1 - 0.68 = 0.32, which matches the model's hillG 0.32. The 0.2 g minimum sits just before the apex, where speed is a bit higher. One sentence would turn the step into the idea the challenge then tests."
-      },
-      {
-        "where": "Step 6 narration",
-        "note": "'A taller lift means more speed everywhere' is false at the station and at the lift (4 m/s regardless of height). 'Everywhere after the crest' is true. The challenge itself is good: it is unsolved on both presets, flips at 37 m (cold at 39 m), and the success text is true. The test of the exact flip point covers warm sliders only."
-      },
-      {
-        "where": "Step 3, hill versus first-drop crest",
-        "note": "The first-drop crest reaches 0.29 g against the airtime hill's 0.20 g, and on a cold morning at 32 m the two are nearly tied (0.30 vs 0.29). 'Light in the seat' is therefore not unique to the hill. Tests pin the ordering only at 32 m and above, with a 0.05 g margin."
-      },
-      {
-        "where": "model.mjs simplifications",
-        "note": "Only rolling resistance is modelled: no air drag and a point-mass train. Energy closes: in 294 = brake 124 + loss 171 (J/kg), residual about 0.4. Top speed of 86 km/h is 2.8 km/h under the frictionless 89.1, and I reproduced the 89.1 from sqrt(4^2 + 2*9.81*30.4). Drag matters little here but could be named ('wheel friction only') in a caption. Peak g of 3.96 and min g of -0.33 at the slider extremes sit within the 4.2 / -0.6 test bounds and real-ride levels."
-      },
-      {
-        "where": "Step 5 Brakes",
-        "note": "Fins on the train with magnets on the track is a real layout and matches the scene. 'No power and no wear' is fair for permanent magnets. The model forces exit to exactly 6 m/s (21.6 km/h), and a real eddy brake does not hold a speed that exactly. The test asserts only that the speed is between 15 and 30 km/h."
-      },
-      {
-        "where": "Recomputed numbers",
-        "note": "Three checks against first principles. (1) Pull-out: v = 23.9 m/s at the 3.13 g point, and 1 + v^2/(r g) with r about 27 m gives 3.2 g, so the 3.1 g is plausible. (2) Drop speed 89.1 km/h frictionless against the model's 86.3. (3) Turn: sqrt(1 + (v^2/(r g))^2) = 1.9396 against the sim's 1.9393. All 16 model tests pass."
-      }
-    ]
+    "reviewedBy": "",
+    "verdict": "",
+    "blockers": [],
+    "nits": []
   },
   "visual": {
-    "reviewedBy": "fresh-context subagent (Visual Design Director review, independent of the author)",
-    "verdict": "pass",
+    "reviewedBy": "",
+    "verdict": "",
     "blockers": [],
-    "nits": [
-      {
-        "where": "Review setup",
-        "note": "Brief hash 1d432bac198c vs actual dist sha256 9214ebf7f0b9; check shots match the build."
-      },
-      {
-        "where": "Step 0",
-        "note": "Train tiny at first frame; chain lift not distinguishable."
-      },
-      {
-        "where": "Step 5",
-        "note": "Fins/magnets not individually legible; leader ends on train roof; labels overlap train."
-      },
-      {
-        "where": "Step 4",
-        "note": "Label overlaps front car; 0.0 g sideways has no visual cue."
-      },
-      {
-        "where": "Step 3",
-        "note": "Comb/track runs under chart card; 0.3 g HUD vs 0.2 g label; label over supports."
-      },
-      {
-        "where": "Step 2",
-        "note": "86 km/h and 3.1 g not shown at the frozen crest frame."
-      },
-      {
-        "where": "Dark theme",
-        "note": "Bright platform slab is glare-heavy."
-      }
-    ]
+    "nits": []
   }
 }

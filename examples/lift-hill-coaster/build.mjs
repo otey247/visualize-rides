@@ -17,6 +17,8 @@ const BASE = [
   "chain",
   "brakes",
   "train",
+  "dogs",
+  "hook",
 ];
 
 export const page = {
@@ -44,15 +46,15 @@ export const page = {
       tab: "Chain lift",
       title: "The chain pays for the whole ride",
       narration:
-        "On the lift, a moving chain catches a hook under the train and drags it up at a steady four metres a second. Every metre it climbs is energy stored for later. Ratchet dogs under the cars click over a rack, so the train can never roll back.",
-      focus: ["chain", "track_lift"],
-      accents: { chain: "orange", track_lift: "gold" },
+        "On the lift, a moving chain catches a hook under the front car and drags the train up at a steady four metres a second. Every metre it climbs is energy stored for later. Dogs under each car click over a rack beside the chain, so if the chain stopped, the train could not roll back.",
+      focus: ["chain", "track_lift", "hook", "dogs"],
+      accents: { chain: "orange", track_lift: "gold", hook: "orange", dogs: "orange" },
       reveal: BASE,
       camera: { preset: "lift" },
       sim: { liftHeight: DEFAULTS.liftHeight, phase: "lift" },
       callouts: [
         { target: "chain", label: "Lift chain · 4 m/s", place: "left" },
-        { target: "train", label: "Anti-rollback dogs" },
+        { target: "dogs", label: "Anti-rollback dogs on the rack", place: "left" },
       ],
     },
     {
@@ -89,14 +91,14 @@ export const page = {
       tab: "Banked turn",
       title: "Tilting the track under the force",
       narration:
-        "In the turnaround the track banks fifty-eight degrees, the right tilt for fifty-nine kilometres an hour: at that speed the whole load goes straight down through the seat. This train takes the turn at {turnSpeedKmh}, which loads riders with {turnG:1} g and leaves {turnSideG:1} g pushing them sideways.",
-      focus: ["track_turn", "train", "gforce"],
+        "In the turnaround the track banks fifty-eight degrees, the right tilt for fifty-nine kilometres an hour: at that speed the whole load goes straight down through the seat. This train takes the turn at {turnSpeedKmh} kilometres an hour, which loads riders with {turnG:1} g and leaves {turnSideG:1} g pushing them sideways.",
+      focus: ["track_turn", "train", "gforce", "bank"],
       accents: { track_turn: "cobalt", train: "orange" },
-      reveal: [...BASE, "gforce"],
+      reveal: [...BASE, "gforce", "bank"],
       camera: { preset: "turn" },
       sim: { liftHeight: DEFAULTS.liftHeight, phase: "turn" },
       callouts: [
-        { target: "track_turn", label: "58° bank", place: "left" },
+        { target: "bank", label: "58° bank", place: "left" },
         { target: "gforce", label: "{turnG:1} g down, {turnSideG:1} g sideways" },
       ],
     },
@@ -104,15 +106,15 @@ export const page = {
       tab: "Brakes",
       title: "Stopping with magnets",
       narration:
-        "The brakes work without touching anything. Metal fins under the train pass between permanent magnets, which stir up electric currents in the fins and drag the train down smoothly, with no power and no wear. Drive tyres then roll it home.",
-      focus: ["brakes", "track_brakes"],
-      accents: { brakes: "cobalt", track_brakes: "cobalt" },
-      reveal: BASE,
+        "The brakes work without touching anything. A metal fin under each car passes between rows of permanent magnets, which stir up electric currents in the fin and drag the train down smoothly, with no power and almost no wear. Drive tyres then roll it home.",
+      focus: ["brakes", "track_brakes", "fins"],
+      accents: { brakes: "cobalt", track_brakes: "cobalt", fins: "ember" },
+      reveal: [...BASE, "fins"],
       camera: { preset: "brakes" },
       sim: { liftHeight: DEFAULTS.liftHeight, phase: "brake" },
       callouts: [
-        { target: "brakes", label: "Eddy-current brake fins", place: "top" },
-        { target: "train", label: "Faster in → harder braking" },
+        { target: "fins", label: "Metal fin under each car", place: "top" },
+        { target: "brakes", label: "Magnets: faster in, harder drag", place: "bottom" },
       ],
     },
     {
