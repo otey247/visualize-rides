@@ -1,0 +1,88 @@
+{
+  "page": "swinging-ship.html",
+  "sha256": "0c9320bdbe03418e8b0f0a864bd3990a5ded60ebf5a11f9e5c1cbce09a9a6cc9",
+  "fingerprint": "288d628c750ebee24a600a6db1642d17b6ca164bd7b2caad4ec6e8a065ccea83",
+  "checkedAt": "2026-12-06T14:46:20.846Z",
+  "steps": 7,
+  "viewports": [
+    "desktop 1280×720",
+    "compact 1024×700"
+  ],
+  "warnings": [],
+  "shots": [
+    {
+      "name": "step0-light.png",
+      "step": 0,
+      "theme": "light",
+      "sha256": "3367ee60862dbde1e305deecdd9200111629ba7370348d670f8a210b8958d2f3"
+    },
+    {
+      "name": "step0-dark.png",
+      "step": 0,
+      "theme": "dark",
+      "sha256": "71e04c2810f3de2ae275ceeae542c940efe81d771707fbad349829d7281872a6"
+    },
+    {
+      "name": "mid-focus.png",
+      "step": 3,
+      "theme": "light",
+      "sha256": "26a72011397c71b7d08ea8cd6909baf8e24f723d55b9fdb7e4d912eb9f45be2a"
+    },
+    {
+      "name": "final-step.png",
+      "step": 6,
+      "theme": "light",
+      "sha256": "c2518e6e27a76167ed67c9e6da55febd71e0056e2bd27cd7a503bc2b958c5088"
+    }
+  ],
+  "rendered": [
+    {
+      "caption": "A swinging ship is one big pendulum. The boat hangs on steel arms from a single axle, and a spinning tyre under the keel nudges it a little higher on every pass, until it swings 60 degrees each way.",
+      "labels": [
+        "Pivot axle",
+        "Drive tyre"
+      ]
+    },
+    {
+      "caption": "Like any pendulum, the ship keeps its own time. With 12.0 metre arms, one swing there and back takes about 7.5 seconds. A full boat and an empty one keep almost exactly the same beat, and a swing half as wide is only a little quicker.",
+      "labels": [
+        "Arm length: 12.0 m",
+        "There and back: 7.5 s"
+      ]
+    },
+    {
+      "caption": "On a ride like this, a motor spins a rubber tyre against the keel. Its push is small, about a twentieth of the ship's weight, but it always pushes the way the boat is already moving. Like pushing a child on a swing, every pass adds a little height. About 7 swings later the ship is at full height.",
+      "labels": [
+        "Tyre push: up to 5% of ship weight",
+        "Always with the motion"
+      ]
+    },
+    {
+      "caption": "All that height turns into speed. Through the bottom the boat moves at about 39 kilometres an hour, and the seat has to swing every rider back upward. For a moment it presses on them with 2.0 times their normal weight.",
+      "labels": [
+        "Bottom: 39 km/h, 2.0 g",
+        "This much arrow = 1 g"
+      ]
+    },
+    {
+      "caption": "At each end the ship stops for an instant, and the seat carries only part of each rider's weight: 0.46 of it in the middle row, 0.17 in the end row, which sits further round the hull and climbs 2.7 metres higher. The rest of their weight goes missing because boat and riders are falling back along the arc together.",
+      "labels": [
+        "Middle row seat: 0.46 g",
+        "End row seat: 0.17 g"
+      ]
+    },
+    {
+      "caption": "To end the ride, a ship like this one runs the same tyre backwards. Now it pushes against the keel on every pass and takes a little energy out each time. About 6 swings later the boat hangs still beside the platform.",
+      "labels": [
+        "Same tyre, now a brake",
+        "Against the motion"
+      ]
+    },
+    {
+      "caption": "Now you run the ride. How hard the seat presses at the top depends only on how far round from straight down that seat gets. Raise the swing until the end row reaches ninety degrees, where its seats carry nothing at all.",
+      "labels": [
+        "End row: 80° round, seat 0.17 g"
+      ]
+    }
+  ]
+}

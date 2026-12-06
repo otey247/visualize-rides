@@ -1,0 +1,82 @@
+{
+  "sceneId": "wave-swinger",
+  "reviewer": "independent",
+  "round": 2,
+  "locks": {
+    "html": "7d5eb5ce87de8c4a66cc05dcfacece50f346bc52d54b601c440a04a8267f17ef",
+    "sources": {
+      "model.mjs": "bdf0edc69ca48ee03526fa5268787a984f9976274e78a9ba3ed32f4c147912e6",
+      "model.test.mjs": "b42997cfedec71ab618ed75385dcce26e7fb008b2fa1c2636b1133f842c8cb0b",
+      "scene.mjs": "e47ee6b4c379d5a47409ddcb2a4813548454e53447f8abddebbbad6172b506ff",
+      "build.mjs": "414f5fe42d4989e3e84ec09622b22735355869bcf5cb32cf3d46689fd7996b61"
+    },
+    "shots": {
+      "step0-light.png": "cad6157c48e1a74c60f8890682926ec5a802a1e81c5babd471ccf361227c35fb",
+      "step0-dark.png": "1b333de6b32c17e1b4aa2887a3f1b5aecdf08349df82ecd563847c146e685cc5",
+      "mid-focus.png": "18992fbc0d5a9be08c705ac48434246921f240397c2d808f797859447b37d621",
+      "final-step.png": "771265b1ea242e177f46c48ee42fa16b7467e3cb465bdee7ee24ed8ff6b2026a"
+    }
+  },
+  "conceptual": {
+    "reviewedBy": "fresh-context subagent (ride physics and concept audit)",
+    "verdict": "pass",
+    "blockers": [],
+    "nits": [
+      {
+        "where": "Step 4 narration: 'Switch the rider: only the chain pull changes'",
+        "note": "Literally, weight, inward force and the lift arrow also scale with mass; only angle, radius and felt g stay fixed. Better: 'the forces change in step with mass; the angle does not'."
+      },
+      {
+        "where": "model.mjs spin-up/spin-down (LAG first-order follow)",
+        "note": "The transient is a made-up damped lag, not a pendulum: no oscillation, no backward trailing of chains, and no energy accounting. During the lag, tension = W/cos(theta) and inwardForce = W*tan(theta) are not the true net force (centripetal need differs from tan(theta) there). The steady states, which the narration quotes, are exact; the transient is only declared in a code comment. Harmless for the claims, but the step 2 animation should not be read as dynamics."
+      },
+      {
+        "where": "Step 4 'empty chairs fly at the same angle' / scene riderScale",
+        "note": "True for a point mass on a massless chain. Real chain and chair mass make an empty chair fly very slightly differently. 'air drag aside' is stated; a short 'to a good approximation' would be more honest."
+      },
+      {
+        "where": "Step 6 challenge",
+        "note": "Chain length also changes the angle (3.5 m chain needs about 11+ rpm for 45 deg, 6.5 m needs about 9.3). The test shows length alone cannot solve it, and the success text is live, so it is true. Solved first at 9.7 rpm for the default chain, unsolved on arrival at 8 rpm. The 1.4 g in the success text is typed, correct at 45 deg and rounded-correct beyond, and tested for every accepting rpm."
+      },
+      {
+        "where": "Hardware claims",
+        "note": "Only 'real ones also tilt the crown to make the wave' is stated. It is accurate. No drive, brake or restraint claims, and no named ride. Nothing invented. Chain 5 m and rim 6 m are plausible. Top speed about 42 km/h at 11 rpm and 5 m, and 47 km/h at the 6.5 m extreme, are in the real range."
+      },
+      {
+        "where": "Checks I recomputed",
+        "note": "I solved tan theta = w^2(R+L sin theta)/g independently at 8 rpm, R=6, L=5: theta 31.69 deg, radius 8.627 m, 1/cos = 1.175 g, tension 922 N (matches). At 4 rpm theta is 6.72 deg (matches 6.7). The 45 deg / 1.414 g / inward = weight identity holds. The centripetal m*w^2*r equals W*tan(theta) to 1e-5. Weight 785 N and 392 N are right. Felt g is 1.0 to 1.85 across all sliders, far below the 5 g limit, and fits the trace axes (angle to 60 deg, g to 2). All 22 model tests pass."
+      }
+    ]
+  },
+  "visual": {
+    "reviewedBy": "fresh-context subagent (Visual Design Director review; viewed only the four shipped screenshots, no extra shots taken)",
+    "verdict": "pass",
+    "blockers": [],
+    "nits": [
+      {
+        "where": "step0-light / step0-dark",
+        "note": "The front edge of the ground slab runs right down to the caption card and its lower edge is nearly tangent to it. The whole ride is in frame and clear of title, chart card and dock, but a little more bottom margin or a slightly higher camera would make the platform read as fully in frame."
+      },
+      {
+        "where": "step0-dark",
+        "note": "The slab and crown stay almost as bright as in light mode, so against the near-black background they glare a bit and dominate the frame. Darkening the clay tones a step in dark theme would calm it. The riders and chains, being dark, lose some contrast against the lit slab."
+      },
+      {
+        "where": "step0 both themes",
+        "note": "The chairs' near-black riders and chain bundles are dense and slightly busy at 20 chairs. This is readable and fits the clay palette, but it is the busiest part of the first frame."
+      },
+      {
+        "where": "mid-focus (step 04, Three forces)",
+        "note": "The arrows are tied to the numbers: the inward arrow is about 0.6 of the weight arrow, which matches tan 32 degrees. The unlabelled thin orange vertical line and the teal plumb line are not labelled. The teal angle arc is small and sits close to the label connector. The slab edge shows as a stray rectangle step behind the caption at bottom centre."
+      },
+      {
+        "where": "final-step (07 Tune it)",
+        "note": "The teal flight circle and the teal vertical reference line behind the left chairs get lost among the chains and are thin. Consider a slightly heavier stroke. The 'Flight circle' label sits on the circle but is not pinned to a visible anchor dot."
+      },
+      {
+        "where": "final-step",
+        "note": "The chart card overlaps the right corner of the slab. It is clear of the chairs but close at the right-hand chairs."
+      }
+    ]
+  }
+}

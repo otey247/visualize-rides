@@ -1,0 +1,101 @@
+{
+  "sceneId": "swinging-ship",
+  "reviewer": "independent",
+  "round": 2,
+  "locks": {
+    "html": "22ad27c43fa1c5066f7da868efc0295a650b4f669db15437e9e7fab08a2b03b2",
+    "sources": {
+      "model.mjs": "e9d38b9d1291be53242c967d1b969c4a79b836376860f6d97948fd638b7bb0c7",
+      "model.test.mjs": "99e26dcdc45bbc0e3578fda4e295f65b7a0b0b016d07af994cee03f97f75c41b",
+      "scene.mjs": "575814bbbdb2fa2528a03762f421c555d292bac5af7695030d3435a3710b719f",
+      "build.mjs": "b954553a6c88846e48e4d66356892ef5b3e92405fcb57f00f8dfacb6a246e3ff"
+    },
+    "shots": {
+      "step0-light.png": "bca6277feaf3e0326988fd57662dee88c52073fd47bc6611e0d32138502d49a3",
+      "step0-dark.png": "fe5d5f440d31dc4fb9fa8aa2a9f2dbd4275b716e2e680dcf245b2fdb2b5781f8",
+      "mid-focus.png": "3828501e2d569dfaddb53ecad713d4785bbec8091a4e378968553a981ba2dd00",
+      "final-step.png": "25df4c7c029c0fec700e5d5bb134984235a4fc6ae92f14d886c9f720b5b2d00d"
+    }
+  },
+  "conceptual": {
+    "reviewedBy": "fresh-context subagent (Ride Physics & Concept Auditor)",
+    "verdict": "blockers",
+    "blockers": [
+      {
+        "where": "Step 6 'Tune it': tryOut.check (endTopG < 0.005) and successText, in build.mjs",
+        "problem": "The check passes for every swing from 70 to 75 degrees, but the success text opens 'Seat load zero' and then quotes {endTopDeg}. That is only true at about 70 degrees on the default 12 m arms. I probed the model: 72 degrees gives endTopG -0.035 and 92 degrees round; 75 degrees gives -0.087 g and 95 degrees. At 75 degrees with 10 m arms it gives -0.157 g and 99 degrees. In those cases the seat load is negative: riders are lifted off the seat and held by the restraint. A learner who drags past 70 degrees is told the load is zero while the readout shows a negative number. The test only asserts endTopG > -0.2 and only checks the text at exactly 70 degrees. The solution angle also moves with arm length, because the row angle is s/arm. The same narration ('reaches ninety degrees') is therefore only exact at one arm length.",
+        "fix": "Make the success text honest across the whole solved range. Either reword it so it does not claim exactly zero, e.g. 'Seat load now about zero or below: the end row is {endTopDeg} degrees round, so none of its riders' weight presses into the seat and the bar holds them', or make it conditional on the sign of endTopG. Add a test that the text is true at 70, 75 and at arm 10 and 14 m with swing 75. The check could also be a tolerance band such as endTopG <= 0.01, so that arm lengths where integer swing steps skip exactly zero stay solvable."
+      },
+      {
+        "where": "Step 1 'The arms set the beat', narration: 'a swing half as high takes barely less'",
+        "problem": "The model test (30 degrees vs 60 degrees, 7.07 s vs 7.46 s) halves the angle, not the height. The height gained is L(1-cos A): 1-cos30 = 0.134 against 1-cos60 = 0.5, so 30 degrees is about a quarter of the height. A physics teacher would object to 'half as high', and the sentence is the only place the amplitude independence is claimed. The period is also about 5 percent shorter, not 'the same'.",
+        "fix": "Say 'a swing half as wide (30 degrees instead of 60) takes only about 5% less time', or 'a much lower swing'. Keep the 30-degree test as the assertion for whichever wording is chosen."
+      }
+    ],
+    "nits": [
+      {
+        "where": "Step 1 narration: 'A full boat and an empty one keep almost exactly the same beat'",
+        "note": "The model has no mass (it is a point-mass pendulum), so this is true by construction and no test asserts it. A real hull's loaded and empty periods differ by a few percent, because riders move the centre of oscillation. The 'almost' hedge is fair, and model.mjs says as much. Consider 'within a few percent' or dropping the claim, since nothing in the page demonstrates it."
+      },
+      {
+        "where": "Step 2 callout 'Tyre push ≈ 5% of ship's weight'",
+        "note": "5% is the maximum push. The controller scales it down (level 0 to 1) once the target height is near, so the push in the hold phase is smaller. The tests only assert push <= accel. The narration is fine; 'up to about 5%' would be exact."
+      },
+      {
+        "where": "Step 5 'The same tyre stops it'",
+        "note": "'The tyre does the same job backwards' is stated as how the ride is stopped, with no 'on a ride like this' hedge as in step 2. Real rides use separate or redundant brakes and a fail-safe stop, and the page implies the drive tyre is the only brake. That could sound unsafe to an engineer. Add a hedge such as 'many rides' or a short mention that rides also carry independent brakes."
+      },
+      {
+        "where": "Step 4 narration: 'Almost nothing else makes up the difference'",
+        "note": "The sentence is ambiguous: 'the difference' is the missing 54% (or 83%) of weight, which is accounted for by free fall. 'Almost nothing else' is also slightly off for the end row, where the model computes 0.12 g on the lap bar against 0.17 g through the seat. Suggest: 'The rest of their weight is missing because the boat and riders are falling back along the arc together.'"
+      },
+      {
+        "where": "Physics checks I recomputed (all agree with the model)",
+        "note": "Speed: sqrt(2 g 12 (1-cos60)) = 10.85 m/s = 39.1 km/h, so the '39 km/h' label is right. Bottom g: 1 + 2(1-cos60) = 2.00. Period: 2π sqrt(12/9.81) divided by the AGM factor at 60 degrees = 7.46 s, so the '7.5 s' label is right. Top seat load: cos(60+2.6 deg) = 0.46 (middle row) and cos(80) = 0.17 (end row). End-row extra rise: 12 (cos20-cos80) - 12 (cos2.6-cos62.6) = 2.7 m. The damping of 0.005/s gives about 1.9% energy loss per half-swing, matching the model comment. node --test passes 20/20. Felt-g signs are right: the seat arrow points toward the pivot, positive at the bottom, and goes negative past 90 degrees. No real ride or park is named."
+      },
+      {
+        "where": "Scope of simplifications",
+        "note": "The page does not tell the learner that the seat normal is taken as the arm line (the seat is 'square to the arm'). Real hull seats tilt with the hull, so exact seat loads differ a little for the end row. This is harmless for the claims made, but a one-line caveat in the page notes would help. Peak loads of about 2.5 g at the bottom and about -0.16 g at the top (75 degrees, 10 m arms) are within what real ships do."
+      }
+    ]
+  },
+  "visual": {
+    "reviewedBy": "fresh-context subagent (independent visual design review)",
+    "verdict": "pass",
+    "blockers": [],
+    "nits": [
+      {
+        "where": "Step 0 first frame",
+        "note": "Whole machine in frame, clear of title, chart card, caption, dock. Pivot axle is only ~20px below tab bar; tight but not colliding."
+      },
+      {
+        "where": "Step 5 braking",
+        "note": "Hull at 58 deg is clipped by top edge, speed pill and chart card. Tyre and labels still readable. Use a wider camera or start the frame nearer the bottom of the swing."
+      },
+      {
+        "where": "Step 2 drive tyre",
+        "note": "Orange push arrow (~220px) for a 5% push has no scale cue, while the 1 g arrow in step 3 is ~60px. Length does not read as a quantity. Labels crowd the tyre."
+      },
+      {
+        "where": "Step 3 bottom",
+        "note": "Bottom label sits ~20px above the tyre with its leader crossing the hull. 1 g arrow is blue and 2 g arrow is purple; a single hue would read the 2:1 comparison better."
+      },
+      {
+        "where": "Step 6 tune",
+        "note": "Ghost 80 deg marker (cyan line, orange dot) floats in air and may read as a stray object. Two blue arrows on the hull are unlabelled. Machine is small in frame."
+      },
+      {
+        "where": "Color Lock",
+        "note": "Structure neutral; saturated color only on focused parts, forces, fields, energy. No decoration found."
+      },
+      {
+        "where": "Dark theme",
+        "note": "Legibility and edges hold; near-black keel and tyre stay visible. Pale platform slab is the brightest object and slightly glaring."
+      },
+      {
+        "where": "Craft",
+        "note": "Riders, railing, stairs and platform are present and proportions are believable. Riders are small in the overview."
+      }
+    ]
+  }
+}

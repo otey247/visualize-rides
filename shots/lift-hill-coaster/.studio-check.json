@@ -1,0 +1,85 @@
+{
+  "page": "lift-hill-coaster.html",
+  "sha256": "fcf069c6a54abae28bd302648b02e92c88926d071d940310277d7dc6ab3503f0",
+  "fingerprint": "21a01e08476e48f2d5454c65cc41c8362678ce3e02eb715c15c9e8e630e9e871",
+  "checkedAt": "2026-12-06T14:45:21.025Z",
+  "steps": 7,
+  "viewports": [
+    "desktop 1280×720",
+    "compact 1024×700"
+  ],
+  "warnings": [],
+  "shots": [
+    {
+      "name": "step0-light.png",
+      "step": 0,
+      "theme": "light",
+      "sha256": "55e9f7d3c7bc95cebe254eb97a075d8031dc941290d70820b5344c664e227d25"
+    },
+    {
+      "name": "step0-dark.png",
+      "step": 0,
+      "theme": "dark",
+      "sha256": "3b783bf8c490acfdb8620c0f2b6985c290a52207768334392b0bbd2479f7f495"
+    },
+    {
+      "name": "mid-focus.png",
+      "step": 3,
+      "theme": "light",
+      "sha256": "5d3e387e7516e4c33b24d5df050166aa4d617acde2601ec2c9ffa75de8e3c9c2"
+    },
+    {
+      "name": "final-step.png",
+      "step": 6,
+      "theme": "light",
+      "sha256": "0bde5e6017eff4e6039fdb34801fd4b2fe2b4ee171e1ff6efc728aef9eb4815c"
+    }
+  ],
+  "rendered": [
+    {
+      "caption": "A classic roller coaster train has no engine. A chain hauls it up the first hill, and from the top, gravity alone carries it around the whole ride.",
+      "labels": []
+    },
+    {
+      "caption": "On the lift, a moving chain catches a hook under the train and drags it up at a steady four metres a second. Every metre it climbs is energy stored for later. Ratchet dogs under the cars click over a rack, so the train can never roll back.",
+      "labels": [
+        "Lift chain · 4 m/s",
+        "Anti-rollback dogs"
+      ]
+    },
+    {
+      "caption": "Over the crest the chain lets go. The train falls 30 metres and trades that height for speed, reaching about 86 kilometres an hour in the pull-out at the bottom, where the curve presses riders down at 3.1 g.",
+      "labels": [
+        "30 m drop → 86 km/h",
+        "Felt force on riders"
+      ]
+    },
+    {
+      "caption": "The next hill does the opposite of the pull-out. Its crest curves away beneath the train, so the seat presses less and less: at the lightest moment riders feel only 0.2 g. At zero they would be weightless, held in only by their lap bars. That lift out of the seat is called airtime.",
+      "labels": [
+        "Comb height = felt g",
+        "Lightest moment: 0.2 g"
+      ]
+    },
+    {
+      "caption": "In the turnaround the track banks fifty-eight degrees, the right tilt for fifty-nine kilometres an hour: at that speed the whole load goes straight down through the seat. This train takes the turn at 60, which loads riders with 1.9 g and leaves 0.0 g pushing them sideways.",
+      "labels": [
+        "58° bank",
+        "1.9 g down, 0.0 g sideways"
+      ]
+    },
+    {
+      "caption": "The brakes work without touching anything. Metal fins under the train pass between permanent magnets, which stir up electric currents in the fins and drag the train down smoothly, with no power and no wear. Drive tyres then roll it home.",
+      "labels": [
+        "Eddy-current brake fins",
+        "Faster in → harder braking"
+      ]
+    },
+    {
+      "caption": "Now you are the designer. A taller lift means more speed everywhere after the first drop. Raise it until riders go weightless over the airtime hill, held in only by their lap bars.",
+      "labels": [
+        "Airtime hill: 0.20 g"
+      ]
+    }
+  ]
+}
