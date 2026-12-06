@@ -145,7 +145,9 @@ export function design(releaseHeight, brakeHeight, riders) {
     fall: { from: m.release - 1.5, to: lastFall, rate: 1, hold: 0.9 },
     brake: { from: m.brakeEntry - 0.7, to: m.end + 0.5, rate: SLOW_MOTION, hold: 1 },
     // Mostly approach and buffer stroke, little time parked: the buffers only show while they work.
-    catch: { from: m.cushion - 0.8, to: m.end + 0.1, rate: SLOW_MOTION, hold: 0.4 },
+    // Opens just after the brakes take hold (never in free fall), so the step shows the
+    // gondola coming down onto them.
+    catch: { from: Math.max(m.brakeEntry + 0.05, m.cushion - 1.5), to: m.end + 0.1, rate: SLOW_MOTION, hold: 0.4 },
     drop: { from: m.release - 1.2, to: m.end + 1, rate: 1, hold: 1 },
   };
 

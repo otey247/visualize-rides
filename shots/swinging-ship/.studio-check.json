@@ -1,8 +1,8 @@
 {
   "page": "swinging-ship.html",
-  "sha256": "b7361f2515ff801b1c7bb5b08fd1c057de979c25fe611581738886cf2ba8bf1b",
-  "fingerprint": "2a4fb43272691b3a6faae07a232223224f7ece4272e08ad1768db51217b7a573",
-  "checkedAt": "2026-12-06T16:54:34.219Z",
+  "sha256": "d89ec853b0e8183738f2982ea81ddc2057e2bc539456219030971c6f58c7ee70",
+  "fingerprint": "9b186d4a396af234dd34cb5d06b561535bd0c53e0764456a5d619925677f9fb8",
+  "checkedAt": "2026-12-06T17:53:28.687Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "e6bd1cfc9e6d783842a81c5dfc04c429e3fa2174e16899615016453a21d9fcdb"
+      "sha256": "c94ab317f11e71a9c8d51e0d53b314f075af5a6b3d4143f44df254d9a5dbcbf9"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "9eabe82a170c9a1f49dc6f42532871db58b4fdb852e03bba28b7581cf7e6c2a2"
+      "sha256": "93ebd95ed4cd7ac2cfb8b87d57ee31daff877b8a039decb43013b1d7ecd10ad1"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "ace68f8f9b55826b6de439913a90215b0a977b4c4e929f92b6daa8abfd363f29"
+      "sha256": "e01728a30ae7430c75cd99778ae67d15db3dbd501d87d62a423d129ff2b8c61d"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "647befe2983792a07a411c5010a587c6044f95d72433b4291712d3b3945e47f6"
+      "sha256": "707b79cc7c1ee2cc35da7b344b0a673edf8899abfec6604bdef8f82b58596252"
     }
   ],
   "rendered": [
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "caption": "Like any pendulum, the ship keeps its own time. With 12.0 metre arms, one swing there and back takes about 7.5 seconds. A full boat and an empty one keep almost exactly the same beat, and a swing half as wide is only a little quicker.",
+      "caption": "Like any pendulum, the ship keeps its own time. With 12.0 metre arms, one swing there and back takes about 7.5 seconds. Longer arms make a slower beat, and a swing half as wide is only a little quicker.",
       "labels": [
         "Arm length: 12.0 m",
         "There and back: 7.5 s"

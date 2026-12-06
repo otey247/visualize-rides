@@ -159,7 +159,11 @@ export function mount(canvas, ctx) {
     // The field: a glowing shell around each magnet pack and the stretch of fin inside it.
     fieldGeos.push(atAngle(boxGeo([1.25, MAG_HANG + 0.5, 1.1], [2.6, magMid - 0.05, 0]), a));
   }
-  const magnetAnchor = () => polar(FIN_R + 0.1, RIGHT + 30 * DEG, car.position.y - MAG_HANG * 0.55);
+  // The magnet pack nearest the tower's left-front, so its label sits well apart from the buffers'.
+  const packAngles = Array.from({ length: fins.columns }, (_, c) => fins.angleOf(c));
+  const wrapDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  const magnetAngle = packAngles.reduce((best, a) => (wrapDiff(a, LEFT - 35 * DEG) < wrapDiff(best, LEFT - 35 * DEG) ? a : best));
+  const magnetAnchor = () => polar(FIN_R + 0.1, magnetAngle, car.position.y - MAG_HANG * 0.55);
   const magnets = mergedSolid(magnetGeos, "graphite", { edgeDeg: 40 });
   car.add(magnets);
   stage.registerPart("magnets", magnets, { accent: "cobalt", anchor: magnetAnchor });

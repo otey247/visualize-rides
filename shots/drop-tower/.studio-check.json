@@ -1,8 +1,8 @@
 {
   "page": "drop-tower.html",
-  "sha256": "a4106b1920ee4d73ae4de5d03d106c986694d59fe7991816452103d3b1276b00",
-  "fingerprint": "c83abdded2921681f404a88f2a8d575bff07a7a08b7988e46750518c74ac402b",
-  "checkedAt": "2026-12-06T16:50:29.732Z",
+  "sha256": "e4b54431d729b1ef7e5d47144c3991e4edc40c34cc4219390d1fae9f91c67f65",
+  "fingerprint": "b1d5c1d3198abf78a09c98c750820a7c700f91647c8c29f006ce3f34cb52f79d",
+  "checkedAt": "2026-12-06T17:49:34.257Z",
   "steps": 7,
   "viewports": [
     "desktop 1280×720",
@@ -14,25 +14,25 @@
       "name": "step0-light.png",
       "step": 0,
       "theme": "light",
-      "sha256": "e48cca5b7e8e79b8b15ed84cf9319910dbafef15bb7679d27ac5469785ec0cb8"
+      "sha256": "7d423699dc78b0f02d4a1bf23a8948ed5592379b92a9f62e33df69d3bb9f59a1"
     },
     {
       "name": "step0-dark.png",
       "step": 0,
       "theme": "dark",
-      "sha256": "a929c57694822dd0187417eb491f92675a6f1c81a9a7b97b6b13455091268df1"
+      "sha256": "1512053270f38e93b9db030ca5eeb2a2d96ca544240010fbbb85ec66b8cd7aa3"
     },
     {
       "name": "mid-focus.png",
       "step": 3,
       "theme": "light",
-      "sha256": "20a078632d216d87ee7df5108b562d328ae85ee47a15fdc78300af987a373cb7"
+      "sha256": "451c1eebcbc1acd1bed13a98e830c4a058ad92295405b7b8e325c8209e08592e"
     },
     {
       "name": "final-step.png",
       "step": 6,
       "theme": "light",
-      "sha256": "c1012e395dace0654c40327d41939ed6e99a89137dec3a97de3ec588f4d82005"
+      "sha256": "4ed04ff8aec8badb6837eff606165aeabb2ec9728b218be1fa56da5eacbf5457"
     }
   ],
   "rendered": [
