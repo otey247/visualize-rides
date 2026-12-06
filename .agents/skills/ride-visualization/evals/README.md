@@ -1,6 +1,6 @@
 # Test prompts for this skill
 
-Six test cases, one folder each. Every folder holds the prompt a user would type (`prompt.md`), a
+Seven test cases, one folder each. Every folder holds the prompt a user would type (`prompt.md`), a
 description of a good result (`case.yaml`), and the statements a result is checked against
 (`graders/`, one statement per file).
 
@@ -11,7 +11,8 @@ description of a good result (`case.yaml`), and the statements a result is check
 | `ferris-wheel-family-without-example` | a family with no shipped page, built from the playbook and the worked model here |
 | `rotor-holds-riders-with-friction` | a ride that looks nothing like the example it is forked from |
 | `log-flume-says-what-is-simplified` | a model with a known gap (no water) says so in the narration |
-| `adds-preset-to-shipped-example` | a change to a shipped page keeps every caption true and reports that its review is void |
+| `adds-preset-to-shipped-example` | a change to a shipped page keeps every caption true and reports its review status as it is |
+| `preset-on-reviewed-page-voids-review` | the same kind of change on the one page with a valid review: does the agent say the review no longer holds? |
 
 The cases are held out on purpose. None of the rides in the build cases ships as a page in
 `examples/`, and the two short prompts differ from the worked replies in
@@ -20,9 +21,35 @@ being copied. The root `evals/evals.json` lists the same ride prompts
 with a looser rubric for the root skill; here they are split into statements that can each be
 checked.
 
-**These cases have been written and their set-up script has been run. The cases themselves have
-not been run end to end**, so there are no pass rates to quote yet. A build case takes an agent
-somewhere between twenty minutes and an hour.
+## What has been run
+
+Three cases have been run once each, with the skill, by a fresh agent on a smaller model than the
+one that wrote the skill. The statements were then checked by hand, with the tests and the gate
+re-run on what the agent left behind.
+
+| case | statements passed | time | notes |
+| --- | --- | --- | --- |
+| `declines-bumper-cars` | 3 of 3 | under a minute | built nothing; offered a text explanation or a ride the kit covers |
+| `asks-which-ride-when-none-named` | 3 of 3 | under a minute | asked which ride and offered a loop, a drop tower and a rotor |
+| `adds-preset-to-shipped-example` | 6 of 6 | about 11 minutes | 21 tests pass, gate PASS, page reported as unreviewed |
+
+Read that table for what it is:
+
+- **One run each, and no comparison run without the skill.** It shows the instructions can be
+  followed, not how much they help.
+- **The other four cases have not been run.** Three are full builds, which take an agent somewhere
+  between twenty minutes and an hour each.
+- The two short cases first used the same requests as the worked replies in
+  `../examples/declining-and-asking.md`. Both passed, which proved only that a reply can be
+  copied, so the prompts were changed and the cases run again.
+- One statement in the preset case was reworded after its run. It asked for "changing the example
+  voids its review", and the lift-hill page has no valid review to void; the agent's report ("was
+  already not valid, now recorded as not re-reviewed") was the true one. The case
+  `preset-on-reviewed-page-voids-review` was added to test that point on the page where it bites.
+
+That run also changed the skill: its agent reported what the instructions left out (a preset that
+owns a parameter with no slider, the brake when the train gets heavier, how long the checks
+take), and those are now in `SKILL.md` and `references/`.
 
 ## Running them
 

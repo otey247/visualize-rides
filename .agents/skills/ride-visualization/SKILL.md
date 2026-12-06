@@ -100,8 +100,11 @@ node .agents/skills/ride-visualization/scripts/storyboard-report.mjs <slug>
 The report prints every caption, label and challenge text with the numbers filled in: at the
 defaults, for every preset, and at both ends of every slider. Read them. It also lists numbers you
 typed by hand and shows what the success text says across the whole range that solves the
-challenge. Then go through `references/pre-review-checklist.md`. The review allows two rounds and
-no more, so a problem you could have found here is an expensive one to leave for a reviewer.
+challenge. The typed list is a prompt to check each one, not a list of faults: a typed number is
+fine when no slider or preset can move it and a test asserts it.
+
+Then go through `references/pre-review-checklist.md`. The review allows two rounds and no more, so
+a problem you could have found here is an expensive one to leave for a reviewer.
 
 ### 8. The Chrome gate
 
@@ -111,8 +114,9 @@ node .agents/skills/ride-visualization/scripts/contact-sheet.mjs <slug>
 ```
 
 The gate loads the page in headless Chrome at two window sizes and fails on anything a viewer would
-notice. Fix the page, not the check. The contact sheet puts the four review screenshots in one
-image so you can look at exactly what the visual reviewer will see.
+notice. It takes a minute or two for one page, so give the command a long timeout. Fix the page,
+not the check. The contact sheet puts the four review screenshots in one image so you can look at
+exactly what the visual reviewer will see.
 
 ### 9. Independent review
 
@@ -159,7 +163,7 @@ A review is locked to the exact page, its four source files and its four screens
 - A new preset or slider changes what every caption has to stay true for. Run the storyboard
   report again and read the new columns.
 - `npm run check` rebuilds and gates all five and prints each review's status. Run it before you
-  report.
+  report. It takes five to ten minutes: run it in the background or with a long timeout.
 
 ## What is in this folder
 

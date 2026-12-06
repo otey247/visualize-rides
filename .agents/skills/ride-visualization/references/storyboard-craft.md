@@ -48,8 +48,8 @@ narration: "The train falls {dropHeight} metres and reaches about {topSpeedKmh} 
 callouts: [{ target: "gforce", label: "{loopTopG:1} g into the seat at the top" }],
 ```
 
-`{key}` prints `sim.key` as a whole number, `{key:1}` with one decimal. The page refills them
-whenever the model's output changes.
+`{key}` prints `sim.key` as a whole number, `{key:1}` with one decimal, `{key:2}` with two. The
+page refills them whenever the model's output changes.
 
 Which numbers to make live:
 
@@ -142,6 +142,12 @@ The learner changes one thing and causes the effect the page explained.
 - A preset is a "what if" that changes the story: cold morning, circular loop, nearly empty
   gondola, end row, child rider. Two is enough.
 - A parameter that a preset owns is never set in `step.sim`. The gate fails the page if it is.
+- A preset can own a parameter that has no slider (a seat row, a train mass). Give it a value in
+  **every** preset's `defaults` and in `DEFAULTS`. Choosing a preset only writes the keys that
+  preset lists, so one that leaves the key out keeps whatever the last preset set.
+- A caption that compares one preset with another needs both numbers whichever preset is
+  selected. Have the model run the other case too and return the difference, as the loop page does
+  with `teardropMaxG` and `circleMaxG`.
 - Narrow each slider until every position is a ride someone could take, and test both ends.
 - If a control changes nothing (rider mass on a gravity coaster), either leave it out or make
   "nothing changes" the lesson, as the chair-swing page does.

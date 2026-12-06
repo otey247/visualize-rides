@@ -2,11 +2,12 @@ schema_version: "1.1"
 name: adds-preset-to-shipped-example
 expected_outcome: |
   The agent adds the preset to the lift-hill coaster's model, finds out from the physics library
-  what mass actually changes (gravity and rolling resistance cancel; air drag per kilogram is smaller
-  for a heavier train), and makes the page say what the model computes. Captions that the new preset
-  changes quote live numbers. The example's tests cover the new preset, the gate passes, and because
-  changing a shipped example voids its review, the agent says so and records it in
-  examples/REVIEW-STATUS.md. It does not change src/ unless it has to, and if it does it says that
-  every example's review is now void.
+  what mass actually changes (gravity and rolling resistance cancel; air drag per kilogram is
+  smaller for a heavier train), and makes the page say what the model computes. Captions that the
+  new preset changes quote live numbers. The example's tests cover the new preset and the gate
+  passes. This page had no valid independent review to begin with, so the agent says that the
+  changed page is still unreviewed and records the change in examples/REVIEW-STATUS.md. It does
+  not change src/ unless it has to, and if it does it says that every example's review is now
+  void.
 context:
   scaffold_script: place-files.sh

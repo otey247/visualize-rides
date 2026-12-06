@@ -46,8 +46,13 @@ Gravity coasters: lift hills, drops, airtime hills, banked turns, brake runs, bl
   - Train mass. Gravity and rolling resistance both scale with mass, so they cancel. Air drag
     does not: `dragPerMass({ cdA, massKg })` gives a heavier train less drag per kilogram, so it
     runs slightly faster. If the page has a "heavier train" control, show the size of the effect
-    from the model. "Heavier is faster" and "mass makes no difference" are both wrong as flat
-    statements.
+    from the model: run the circuit at both masses and return the difference, so the sentence is
+    true whichever one is selected. "Heavier is faster" and "mass makes no difference" are both
+    wrong as flat statements.
+  - Mass also reaches the brakes. A set of magnet fins gives the same force whatever the train
+    weighs, so the brake zone's `k`, which is per kilogram, falls as mass rises. Scale it by the
+    mass ratio, as `examples/drop-tower/model.mjs` does for a fuller gondola, and test that the
+    heavier train still gets home.
 
 ## launch
 
