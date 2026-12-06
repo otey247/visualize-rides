@@ -6,7 +6,7 @@ A ride explainer is one folder:
 examples/<slug>/
   model.mjs        simModel(params, variant, t) + VARIANTS, CONTROLS, DEFAULTS
   model.test.mjs   asserts every number the narration and labels quote
-  scene.mjs        mount(canvas, ctx) — draws the model (see ride-engine.md)
+  scene.mjs        mount(canvas, ctx): draws the model (see ride-engine.md)
   build.mjs        the storyboard; exports `page`, calls buildStudio()
   voice.json       optional recorded narration (scripts/studio-voice.mjs)
   review.json      independent review record (scripts/studio-review.mjs)
@@ -22,9 +22,9 @@ and keeps its screenshots in `<folder>/shots/`.
 export function simModel(params, variant, t) → object
 ```
 
-- `params` — the current slider values merged with the active preset's defaults and the step's `sim`.
-- `variant` — the active preset name.
-- `t` — seconds since the current step began. The Director calls the model **every frame**.
+- `params`: the current slider values merged with the active preset's defaults and the step's `sim`.
+- `variant`: the active preset name.
+- `t`: seconds since the current step began. The Director calls the model **every frame**.
 
 Whatever it returns is what the scene draws, what telemetry prints, what the chart plots and what the
 challenge checks. Rules:
@@ -74,8 +74,8 @@ export const page = {
   slug: "drop-tower",
   title: "How a Drop Tower Works",
   about: "One short line under the title",
-  variants: VARIANTS,          // [{ name, label, defaults: { … } }] — "what-if" presets
-  controls: CONTROLS,          // [{ id, label, min, max, step, unit }] — Tune sliders
+  variants: VARIANTS,          // [{ name, label, defaults: { … } }]: "what-if" presets
+  controls: CONTROLS,          // [{ id, label, min, max, step, unit }]: Tune sliders
   telemetry: [{ id, label, format: (sim) => `${sim.speedKmh.toFixed(0)} km/h` }],   // ≤ 4
   steps: [ /* 5–7 steps */ ],
 };
@@ -95,10 +95,10 @@ A step:
   focus: ["gondola", "magnets"],          // registered part ids to light up (others dim)
   accents: { magnets: "cobalt" },         // per-step accent override
   reveal: [...BASE, "arrow"],             // parts shown this step; omit to show everything
-  camera: { preset: "tower", zoom: 2 },   // zoom optional — the preset's own zoom is the default
+  camera: { preset: "tower", zoom: 2 },   // zoom optional: the preset's own zoom is the default
   sim: { phase: "fall" },                 // params this step forces
   callouts: [{ target: "magnets", label: "Brake zone: {brakeHeight} m", place: "left" }],   // max 2, ≤ 36 chars
-  tryOut: {                               // the "now you try" — at least one step, usually the last
+  tryOut: {                               // the "now you try": at least one step, usually the last
     prompt: "Raise the release height until …",
     check: (sim, params, variant) => sim.peakG >= 3.5,
     successText: "What the learner just proved, in one sentence.",
@@ -120,7 +120,7 @@ narration, labels, the challenge prompt and its success text may quote the model
 The Director fills them from `simModel`'s output whenever it changes, so the same sentence is true
 on every preset and at every slider position. Rules:
 
-- Quote **design results** — numbers that hold still while a step plays (a top speed, a peak g, a
+- Quote **design results**: numbers that hold still while a step plays (a top speed, a peak g, a
   release height). A field that changes every frame makes a caption nobody can read; that is what
   the telemetry strip and the chart are for.
 - The gate fails if a placeholder names something the model does not return as a finite number.
@@ -139,7 +139,7 @@ Rules the gate enforces:
 - **Variant-key rule:** never put a key in `step.sim` that differs between variants. The preset pill
   would show one thing while the model runs another.
 - Max two callouts per step, they must be on screen, clear of each other and of the HUD.
-- `format`, `check` are serialized with `toString()` — they must be self-contained (no closures over
+- `format`, `check` are serialized with `toString()`: they must be self-contained (no closures over
   module variables). Read numbers from `sim`.
 - A page forked by `new-ride.mjs` carries `draft: "forked from …"`. The gate fails while that line
   exists; delete it when the storyboard is your own.
@@ -153,6 +153,33 @@ Writing the story:
 5. Narration is spoken: one idea per sentence, no parentheses. Quote only numbers the test file
    asserts, and quote anything a preset or slider can move as a live number.
 
+Writing for the viewer. The page is for someone learning how a ride works, so every string on it
+has to help them follow the story, read a value, or act:
+
+- `about` is optional. Give one only when it states the idea of the ride in a line; the page
+  reserves no space for it when it is absent. Do not add a subtitle that repeats the title.
+- Keep the physics terms a learner needs (g, airtime, eddy current) and explain each once in the
+  narration. Leave out how the page or the model is built.
+- Labels name the part or state the quantity ("Lift chain · 4 m/s"). Challenge prompts name the
+  control to use and the target to reach, with its number and unit.
+- Success text says what the learner just showed, with live numbers. It makes no claim the model
+  does not compute.
+- No em dashes and no emoji in any viewer copy. The gate rejects both. Write plain sentences
+  instead of slogans.
+
+What the shell already provides, so a storyboard should not repeat it:
+
+- Theme, Sound and Captions settings that show their current state in words.
+- Play or Pause for the narration (Space), Previous and Next step (Left and Right arrow).
+- Freeze ride, which holds the motion and the readings at the current moment. It starts on when
+  the viewer's system asks for reduced motion.
+- A Chart toggle. The chart starts closed on windows narrower than 720 px.
+- Keyboard orbit: with the 3D view focused, arrow keys orbit and plus or minus zoom.
+- The challenge card's instruction line, its Solved state, and Next step or Close.
+- A message in place of the model when the 3D view cannot start.
+
+`docs/ux-review.md` records the design standard these rules come from and what was checked.
+
 ## 3. Narration audio
 
 With no `voice.json` the page shows captions and, when Sound is on, reads them with the browser's
@@ -164,8 +191,8 @@ a slider is away from its default the page falls back to captions and browser sp
 whose text changed. `--dry-run` prints the spoken script and timings without Kokoro. Pass `speech: false` in
 `page` to disable the browser-speech fallback.
 
-Write narration the way it is said. The narrator expands common notation for speech — `86 km/h`,
-`3.1 g`, `58°`, `−0.4 g`, `11 rpm` — while the caption keeps the short form. Force a reading with
+Write narration the way it is said. The narrator expands common notation for speech (`86 km/h`,
+`3.1 g`, `58°`, `−0.4 g`, `11 rpm`) while the caption keeps the short form. Force a reading with
 `[shown|spoken]`, e.g. `[LSM|L S M]`.
 
 Embedding narration after review does not void the review: rebuild, run
@@ -177,8 +204,8 @@ Every page exposes `window.__studio`:
 
 | call | does |
 | --- | --- |
-| `seekStep(k)`, `setVariant(name)`, `setSim(patch)`, `setTheme(t)`, `toggleControls(open)` | drive the page |
-| `state()` | `{ step, variant, theme, params, sim (scalars only), trace, telemetry, caption, callouts, challenge }` — `caption` and each callout's `label` are the text as shown, live numbers filled |
+| `seekStep(k)`, `setVariant(name)`, `setSim(patch)`, `setTheme(t)`, `toggleControls(open)`, `setFrozen(on)`, `setChartOpen(open)` | drive the page |
+| `state()` | `{ step, variant, theme, playing, frozen, chartOpen, captionsOpen, params, sim (scalars only), trace, telemetry, caption, callouts, challenge }`; `caption` and each callout's `label` are the text as shown, live numbers filled |
 | `diagnostics()` | `{ engineKind, registeredIds, cameraPresets, variantKeys, stepsMeta, compileErrors, runtimeIssues }` |
 
 URL hash: `#step=3&variant=cold&theme=dark`.

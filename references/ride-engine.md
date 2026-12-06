@@ -41,21 +41,21 @@ export function mount(canvas, ctx) {
 | --- | --- |
 | `span` | metres visible top-to-bottom at zoom 1 |
 | `frameWidth` | metres that must stay visible left-to-right at zoom 1 (narrow windows zoom out) |
-| `radius` | scene radius — sizes lights, shadow map and clip planes. Use about half the longest dimension |
+| `radius` | scene radius: sizes lights, shadow map and clip planes. Use about half the longest dimension |
 | `center` | `[x, y, z]` the lights aim at |
 | `cameraPresets` | `{ name: { target, azimuthDeg, elevationDeg, zoom, follow } }` or `{ position, target, zoom }` |
 | `initialCamera` | preset name, default `"hero"` (`hero`, `side`, `top` always exist) |
 
 Stage methods a scene uses:
 
-- `registerPart(id, object, { anchor, accent })` — makes `id` usable in `focus`, `reveal`, `accents`
+- `registerPart(id, object, { anchor, accent })`: makes `id` usable in `focus`, `reveal`, `accents`
   and `callouts`. `anchor` is where a callout points: `[x, y, z]` in the part's local space, an
   `Object3D`, or `() => [x, y, z]` in world space (use a function for anything that moves or is rebuilt).
   `accent` is the default focus tint (`orange | cobalt | ember | teal | gold`).
-- `setCameraPreset(name, cfg)` — add or replace a preset (call it again when a slider reshapes the ride).
-- `setFollowPoint(x, y, z)` — call every frame; presets with `follow: true` keep this point framed and
+- `setCameraPreset(name, cfg)`: add or replace a preset (call it again when a slider reshapes the ride).
+- `setFollowPoint(x, y, z)`: call every frame; presets with `follow: true` keep this point framed and
   treat their `target` as an offset from it.
-- `refreshPart(id)` — re-scan a part after you **replace its materials**. Not needed when a primitive's
+- `refreshPart(id)`: re-scan a part after you **replace its materials**. Not needed when a primitive's
   `rebuild()` swaps geometry only.
 - `onTheme(fn)`, `stage.theme`, `stage.scene`, `stage.camera`, `stage.renderer`.
 
@@ -82,19 +82,19 @@ things a ride is about.
 `addEdges(mesh)`, `gColor(g)` (teal → cobalt → gold → ember by vertical g).
 
 Glow materials are unlit and never repainted by focus; set `material.userData.level` (0–1+) to
-drive their intensity from the model. Do not hand-set `material.opacity` on a registered part — the
+drive their intensity from the model. Do not hand-set `material.opacity` on a registered part: the
 stage owns opacity (reveal × dim × level).
 
 ## Solids
 
 | helper | makes |
 | --- | --- |
-| `plinth({ size: [w, d], center: [x, z], top, thickness, corner })` | the model-maker's base — **every ride stands on one** |
+| `plinth({ size: [w, d], center: [x, z], top, thickness, corner })` | the model-maker's base: **every ride stands on one** |
 | `box({ size, at, tone })`, `cylinder({ radius, length, at, axis, tone })` | basic blocks |
 | `strut(a, b, radius, tone)` / `aimStrut(mesh, a, b, baseLength)` | a rod between two points; re-aim it per frame |
 | `strutField([[a, b], …], radius, tone)` | many rods in one draw call |
 | `tubeAlong(points, radius, tone)` | smooth tube through points |
-| `mergedSolid([boxGeo(...), cylGeo(...), ballGeo(...)], tone)` | many small pieces merged into one mesh — use for vehicles |
+| `mergedSolid([boxGeo(...), cylGeo(...), ballGeo(...)], tone)` | many small pieces merged into one mesh: use for vehicles |
 | `group(name, ...children)` | named `THREE.Group` |
 
 Draw hardware slightly chunky. A 5 cm pin is invisible at ride scale; make it read.
@@ -117,7 +117,7 @@ All of these take the physics `Track` table, so the rails are the path the physi
 | `coasterTrain({ cars, rows, seatsAcross, restraint })` | `.place(track, s)`, `.anchor`, `.center`, `.length` |
 
 Every primitive returns `{ group, … }`; register `group`. Those that depend on the track shape have
-`rebuild(track, range?)`. When the model's `layoutKey` changes, rebuild and re-register nothing —
+`rebuild(track, range?)`. When the model's `layoutKey` changes, rebuild and re-register nothing:
 materials are kept, so focus and reveal keep working.
 
 ## Flat-ride hardware
@@ -126,28 +126,28 @@ Rides with no track are built from the solids above plus three small families of
 track helpers, each returns `{ group, … }` and its moving methods allocate nothing, so they are safe
 to call every frame.
 
-**Towers** — everything is centred on the y axis; angles run from +x toward +z.
+**Towers**: everything is centred on the y axis; angles run from +x toward +z.
 
 | helper | notes |
 | --- | --- |
 | `towerShaft({ radius, maxHeight, rails })` | round shaft with flanges and guide rails; `.rebuild(height)` |
-| `radialFins({ columns, inner, outer, plate, gap })` | columns of plates standing out from a shaft — brake fins; `.rebuild(y0, y1)` |
+| `radialFins({ columns, inner, outer, plate, gap })` | columns of plates standing out from a shaft: brake fins; `.rebuild(y0, y1)` |
 | `ringGondola({ seats, deckInner, deckOuter, scale })` | ring of outward-facing seats with restraints and riders; `.setRiders(n)` |
 | `ringGeo(inner, outer, y0, y1)`, `polar(r, angle, y)`, `atAngle(geo, angle)` | geometry helpers for decks, collars and anything placed around the axis |
 
-**Pendulums** — angles as in `src/sim/pendulum.mjs`: from straight down, positive toward +x, about an
+**Pendulums**: angles as in `src/sim/pendulum.mjs`: from straight down, positive toward +x, about an
 axle along z.
 
 | helper | notes |
 | --- | --- |
 | `aFrameGeos({ height, spread, depth })` | geometries for a pair of A-frame towers and bearing blocks; merge with `clayFrom()` |
-| `arcBandGeo({ inner, outer, from, to, z0, z1 })` | a band swept around the pivot — hulls, keels, counterweights |
+| `arcBandGeo({ inner, outer, from, to, z0, z1 })` | a band swept around the pivot: hulls, keels, counterweights |
 | `driveTyre({ radius, width })` | friction-drive tyre with tread; `.update(spin, level, color)` |
 | `swingArc({ radius, color })` | the arc the pendulum sweeps; `.set(amplitude)`, `.setRadius(r)` |
 | `glowRod({ color })` | thin glowing line between two points; `.set(from, to)` |
 | `rodGeo(a, b, radius)`, `mergeGeo(list)`, `clayFrom(list, tone)`, `swapSolid(mesh, geometry)` | build one-mesh solids and reshape them when a slider changes |
 
-**Swing rides** — put the crown and the chairs in one group at hang-point height and turn that group
+**Swing rides**: put the crown and the chairs in one group at hang-point height and turn that group
 about +y by the model's crown angle.
 
 | helper | notes |

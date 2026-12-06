@@ -23,6 +23,7 @@
     "build": "node scripts/build-examples.mjs",
     "check": "node scripts/build-examples.mjs --check",
     "new-ride": "node scripts/new-ride.mjs",
+    "check:readme": "python3 scripts/validate_readme.py README.md --check-linked-docs",
     "check:studio": "node scripts/check-studio.mjs",
     "studio-review": "node scripts/studio-review.mjs",
     "studio-voice": "node scripts/studio-voice.mjs",

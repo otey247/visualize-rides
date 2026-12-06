@@ -1,22 +1,30 @@
 # Review status of the shipped examples
 
 Every example passes its model tests and the headless Chrome gate. The independent review is a
-separate thing, and it is capped at two rounds per page — after that the rule is to say what is
+separate thing, and it is capped at two rounds per page. After that the rule is to say what is
 open, not to keep asking new reviewers until one agrees. This file is that statement.
 
 `npm run check` prints the same status for each example; `review.json` in each folder is the last
 record the reviewers left.
 
-| example | independent review | what that means |
-| --- | --- | --- |
-| `wave-swinger` | **valid** — both reviewers passed it | `studio-review.mjs verify` accepts it. Their nits are in `review.json`. |
-| `launch-loop-coaster` | **not valid** — physics passed, visual had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
-| `lift-hill-coaster` | **not valid** — visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
-| `drop-tower` | **not valid** — physics had 2 blockers and visual had 1 in the last round | All three were fixed afterwards. The fixed page has not been seen by a reviewer. |
-| `swinging-ship` | **not valid** — visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
+**No example carries a valid review at present.** The page shell that every explainer shares was
+changed on 6 December 2026 to follow the project's human-centered design rules
+([docs/ux-review.md](../docs/ux-review.md)): the controls, their wording, the layout on narrow
+windows and the keyboard behavior. That changed all five built pages and their screenshots, so
+every `review.json` is now locked to a page that no longer ships. No physics, scene or storyboard
+text changed in that pass.
 
-For the four that are not valid, `review.json` is locked to the page the reviewers saw, which is no
-longer the page that ships. `verify` rejects it for both reasons: open blockers, and changed files.
+| Example | Independent review | What that means |
+| --- | --- | --- |
+| `wave-swinger` | **Not valid.** Both reviewers passed it before the shell change | The physics and story they passed are unchanged. The page chrome they saw is not the chrome that ships. Their nits are in `review.json`. |
+| `launch-loop-coaster` | **Not valid.** Physics passed, visual had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
+| `lift-hill-coaster` | **Not valid.** Visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
+| `drop-tower` | **Not valid.** Physics had 2 blockers and visual had 1 in the last round | All three were fixed afterwards. The fixed page has not been seen by a reviewer. |
+| `swinging-ship` | **Not valid.** Visual passed, physics had 2 blockers in the last round | Both blockers were fixed afterwards. The fixed page has not been seen by a reviewer. |
+
+For all five, `review.json` is locked to the page the reviewers saw, which is no longer the page
+that ships. `verify` rejects the wave swinger's for changed files, and the other four for changed
+files and for the blockers recorded in their last round.
 
 ## What the last round found, and what was changed
 
@@ -59,10 +67,16 @@ longer the page that ships. `verify` rejects it for both reasons: open blockers,
 
 Each needs a new review cycle on the page as it is now:
 
-```sh
-node scripts/studio-review.mjs brief dist/<slug>.html       # two prompts, two fresh reviewers
+```bash
+node scripts/studio-review.mjs brief dist/<slug>.html
+```
+
+```bash
 node scripts/studio-review.mjs seal dist/<slug>.html --conceptual reply-1.json --visual reply-2.json
 ```
 
-That is a decision for a person, not for the agent that built the pages: starting the count again
-is exactly what the two-round rule exists to stop an agent from doing on its own.
+`brief` prints two prompts, one for each reviewer with fresh context. `seal` stores their replies
+and verifies the result.
+
+That is a decision for a person, not for the agent that built or changed the pages: starting the
+count again is exactly what the two-round rule exists to stop an agent from doing on its own.
