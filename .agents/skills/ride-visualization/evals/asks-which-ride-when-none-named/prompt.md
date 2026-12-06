@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-make something cool about theme park ride physics for my niece, she's 12 and loves science
+I want to show my year 8 class how g-forces work at a theme park. build something they can play with

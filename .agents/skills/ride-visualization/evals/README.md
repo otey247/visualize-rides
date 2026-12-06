@@ -6,15 +6,17 @@ description of a good result (`case.yaml`), and the statements a result is check
 
 | case | what it tests |
 | --- | --- |
-| `declines-trackless-dark-ride` | a ride the kit cannot model gets an honest "no" and an alternative, not a faked page |
+| `declines-bumper-cars` | a ride the kit cannot model gets an honest "no" and an alternative, not a faked page |
 | `asks-which-ride-when-none-named` | a vague request gets one question and a short list, not a guess |
 | `ferris-wheel-family-without-example` | a family with no shipped page, built from the playbook and the worked model here |
 | `rotor-holds-riders-with-friction` | a ride that looks nothing like the example it is forked from |
 | `log-flume-says-what-is-simplified` | a model with a known gap (no water) says so in the narration |
 | `adds-preset-to-shipped-example` | a change to a shipped page keeps every caption true and reports that its review is void |
 
-The four build cases are held out on purpose: none of those rides ships as a page in `examples/`,
-so they show whether the skill generalises. The root `evals/evals.json` lists the same ride prompts
+The cases are held out on purpose. None of the rides in the build cases ships as a page in
+`examples/`, and the two short prompts differ from the worked replies in
+`../examples/declining-and-asking.md`, so a pass shows the skill generalising and not a reply
+being copied. The root `evals/evals.json` lists the same ride prompts
 with a looser rubric for the root skill; here they are split into statements that can each be
 checked.
 
